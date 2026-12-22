@@ -2803,12 +2803,12 @@ const QUESTIONS = [
     "id": 201,
     "chapter": 7,
     "topic": "Example-Based vs Property-Based Testing",
-    "question": "What is the fundamental limitation of example-based testing techniques (such as EP, BVA, and decision tables) that property-based testing aims to address?",
+    "question": "What limitation of example-based tests (EP, BVA, decision tables) does property-based testing address?",
     "options": [
-      "They cannot be executed automatically inside a continuous integration pipeline without manual sign-off on each case.",
-      "They are restricted exclusively to stateful network protocols and cannot validate deterministic pure functions.",
-      "They only check inputs and boundaries the tester explicitly imagined, leaving unanticipated corner cases untested.",
-      "They require writing a formal mathematical proof of program correctness before any concrete input values are chosen."
+      "They cannot run automatically in CI pipelines without manual sign-off per case.",
+      "They apply only to stateful protocols and cannot check deterministic pure code.",
+      "They only test inputs the tester imagined, missing unanticipated corner cases.",
+      "They require a formal mathematical proof before choosing any concrete inputs."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 7 Slayt 5'e göre example-based testlerde (EP, BVA, karar tabloları) her girdiyi testçi elle seçer; bu yüzden testçinin aklına gelmeyen veya şartnamede açıkça yazmayan corner case'ler test edilmeden kalır. Property-based testing genel kurallar tanımlayıp yüzlerce/binlerce girdiyi aracın üretmesini sağlar."
@@ -2817,12 +2817,12 @@ const QUESTIONS = [
     "id": 202,
     "chapter": 7,
     "topic": "Partial Specification Trap",
-    "question": "A developer tests a sorting function sort(xs) using only a single property: 'every adjacent pair in the output satisfies out[i] <= out[i+1]'. Why is this single property insufficient?",
+    "question": "A sort(xs) test only checks out[i] <= out[i+1] for adjacent pairs. Why is this single property insufficient?",
     "options": [
-      "Property-based frameworks cannot generate integer lists with more than two elements unless a custom seed is provided.",
-      "The ordering property only applies to floating-point numbers and fails automatically on negative integers.",
-      "A broken implementation that always returns an empty list passes the ordering check without sorting anything.",
-      "Checking adjacent pairs requires exponential time complexity and causes property-based engines to time out."
+      "PBT engines cannot generate lists longer than two items without a custom seed.",
+      "The ordering rule applies only to floats and fails automatically on negatives.",
+      "A broken sort always returning [] passes the ordering check without sorting.",
+      "Checking adjacent pairs takes exponential time and makes PBT engines time out."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 7 Slayt 6'daki klasik tuzak: Tek bir property sadece kısmi (partial) kontroldür. Her zaman boş liste [] (veya tüm elemanları 0 olan liste) döndüren bozuk bir sort fonksiyonu 'çıktı sıralıdır' kuralından yeşil geçer! Yanına girdiyle aynı elemanları aynı sayıda (multiset/permütasyon) içerdiği kuralı da eklenmelidir."
@@ -2831,12 +2831,12 @@ const QUESTIONS = [
     "id": 203,
     "chapter": 7,
     "topic": "Sort Properties Completeness",
-    "question": "For a function sorting lists of integers, a test suite checks two properties: (1) the output is in non-decreasing order, and (2) the output contains the exact same elements with the exact same multiplicities as the input. Can an incorrect integer sort pass both properties?",
+    "question": "An integer sort passes two checks: non-decreasing order and identical element multiplicities. Can a buggy sort pass both?",
     "options": [
-      "Yes, because reversing the input list preserves multiplicities while still appearing sorted.",
-      "Yes, because returning a list of zeros of the same length satisfies both ordering and multiplicity.",
-      "No, because property-based tools automatically verify the internal loop invariants of the algorithm.",
-      "No, because a multiset of integers has only one unique non-decreasing permutation."
+      "Yes, reversing the input keeps multiplicities while looking sorted.",
+      "Yes, returning same-length zeros satisfies ordering and multiplicity.",
+      "No, PBT tools formally verify the sort's internal loop invariants.",
+      "No, a multiset of integers has only one unique non-decreasing order."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 7 Slayt 6 Think sorusunun cevabı: Standart tam sayılar (total order) için belirli bir multiset'in artan (non-decreasing) sıralaması matematiksel olarak tektir (unique). Dolayısıyla hem sıralılık hem de aynı eleman/frekans (Counter/multiset) eşitliğini sağlayan hatalı bir tam sayı sıralayıcısı yazılamaz."
@@ -2845,12 +2845,12 @@ const QUESTIONS = [
     "id": 204,
     "chapter": 7,
     "topic": "Wlaschin Pattern - Round-Trip",
-    "question": "Which of Scott Wlaschin's property-finding patterns is illustrated by the rule parse(toJson(x)) == x?",
+    "question": "Which Scott Wlaschin property pattern does parse(toJson(x)) == x illustrate?",
     "options": [
-      "The more things change, the more they stay the same (idempotence).",
-      "Hard to prove, easy to verify (solution verification).",
+      "The more things change, the more they stay the same.",
+      "Hard to prove, easy to verify (solution check).",
       "Different paths, same destination (commutativity).",
-      "There and back again (round-trip / inverse operation)."
+      "There and back again (round-trip inverse)."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 7 Slayt 7: 'There and back again' kalıbı bir işlemi yapıp tersini uyguladığında orijinal veriye dönmeni bekler (encode/decode, serialize/parse, compress/decompress, reverse(reverse(xs)) == xs)."
@@ -2859,12 +2859,12 @@ const QUESTIONS = [
     "id": 205,
     "chapter": 7,
     "topic": "Wlaschin Pattern - Idempotence",
-    "question": "Testing that sort(sort(xs)) == sort(xs) or normalize(normalize(s)) == normalize(s) exemplifies which property pattern?",
+    "question": "Which property pattern do sort(sort(xs)) == sort(xs) and normalize(normalize(s)) == normalize(s) illustrate?",
     "options": [
-      "Some things never change (structural invariant).",
+      "Some things never change (structural invariant across inputs).",
       "The more things change, the more they stay the same (idempotence).",
-      "The test oracle (comparing with a simpler reference implementation).",
-      "There and back again (encoding and decoding round-trip)."
+      "The test oracle (comparing against a simpler reference model).",
+      "There and back again (encoding and decoding round-trip pair)."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 7 Slayt 7: Bir işlemi iki kez (veya N kez) uygulamanın bir kez uygulamakla aynı sonucu vermesi (f(f(x)) == f(x)) idempotence yani 'The more things change, the more they stay the same' kalıbıdır."
@@ -2873,11 +2873,11 @@ const QUESTIONS = [
     "id": 206,
     "chapter": 7,
     "topic": "Wlaschin Pattern - Different Paths",
-    "question": "In a restaurant billing service, adding soup then kebab to an order must yield the same total bill as adding kebab then soup. Which property pattern does this represent?",
+    "question": "Adding soup then kebab must yield the same bill as adding kebab then soup. Which property pattern is this?",
     "options": [
       "Different paths, same destination (commutativity).",
-      "There and back again (encoding/decoding round-trip).",
-      "Hard to prove, easy to verify (solution verification).",
+      "There and back again (encode/decode round-trip).",
+      "Hard to prove, easy to verify (solution checking).",
       "The test oracle (simpler reference implementation)."
     ],
     "answer": 0,
@@ -2887,7 +2887,7 @@ const QUESTIONS = [
     "id": 207,
     "chapter": 7,
     "topic": "Wlaschin Pattern - Hard to Prove Easy to Verify",
-    "question": "Finding a valid path through a complex maze is computationally hard, but checking that a proposed path stays within corridors and reaches the exit is trivial. Which property pattern captures this?",
+    "question": "Finding a maze path is hard, but checking a proposed path reaches the exit validly is trivial. Which pattern is this?",
     "options": [
       "Some things never change.",
       "Different paths, same destination.",
@@ -2901,10 +2901,10 @@ const QUESTIONS = [
     "id": 208,
     "chapter": 7,
     "topic": "Wlaschin Pattern - Invariant",
-    "question": "In a bill-splitting function split_bill(total_kurus, people, tip_percent), asserting that sum(shares) == grand_total and len(shares) == people uses which property pattern?",
+    "question": "In split_bill(total_kurus, people, tip), asserting sum(shares) == grand_total and len(shares) == people uses which pattern?",
     "options": [
       "The test oracle (reference model).",
-      "Some things never change (invariants).",
+      "Some things never change (invariant).",
       "There and back again (round-trip).",
       "Hard to prove, easy to verify."
     ],
@@ -2915,12 +2915,12 @@ const QUESTIONS = [
     "id": 209,
     "chapter": 7,
     "topic": "Pass Is Not Proof",
-    "question": "A jqwik property test passes all 1,000 generated tries without a single failure. What can a test engineer validly conclude?",
+    "question": "A jqwik property passes all 1,000 generated tries with zero failures. What can you validly conclude?",
     "options": [
-      "The implementation is mathematically proven to be defect-free for every possible input value in its domain.",
-      "All existing example-based unit tests for this function can safely be deleted as redundant overhead.",
-      "No counter-example appeared in those 1,000 sampled tries, though bugs may still hide in unsampled input regions.",
-      "Every equivalence partition and boundary value defined by the specification has been exhaustively covered."
+      "The implementation is formally proven defect-free across its entire domain.",
+      "All example-based unit tests for this function can be deleted as redundant.",
+      "No counter-example hit in 1,000 tries, but bugs may hide in unsampled inputs.",
+      "Every equivalence partition and boundary value in the spec has been covered."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 7 Slayt 8 & Open Question 1: Rastgele örnekleme exhaustive (tam kapsamlı) değildir. 1.000 denemeden geçmek güveni artırır ama doğruluk kanıtı (proof) değildir; generator'ın nadir ürettiği dar bölgelerde hâlâ bug bulunabilir."
@@ -2929,11 +2929,11 @@ const QUESTIONS = [
     "id": 210,
     "chapter": 7,
     "topic": "Core Ingredients of PBT",
-    "question": "What are the three core ingredients of a property-based testing framework such as QuickCheck, jqwik, or Hypothesis?",
+    "question": "What are the three core ingredients of a property-based testing tool like QuickCheck, jqwik, or Hypothesis?",
     "options": [
       "Generators, properties, and shrinking.",
-      "Spiders, passive scanners, and active payload injectors.",
-      "Decision tables, mutation operators, and control flow graphs.",
+      "Spiders, passive scanners, and active injectors.",
+      "Decision tables, mutants, and control flow graphs.",
       "Mocks, stubs, and code coverage probes."
     ],
     "answer": 0,
@@ -2943,12 +2943,12 @@ const QUESTIONS = [
     "id": 211,
     "chapter": 7,
     "topic": "QuickCheck Foundations",
-    "question": "In Haskell's QuickCheck (Claessen & Hughes, ICFP 2000), what is the role of the Arbitrary typeclass?",
+    "question": "In Haskell's QuickCheck (Claessen & Hughes, 2000), what is the role of the Arbitrary typeclass?",
     "options": [
-      "It replaces boolean assertions with JUnit Jupiter annotations during JVM execution.",
-      "It enforces that every property runs exhaustively across all 64-bit values before reporting success.",
-      "It defines how random test values are generated and how failing values are shrunk for a given type.",
-      "It records branch coverage statistics and kills surviving mutants automatically."
+      "Replaces boolean checks with JUnit Jupiter annotations on the JVM.",
+      "Forces every property to run exhaustively over all 64-bit values.",
+      "Defines how random values are generated and shrunk for a given type.",
+      "Tracks branch coverage stats and kills surviving mutants automatically."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 7 Slayt 10-11: QuickCheck'te Arbitrary typeclass'ı her veri tipi için hem rastgele değer üretimini (arbitrary) hem de hata durumunda küçültmeyi (shrink) tanımlar."
@@ -2957,12 +2957,12 @@ const QUESTIONS = [
     "id": 212,
     "chapter": 7,
     "topic": "QuickCheck Custom Type Shrinking",
-    "question": "You define a custom data type Order in Haskell QuickCheck and implement only the random generator in its Arbitrary instance, leaving the default shrink method untouched. What happens when a property fails on a 40-item order?",
+    "question": "You write a QuickCheck Arbitrary instance for Order but leave shrink as default. What happens when a 40-item order fails?",
     "options": [
-      "No shrinking occurs because the default shrink returns [], so the full 40-item counter-example is reported.",
-      "QuickCheck automatically derives integrated shrinking from the generator tree and reduces the order to one item.",
-      "QuickCheck refuses to compile the property until an explicit 10-second shrinking timeout is configured.",
-      "QuickCheck converts the failure into a warning and retries the property with 1,000 fresh random samples."
+      "No shrinking runs (default shrink returns []), so the full 40-item case is reported.",
+      "QuickCheck derives integrated shrinking from the generator and reduces it to one item.",
+      "QuickCheck fails to compile until you configure an explicit 10-second shrink timeout.",
+      "QuickCheck downgrades the failure to a warning and retries with 1,000 fresh samples."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 7 Slayt 11: QuickCheck'te kendi özel veri tipini yazdığında Arbitrary'nin varsayılan shrink metodu boş liste [] döner. Kendi shrink kodunu yazmazsan küçültme yapılmaz ve devasa ilk hatalı girdi aynen raporlanır."
@@ -2971,12 +2971,12 @@ const QUESTIONS = [
     "id": 213,
     "chapter": 7,
     "topic": "Checking Generated Data Distribution",
-    "question": "A QuickCheck property passes 100 tests, yet the test engineer adds collect/classify (or Hypothesis event() / jqwik Statistics.collect). What problem are they checking for?",
+    "question": "A QuickCheck test passes 100 tries, yet you add collect/classify (jqwik Statistics.collect / Hypothesis event()). Why?",
     "options": [
-      "CPU thermal throttling during the 100 test executions may have slowed down random seed initialization.",
-      "The compiler or JIT optimizer may have eliminated the boolean assertion statement during bytecode generation.",
-      "The test runner may have executed generated inputs in deterministic alphabetical order instead of randomly.",
-      "Skewed generated inputs (e.g., mostly empty lists or sub-threshold orders) may leave key cases untested."
+      "CPU thermal throttling across the 100 runs may have slowed random seed initialization.",
+      "The compiler or JIT optimizer may have stripped the boolean assertion from bytecode.",
+      "The runner may have executed generated cases in alphabetical order instead of randomly.",
+      "Skewed inputs (e.g., empty lists or sub-threshold orders) may leave key cases untested."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 7 Slayt 12 & Ödev 2: '100 test geçti' çıktısı üretilen girdilerin neredeyse hepsi boş liste ya da indirim eşiğinin altında kaldıysa yanıltıcıdır. collect/classify/cover (jqwik: Statistics.collect, Hypothesis: event()) üretilen verinin dağılımını denetlemek için kullanılır."
@@ -2987,10 +2987,10 @@ const QUESTIONS = [
     "topic": "jqwik Architecture on JUnit 5",
     "question": "How does jqwik integrate with JUnit in a Java project?",
     "options": [
-      "By bundling a mandatory assertion library that forbids using AssertJ or JUnit Assertions in properties.",
-      "By replacing the JVM bytecode verifier and requiring all standard JUnit Jupiter tests to be removed.",
-      "As a separate JUnit 5 Platform test engine alongside JUnit Jupiter, using @Property instead of @Test.",
-      "As a JUnit Jupiter extension that automatically converts every @Test method into 1,000 random runs."
+      "By bundling a strict assertion library that forbids AssertJ inside properties.",
+      "By replacing the JVM verifier and requiring standard Jupiter tests be removed.",
+      "As a separate JUnit 5 Platform engine alongside Jupiter, using @Property.",
+      "As a Jupiter extension turning every @Test method into 1,000 random runs."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 7 Slayt 13: jqwik, JUnit 5 Platformu üzerinde ayrı bir test engine olarak JUnit Jupiter'in yanında çalışır. @Test yerine @Property ve @ForAll kullanır; kendi assertion sınıfı yoktur (boolean döner veya Jupiter/AssertJ kullanır)."
@@ -2999,12 +2999,12 @@ const QUESTIONS = [
     "id": 215,
     "chapter": 7,
     "topic": "Default Number of Tries Comparison",
-    "question": "What are the default numbers of generated test cases per property in QuickCheck, Hypothesis, and jqwik respectively?",
+    "question": "What are the default generated test counts per property in QuickCheck, Hypothesis, and jqwik?",
     "options": [
       "QuickCheck: 1,000, Hypothesis: 1,000, jqwik: 100.",
       "QuickCheck: 50, Hypothesis: 500, jqwik: 5,000.",
       "QuickCheck: 100, Hypothesis: 100, jqwik: 1,000.",
-      "All three frameworks default to exactly 1,000 generated tries."
+      "All three default to exactly 1,000 random tries."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 7 Slayt 11, 15 & Open Question 5: QuickCheck ve Hypothesis varsayılan olarak 100 test koşar; jqwik ise varsayılan olarak 1.000 tries koşar (@Property(tries = ...) ile değiştirilebilir)."
@@ -3013,12 +3013,12 @@ const QUESTIONS = [
     "id": 216,
     "chapter": 7,
     "topic": "In-Place Mutation Bug in Property Test",
-    "question": "In the jqwik example reverseTwiceGivesOriginal(@ForAll List<Integer> xs), why does the code copy xs into new ArrayList<>(xs) before calling Collections.reverse twice?",
+    "question": "In jqwik's reverseTwiceGivesOriginal(@ForAll List<Integer> xs), why copy xs via new ArrayList<>(xs) before reversing twice?",
     "options": [
-      "Collections.reverse mutates in-place, so reversing xs directly makes xs.equals(xs) trivially true even if broken.",
-      "Collections.reverse accepts only ArrayList instances and raises a compile-time error on other List implementations.",
-      "jqwik prohibits passing any generated List interface directly into Java standard library methods without cloning.",
-      "Copying the generated list disables shrinking and guarantees faster execution across all 1,000 random tries."
+      "Collections.reverse mutates in-place, so reversing xs makes xs.equals(xs) trivially true.",
+      "Collections.reverse accepts only ArrayList and fails to compile on other List types.",
+      "jqwik forbids passing generated List instances into standard library methods uncloned.",
+      "Cloning disables shrinking and guarantees faster runtime across all 1,000 tries."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 7 Slayt 14: Collections.reverse listeyi yerinde (in-place) değiştirir. Kopya almadan xs'i çevirip xs.equals(xs) dersen, liste daima kendisine eşit olacağı için fonksiyon bozuk olsa bile test her zaman yalandan yeşil geçer!"
@@ -3027,12 +3027,12 @@ const QUESTIONS = [
     "id": 217,
     "chapter": 7,
     "topic": "jqwik Exhaustive Generation",
-    "question": "A jqwik property is declared as boolean check(@ForAll boolean a, @ForAll boolean b). How does jqwik execute it by default?",
+    "question": "How does jqwik execute boolean check(@ForAll boolean a, @ForAll boolean b) by default?",
     "options": [
-      "It runs 1,000 random tries with replacement and warns that duplicate inputs were discarded.",
-      "It tests only (true, true) and (false, false) as edge cases unless @Provide is configured.",
-      "It runs exhaustive generation over all 4 combinations instead of 1,000 random tries.",
-      "It skips execution because primitive boolean parameters cannot be shrunk to smaller values."
+      "Runs 1,000 random tries with replacement and warns that duplicates were discarded.",
+      "Tests only (true, true) and (false, false) as edge cases unless @Provide is set.",
+      "Runs exhaustive generation over all 4 combinations instead of 1,000 random tries.",
+      "Skips the property because primitive booleans cannot be shrunk to smaller values."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 7 Slayt 15: Girdi uzayı yeterince küçük olduğunda (burada 2 × 2 = 4 kombinasyon), jqwik rastgele örnekleme yerine otomatik olarak exhaustive generation (tam tarama) yapar ve tüm kombinasyonları tek tek dener."
@@ -3041,12 +3041,12 @@ const QUESTIONS = [
     "id": 218,
     "chapter": 7,
     "topic": "jqwik Failure Replay",
-    "question": "After a jqwik property fails and shrinks the input to a minimal counter-example, what does jqwik do on the very next test run?",
+    "question": "After a jqwik property fails and shrinks to a minimal sample, what happens on the next run?",
     "options": [
-      "It replays the last shrunk failing sample first so you see immediately if the bug is fixed.",
-      "It disables edge-case injection until the developer manually deletes the jqwik database file.",
-      "It doubles the default tries from 1,000 to 2,000 to search for unrelated edge failures first.",
-      "It permanently excludes the failing sample from future runs so the CI build can stay green."
+      "It replays the last shrunk sample first to immediately check if the bug is fixed.",
+      "It disables edge-case injection until you manually delete jqwik's database file.",
+      "It doubles tries from 1,000 to 2,000 to search for unrelated edge bugs first.",
+      "It permanently excludes that failing sample so future CI builds can stay green."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 7 Slayt 15: Bir fail sonrasında jqwik son küçültülmüş (shrunk) hatalı örneği saklar ve bir sonraki koşuya doğrudan o örnekle başlar; böylece bug'ın düzelip düzelmediği şansa bırakılmadan anında görülür."
@@ -3055,12 +3055,12 @@ const QUESTIONS = [
     "id": 219,
     "chapter": 7,
     "topic": "Custom Generator Blind Spot",
-    "question": "A jqwik property claims s.toUpperCase().length() == s.length() and passes when using a custom generator restricted to .withCharRange('a', 'z'). What happens if that character range restriction is removed?",
+    "question": "s.toUpperCase().length() == s.length() passes with .withCharRange('a', 'z'). What happens if that range cap is removed?",
     "options": [
-      "The property fails on Unicode characters such as German 'ß', whose uppercase form 'SS' has length 2 instead of 1.",
-      "The property fails only on empty strings because empty strings have undefined uppercase length.",
-      "The generator throws an exception because jqwik cannot generate non-ASCII strings without an external plugin.",
-      "The property still passes because Java guarantees toUpperCase() preserves string length for all UTF-16 characters."
+      "Fails on Unicode like German 'ß', whose uppercase 'SS' has length 2 instead of 1.",
+      "Fails only on empty strings because their uppercase length is undefined in Java.",
+      "Throws an error because jqwik cannot generate non-ASCII strings without a plugin.",
+      "Still passes because Java guarantees toUpperCase() keeps length for all UTF-16 chars."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 7 Slayt 17 Think sorusu: Generator sadece 'a'..'z' ürettiği için test yalandan yeşil geçiyordu. Kısıt kaldırılınca Almanca 'ß'.toUpperCase() -> 'SS' (uzunluk 1 -> 2) gelip property'yi patlatır. Dar generator, Week 6'daki eksik equivalence partition hatasıyla aynı kör noktayı yaratır."
@@ -3069,12 +3069,12 @@ const QUESTIONS = [
     "id": 220,
     "chapter": 7,
     "topic": "Integrated Shrinking vs Type-Based Shrinking",
-    "question": "What advantage does jqwik's 'integrated shrinking' have over classic QuickCheck's type-based shrink method when using generators built with map or filter?",
+    "question": "How does jqwik's integrated shrinking improve on QuickCheck's type-based shrink for map/filter generators?",
     "options": [
-      "It runs indefinitely until memory is exhausted, never stopping early due to jqwik's shrinking timeout.",
-      "It guarantees finding the global minimum counter-example in constant O(1) time regardless of input complexity.",
-      "It eliminates the need to write any custom @Provide generator methods for complex domain objects and collections.",
-      "Shrinking runs through the generator itself, automatically preserving map and filter constraints during reduction."
+      "It runs until memory runs out, ignoring jqwik's default 10-second shrink cap.",
+      "It finds the global minimum counter-example in guaranteed constant O(1) time.",
+      "It eliminates custom @Provide generators for complex domain models and lists.",
+      "It shrinks through the generator tree, preserving map and filter constraints."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 7 Slayt 18: QuickCheck tipe göre (shrink metoduyla) küçültürken jqwik (ve Hypothesis) integrated shrinking kullanır — küçültmeyi doğrudan generator ağacı üzerinden yaptığı için map/filter kısıtları küçültme sırasında bozulmaz. (Varsayılan olarak jqwik 10 saniye sonra shrinking'i durdurur.)"
@@ -3083,12 +3083,12 @@ const QUESTIONS = [
     "id": 221,
     "chapter": 7,
     "topic": "Modulo Property & Language Assumptions",
-    "question": "Consider the Java jqwik property: Assume.that(b != 0); int r = a % b; return r >= 0 && r < b;. Why does this property fail, and would replacing % with Math.floorMod(a, b) make it hold for all b != 0?",
+    "question": "In Java, Assume.that(b != 0); int r = a % b; return r >= 0 && r < b; fails. Why, and does Math.floorMod(a, b) fix it?",
     "options": [
-      "Java's % always returns a non-negative integer, so the property fails only because Assume.that(b != 0) does not exclude b == 1.",
-      "Java's % fails only when a == Integer.MIN_VALUE; replacing it with Math.floorMod makes the property hold for every non-zero b.",
-      "Math.floorMod makes the property hold for all b != 0, whereas Java's % fails solely because of 32-bit signed rounding behavior.",
-      "% keeps a's sign (e.g., -1 % 2 = -1) and b may be negative; Math.floorMod still fails for b < 0 since its result takes b's sign."
+      "% is always non-negative, so it fails only because Assume.that(b != 0) leaves b == 1 included.",
+      "% fails only at Integer.MIN_VALUE; replacing it with Math.floorMod fixes all non-zero b values.",
+      "Math.floorMod holds for all b != 0, whereas % fails solely due to 32-bit signed rounding rules.",
+      "% keeps a's sign (-1 % 2 = -1) and b may be < 0; floorMod still fails for b < 0 (takes b's sign)."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 7 Slayt 19 Think sorusu: Java'da % remainder'dır (işareti a'yı izler: -1 % 2 == -1). Ayrıca Assume.that(b != 0) negatif b'yi elemez (a=0, b=-1 için 0 < -1 yanlıştır). Math.floorMod(a, b) kullansan bile b < 0 iken sonuç negatif çıkar (ör. floorMod(1, -2) == -1), yani r >= 0 && r < b yine patlar! Sadece b > 0 iken tutar."
@@ -3097,12 +3097,12 @@ const QUESTIONS = [
     "id": 222,
     "chapter": 7,
     "topic": "Discount Threshold Property Trap",
-    "question": "A restaurant gives a 10% discount on orders of 200 TL or more. You write a property: 'adding a dish with positive price never makes the final bill smaller.' What happens when Hypothesis or jqwik runs this property?",
+    "question": "Orders >= 200 TL get 10% off. You test 'adding a positive-price dish never lowers the bill.' What happens?",
     "options": [
-      "It fails only when 32-bit integer overflow wraps the accumulated total past the maximum signed limit.",
-      "It always passes because adding a strictly positive number to a running subtotal mathematically increases the bill.",
-      "It fails at the threshold: adding a 1 TL dish to a 199 TL order triggers 10% off, dropping the bill to 180 TL.",
-      "It passes whenever the generator restricts dish prices to positive integers and excludes negative refund items."
+      "Fails only when 32-bit integer overflow wraps the accumulated order total past the signed limit.",
+      "Always passes because adding any positive number to a subtotal strictly increases the final bill.",
+      "Fails at 199 TL: adding a 1 TL dish hits 200 TL, triggers 10% off, and drops the bill to 180 TL.",
+      "Passes whenever the generator limits dish prices to positive integers and excludes refund items."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 7 Ödev 1 & Group 1-10 bağlantısı: 199 TL'lik siparişe 1 TL'lik yemek ekleyince ara toplam 200 TL olur, %10 indirim devreye girer ve fatura 180 TL'ye düşer! Yani property-based test burada kod bug'ı değil, iş kuralındaki eşik kırılmasını (veya testçinin yanlış varsayımını) yakalar."
@@ -3111,12 +3111,12 @@ const QUESTIONS = [
     "id": 223,
     "chapter": 7,
     "topic": "jqwik 2026 Maintenance Status",
-    "question": "Your team's new Java project uses JUnit 6.0.0. Based on jqwik's 2026 status (version 1.10.2), what should you evaluate before adopting jqwik?",
+    "question": "Your new Java project uses JUnit 6.0.0. Based on jqwik 1.10.2's 2026 status, what risk should you weigh?",
     "options": [
-      "It switched to a proprietary commercial license that prohibits use in academic or open-source Java repositories.",
-      "It is in pure maintenance mode on JUnit Platform 1.14 with an Anti-AI clause, creating JUnit 6 compatibility risks.",
-      "It was merged directly into JUnit 6.0.0 core as a built-in engine and no longer requires any external dependency.",
-      "It dropped JVM bytecode support in favor of Haskell and can no longer execute Java @Property test suites."
+      "Switched to a closed commercial license banning use in academic or open-source Java projects.",
+      "Pure maintenance mode on JUnit Platform 1.14 plus an Anti-AI clause, risking JUnit 6 breaks.",
+      "Merged into JUnit 6.0.0 core as a built-in engine, so adding external jqwik jars causes clashes.",
+      "Dropped JVM bytecode support for Haskell and can no longer execute Java @Property test suites."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 7 Slayt 21: jqwik 1.10.2 pure maintenance mode'da, JUnit Platform 1.14 (JUnit 5 hattı) üstüne kurulu ve 1.10'dan beri Anti-AI Usage Clause içeriyor. JUnit 6 kullanan bir projede uyumluluk ve bakım riski mutlaka değerlendirilmeli."
@@ -3125,12 +3125,12 @@ const QUESTIONS = [
     "id": 224,
     "chapter": 7,
     "topic": "Two Uses of Models in MBT",
-    "question": "What are the two primary ways a model is used in Model-Based Testing?",
+    "question": "What are the two main ways a model is used in Model-Based Testing?",
     "options": [
-      "(1) Replacing production business logic with UML diagrams at runtime, and (2) compressing audit log files for storage.",
-      "(1) Generating test paths from a state graph (GraphWalker), and (2) using a simple model as an oracle on random sequences.",
-      "(1) Measuring statement coverage on compiled JVM bytecode, and (2) running passive HTTP vulnerability scans on APIs.",
-      "(1) Computing DREAD security risk scores for endpoints, and (2) estimating hardware wear-out with Weibull curves."
+      "Replacing production logic with UML diagrams at runtime and compressing audit logs for storage.",
+      "Generating test paths from a state graph (GraphWalker) and acting as an oracle on random ops.",
+      "Measuring statement coverage on JVM bytecode and running passive HTTP security scans on APIs.",
+      "Scoring endpoints with DREAD risk metrics and estimating hardware wear-out with Weibull curves."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 7 Slayt 24: Model iki biçimde kullanılır: (1) Modelden test üretmek (GraphWalker: random(edge_coverage(100)) gibi graf yürüyüşleri), (2) Modeli oracle olarak kullanmak (stateful PBT: aynı rastgele işlem dizisini hem modele hem gerçek sisteme uygulayıp her adımda karşılaştırmak)."
@@ -3139,12 +3139,12 @@ const QUESTIONS = [
     "id": 225,
     "chapter": 7,
     "topic": "GraphWalker Edge Coverage",
-    "question": "In GraphWalker, what does the generator/stop-condition expression random(edge_coverage(100)) instruct the tool to do?",
+    "question": "What does GraphWalker's random(edge_coverage(100)) stop condition instruct the tool to do?",
     "options": [
-      "Generate 100 invalid boundary inputs to trigger failures at the numeric edges of integer parameters.",
-      "Execute exactly 100 random unit tests and halt immediately regardless of which states were visited.",
-      "Cover 100% of executable source code branches by instrumenting the compiled Java bytecode at runtime.",
-      "Walk randomly through the state model until every transition (edge) has been traversed at least once."
+      "Generate 100 invalid boundary values to trigger failures at numeric integer edges.",
+      "Run exactly 100 random unit tests and halt immediately regardless of states visited.",
+      "Cover 100% of source code branches by instrumenting compiled Java bytecode at runtime.",
+      "Walk the state model randomly until every transition (edge) is traversed at least once."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 7 Slayt 24: GraphWalker'da random(edge_coverage(100)), modeldeki her kenardan (edge/geçiş) en az bir kez geçilene kadar rastgele yol yürür — Week 6'daki edge coverage kriterinin model tabanlı karşılığıdır."
@@ -3153,12 +3153,12 @@ const QUESTIONS = [
     "id": 226,
     "chapter": 7,
     "topic": "Stateful Testing vs Decision Tables",
-    "question": "Why can stateful property-based testing on a restaurant Order model find bugs that a Week 6 decision table will never expose?",
+    "question": "Why can stateful PBT on an Order model catch bugs that a Week 6 decision table misses?",
     "options": [
-      "Decision tables support at most two input parameters per rule, whereas stateful models accept unlimited input parameters.",
-      "Decision tables cannot express boolean conditions, compound predicates, or numeric discount thresholds accurately.",
-      "Stateful testing executes without any reference model or oracle, while decision tables require a live production database.",
-      "Decision tables test stateless single-step rules, whereas stateful PBT generates multi-step sequences like add -> pay -> add."
+      "Decision tables handle at most two inputs per rule, whereas stateful models take unlimited args.",
+      "Decision tables cannot express boolean conditions, compound predicates, or discount thresholds.",
+      "Stateful testing runs without any reference oracle, while decision tables need a live database.",
+      "Decision tables check single-step stateless rules; stateful PBT runs sequences like add->pay->add."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 7 Slayt 25 Think sorusu: Decision table durumsuz (stateless) anlık koşul kombinasyonlarını modeller; 'önce yemek ekle, öde, sonra tekrar eklemeyi dene' gibi geçmişe ve sıraya bağlı (stateful) çok adımlı işlem dizilerini üretemez."
@@ -3167,12 +3167,12 @@ const QUESTIONS = [
     "id": 227,
     "chapter": 7,
     "topic": "Shrunk Sequence as a Bug Report",
-    "question": "During stateful model-based testing of an Order API, a 45-step random sequence fails and shrinks to: add(soup) -> pay() -> add(tea). What does this shrunk sequence immediately reveal?",
+    "question": "A 45-step Order API test fails and shrinks to add(soup) -> pay() -> add(tea). What does this expose?",
     "options": [
-      "The pay() operation miscalculated the sales tax on soup before charging the customer's payment method.",
-      "The real system erroneously allows adding an item to an already-paid order, disagreeing with the model.",
-      "The reference model is missing a cancel() transition and therefore must be rewritten from scratch.",
-      "The random generator produced an invalid dish name 'tea' that does not exist on the restaurant menu."
+      "The pay() call miscalculated sales tax on soup before charging the payment method.",
+      "The real API wrongly allows adding items to a paid order, diverging from the model.",
+      "The reference model lacks a cancel() edge and must be rewritten completely from scratch.",
+      "The generator invented an invalid dish name 'tea' that is missing from the menu table."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 7 Slayt 26 (& Group 1-10 BUG-005!): Küçültülmüş işlem dizisi doğrudan bir bug raporu gibi okunur. add(soup) -> pay() -> add(tea) dizisi, gerçek sistemin ödenmiş (PAID) siparişe yeni ürün eklenmesine izin verdiğini anında gösterir."
@@ -3181,12 +3181,12 @@ const QUESTIONS = [
     "id": 228,
     "chapter": 7,
     "topic": "Amazon S3 ShardStore Case Study",
-    "question": "In Amazon S3's ShardStore (Bornholt et al., SOSP 2021), how did the team test crash recovery using stateful property-based testing?",
+    "question": "How did Amazon S3 ShardStore (Bornholt et al., SOSP 2021) test crash recovery with stateful PBT?",
     "options": [
-      "Replaced the production Rust LSM-tree with an in-memory hash map whenever a simulated disk crash was detected during tests.",
-      "Tested the Rust LSM-tree against a hash map oracle, plus a weaker crash model allowing specific recent writes to be lost.",
-      "Proved crash recovery solely by executing 100 hand-written example unit tests without maintaining any reference model.",
-      "Used passive HTTP scanning and static bytecode analysis to detect lost writes after cutting power to storage nodes."
+      "Swapped the production Rust LSM-tree for an in-memory hash map whenever a simulated crash occurred.",
+      "Checked the Rust LSM-tree against a hash map oracle and a weaker model allowing lost recent writes.",
+      "Verified crash recovery using 100 hand-written example unit tests without maintaining any model.",
+      "Used passive HTTP scanning and bytecode analysis to spot lost writes after node power loss."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 7 Slayt 27: Amazon S3 ShardStore (~40.000 satır Rust) basit bir HashMap referans modeline karşı test edildi. Crash testlerinde ise diske henüz yazılmamış son işlemlerin kaybolabilmesine izin veren daha zayıf bir model (weaker model) kullanıldı; test kodu tabanın ~%12'siydi ve 16 hatanın prod'a çıkmasını engelledi."
@@ -3195,12 +3195,12 @@ const QUESTIONS = [
     "id": 229,
     "chapter": 7,
     "topic": "Best Fit for PBT vs MBT",
-    "question": "Which pairing best matches Property-Based Testing (stateless) and Model-Based Testing (stateful) to their ideal software targets?",
+    "question": "Which pairing best matches stateless PBT and stateful MBT to their ideal software targets?",
     "options": [
-      "PBT for visual CSS layout and pixel inspection; MBT for stateless mathematical functions with no side effects.",
-      "PBT for pure functions, data structures, and parsers; MBT for state machines, protocols, APIs, and workflows.",
-      "PBT for hardware thermal fatigue and burn-in testing; MBT for static linting of variable naming conventions.",
-      "PBT for sustained production stress testing; MBT for passively detecting missing HTTP security headers."
+      "PBT for visual CSS layout and pixel diffs; MBT for stateless math functions without side effects.",
+      "PBT for pure functions, data structures, and parsers; MBT for state machines, APIs, and protocols.",
+      "PBT for hardware thermal burn-in tests; MBT for static linting of variable naming conventions.",
+      "PBT for sustained production stress tests; MBT for passively spotting missing security headers."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 7 Slayt 30: Property-based testing en çok pure function'lar, veri yapıları, string/parser ve algoritmalarda; Model-based testing ise state machine'ler, protokoller, API'ler ve karmaşık iş akışlarında parlar."
@@ -3209,12 +3209,12 @@ const QUESTIONS = [
     "id": 230,
     "chapter": 7,
     "topic": "Jane Street Empirical Study (ICSE 2024)",
-    "question": "In Goldstein et al.'s (ICSE 2024) interviews with 30 developers at Jane Street who heavily use property-based testing, what did they identify as the hardest part of PBT?",
+    "question": "In Goldstein et al.'s (ICSE 2024) study of 30 Jane Street developers, what was the hardest part of PBT?",
     "options": [
-      "Installing the property-based testing library in the build system.",
-      "Convincing the CI server to execute more than 100 test iterations.",
+      "Installing the property-based library in the build tool.",
+      "Getting the CI server to run more than 100 iterations.",
       "Writing good properties and good random data generators.",
-      "Reading the shrunk counter-example produced after a failure."
+      "Reading the shrunk counter-example after a test failure."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 7 Slayt 30: Jane Street'teki 30 geliştiriciyle yapılan ICSE 2024 araştırmasında geliştiriciler PBT'nin en zor kısmının 'iyi property'ler ve iyi rastgele veri generator'ları yazmak' olduğunu belirtti."
@@ -3223,12 +3223,12 @@ const QUESTIONS = [
     "id": 231,
     "chapter": 7,
     "topic": "Combining Examples and Properties",
-    "question": "What is the recommended workflow for combining example-based tests and property-based tests on a new component?",
+    "question": "What is the best workflow for combining example-based and property-based tests on a component?",
     "options": [
-      "Keep examples for key scenarios, add properties for general rules, and save every shrunk failure as a regression test.",
-      "Delete all hand-written example unit tests once properties pass 1,000 tries so the test suite remains minimal and fast.",
-      "Run property tests only manually on developer laptops and avoid turning shrunk counter-examples into unit tests.",
-      "Use property tests solely for frontend UI buttons and reserve example tests strictly for sorting algorithms."
+      "Keep examples for key cases, add properties for rules, and save shrunk fails as regression tests.",
+      "Delete all example unit tests once properties pass 1,000 tries so the suite stays minimal and fast.",
+      "Run properties only locally on laptops and never convert shrunk counter-examples into unit tests.",
+      "Reserve property tests strictly for frontend UI buttons and example tests for sorting algorithms."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 7 Slayt 30 & 32: Example ve property testleri birlikte çalışır. Davranışı dokümante eden örnekleri tut, genel kuralları property olarak ekle ve bulunan her shrunk counter-example'ı kalıcı bir example (regression) testine çevir ki o bug bir daha şansa bırakılmasın!"
@@ -3237,12 +3237,12 @@ const QUESTIONS = [
     "id": 232,
     "chapter": 7,
     "topic": "Metamorphic Testing",
-    "question": "How does Metamorphic Testing help when testing systems with a test oracle problem (such as search engines, ML models, or route planners)?",
+    "question": "How does Metamorphic Testing help systems with an oracle problem (search engines, ML, route planners)?",
     "options": [
-      "Uses an SMT solver to compute the exact mathematically optimal output for every possible real-world query.",
-      "Transforms input x into x' and checks an expected relation between f(x) and f(x') without knowing exact f(x).",
-      "Compares the production system exclusively against a slower reference hash map implemented in Haskell.",
-      "Restricts all domain inputs to primitive booleans so exhaustive generation can verify every output by hand."
+      "Uses an SMT solver to compute the exact optimal output for every real-world user query.",
+      "Transforms x into x' and checks a relation between f(x) and f(x') without exact f(x).",
+      "Compares production exclusively against a slower reference hash map written in Haskell.",
+      "Limits inputs to booleans so exhaustive generation lets engineers verify outputs by hand."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 7 Slayt 33 Open Question 3: Metamorphic testing, tek bir girdi için doğru çıktıyı bilmenin zor olduğu (oracle problemi) sistemlerde x girdisini kontrollü biçimde x''e dönüştürür ve f(x) ile f(x') arasındaki ilişkiyi (ör. filtre ekleyince arama sonuç sayısı artmamalı) kontrol eder."
@@ -3251,12 +3251,12 @@ const QUESTIONS = [
     "id": 233,
     "chapter": 7,
     "topic": "Finding a Bug in the Model",
-    "question": "During stateful model-based testing, the real implementation and the reference model disagree on a shrunk sequence. Since a model can also have bugs, how should you determine which one is wrong?",
+    "question": "In stateful MBT, the system and model disagree on a shrunk sequence. How do you tell which one is buggy?",
     "options": [
-      "Always assume the real implementation is wrong because reference models are mathematically guaranteed to be bug-free.",
-      "Check the shrunk sequence against the product spec, keep the model simple for review, and unit-test the model.",
-      "Disable shrinking so the original 50-step sequence runs unmodified and avoids exposing transient discrepancies.",
-      "Increase the random tries to 10,000; if the disagreement disappears on rerun, conclude the model was correct."
+      "Always blame the real code since reference models are mathematically guaranteed to be bug-free.",
+      "Verify the shrunk sequence against the spec, keep the model simple, and unit-test the model.",
+      "Disable shrinking so the original 50-step sequence runs unmodified without transient errors.",
+      "Raise tries to 10,000; if the mismatch vanishes on rerun, conclude the model was right."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 7 Slayt 33 Open Question 4: Model de hatalı olabilir! Uyuşmazlıkta küçültülmüş diziyi doğrudan ürün şartnamesine (spec) karşı elle doğrularsın; ayrıca modeli küçük/basit tutup review etmek ve modele de bilinen örneklerle unit test yazmak modeldeki bug'ları ortaya çıkarır."
@@ -3265,12 +3265,12 @@ const QUESTIONS = [
     "id": 234,
     "chapter": 7,
     "topic": "Tuning the Number of Tries",
-    "question": "When is it most appropriate to LOWER the number of generated tries in a property-based test (for example, from 1,000 down to 20)?",
+    "question": "When should you LOWER a property test's try count (e.g., from 1,000 down to 20)?",
     "options": [
-      "When the input space has many interacting dimensions and you are hunting for a rare corner-case bug.",
-      "When you want the property-based test to serve as a formal mathematical proof of program correctness.",
-      "When the function under test is a pure in-memory calculation running in microseconds during a nightly build.",
-      "When each try is expensive (real HTTP/DB calls) or runs on every commit in a fast PR CI pipeline."
+      "When many interacting input dimensions hide a rare corner-case production bug.",
+      "When you want the property test to act as a formal mathematical correctness proof.",
+      "When testing a microsecond pure in-memory function during an overnight build.",
+      "When each try is costly (real HTTP/DB calls) or runs per commit in fast PR CI."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 7 Slayt 33 Open Question 5 (& Group 1-10 R2!): Her deneme HTTP/DB/Docker gibi pahalı işlemler yapıyorsa veya her PR'da hızlı geri bildirim gerekiyorsa tries azaltılır (Group 1-10'da max_examples=20 gibi). Saf, mikrosaniyelik fonksiyonlarda ve nightly koşularda ise artırılır."
@@ -3279,12 +3279,12 @@ const QUESTIONS = [
     "id": 235,
     "chapter": 8,
     "topic": "ISO/IEC 25010:2023 Reliability Change",
-    "question": "In ISO/IEC 25010:2023, which four sub-characteristics belong to Reliability, and which name replaced 'maturity' from the 2011 edition?",
+    "question": "In ISO/IEC 25010:2023, which 4 sub-characteristics define Reliability, and what replaced 2011's 'maturity'?",
     "options": [
       "Modularity (replacing maturity), reusability, analyzability, and modifiability.",
-      "Time behaviour (replacing maturity), resource utilization, capacity, and scalability.",
-      "Faultlessness (replacing maturity), availability, fault tolerance, and recoverability.",
-      "Confidentiality (replacing maturity), integrity, non-repudiation, and accountability."
+      "Time behaviour (replacing maturity), resource utilization, capacity, scalability.",
+      "Faultlessness (replacing maturity), availability, fault tolerance, recoverability.",
+      "Confidentiality (replacing maturity), integrity, non-repudiation, accountability."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 8 Slayt 4: ISO/IEC 25010:2023'te Reliability'nin 4 alt karakteristiği: faultlessness (2011'deki 'maturity' yerine geldi), availability, fault tolerance ve recoverability. Performance efficiency'nin 3 alt karakteristiği ise time behaviour, resource utilization ve capacity'dir."
@@ -3293,12 +3293,12 @@ const QUESTIONS = [
     "id": 236,
     "chapter": 8,
     "topic": "Measurable Performance Targets",
-    "question": "Why is the requirement 'The ordering system must respond fast under peak traffic' unusable as a performance test target?",
+    "question": "Why is 'The ordering system must respond fast under peak traffic' unusable as a performance target?",
     "options": [
-      "ISO/IEC 25010 prohibits defining numeric response-time or throughput targets for distributed web services.",
-      "It lacks measurable criteria (load, percentile latency, error limit), so no test can objectively pass or fail.",
-      "Performance test tools can only monitor CPU temperature and memory allocation, not end-to-end response latency.",
-      "Peak traffic bursts cannot be simulated realistically by any open-source load generator such as k6 or Locust."
+      "ISO/IEC 25010 forbids setting numeric latency or throughput targets for web APIs.",
+      "It lacks measurable metrics (load, percentile latency, error cap) to pass or fail.",
+      "Load tools only track CPU heat and memory usage, not end-to-end request latency.",
+      "Open-source tools like k6 or Locust cannot realistically simulate peak traffic bursts."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 8 Slayt 6: Performans testi başlamadan önce ölçülebilir hedef şarttır ('50 sipariş/sn yükte isteklerin %95'i 300 ms altında onaylanmalı' gibi). 'Sistem hızlı olmalı' ifadesi asla fail veremez."
@@ -3307,7 +3307,7 @@ const QUESTIONS = [
     "id": 237,
     "chapter": 8,
     "topic": "ISTQB Performance Test Taxonomy - Spike",
-    "question": "A ticketing platform wants to test what happens at the exact minute concert tickets go on sale, when traffic jumps from 20 RPS to 2,000 RPS within seconds. Which ISTQB performance test type is this?",
+    "question": "Concert ticket sales jump traffic from 20 RPS to 2,000 RPS in seconds. Which ISTQB performance test type is this?",
     "options": [
       "Endurance (soak) testing.",
       "Volume testing.",
@@ -3321,7 +3321,7 @@ const QUESTIONS = [
     "id": 238,
     "chapter": 8,
     "topic": "ISTQB Performance Test Taxonomy - Soak",
-    "question": "Which performance test runs a constant realistic load for many hours specifically to expose memory leaks, unreleased connections, and slow degradation?",
+    "question": "Which test holds a constant realistic load for hours to expose memory leaks and slow degradation?",
     "options": [
       "Endurance (soak) testing.",
       "Spike (burst) testing.",
@@ -3335,7 +3335,7 @@ const QUESTIONS = [
     "id": 239,
     "chapter": 8,
     "topic": "ISTQB Taxonomy - Capacity vs Stress vs Volume",
-    "question": "Which of the following is commonly practiced with very large databases, yet is NOT one of the seven performance test types named in the ISTQB CT-PT syllabus?",
+    "question": "Which test uses huge databases in practice yet is NOT among the 7 types in the ISTQB CT-PT syllabus?",
     "options": [
       "Volume testing.",
       "Capacity testing.",
@@ -3349,11 +3349,11 @@ const QUESTIONS = [
     "id": 240,
     "chapter": 8,
     "topic": "Performance Metrics - Timeouts",
-    "question": "During a load test, 4% of requests never return an HTTP status code because they exceed the client's 5-second timeout. How should these timed-out requests be counted?",
+    "question": "In a load test, 4% of requests exceed the 5s client timeout with no HTTP code. How are they counted?",
     "options": [
       "As failed requests counted directly in the overall error rate.",
       "Counted as successful 200 OK responses with a 0 ms response time.",
-      "Excluded from error rate and percentiles because no HTTP body arrived.",
+      "Excluded from error rate and percentiles since no HTTP body arrived.",
       "Counted solely under resource utilization rather than error rate."
     ],
     "answer": 0,
@@ -3363,7 +3363,7 @@ const QUESTIONS = [
     "id": 241,
     "chapter": 8,
     "topic": "Why Averages Lie - Percentiles",
-    "question": "A restaurant serves 100 tables: 90 tables wait 10 minutes and 10 tables wait 60 minutes. What are the average wait time and the p95 wait time?",
+    "question": "Of 100 tables, 90 wait 10 min and 10 wait 60 min. What are the average and p95 wait times?",
     "options": [
       "Average = 15 minutes, p95 = 60 minutes.",
       "Average = 15 minutes, p95 = 10 minutes.",
@@ -3377,12 +3377,12 @@ const QUESTIONS = [
     "id": 242,
     "chapter": 8,
     "topic": "The Tail at Scale Calculation",
-    "question": "In Dean & Barroso (2013), each individual backend server has a 1% chance (p = 0.01) of taking more than 1 second. If a single user request must wait for 100 independent such servers, roughly what percentage of user requests exceed 1 second?",
+    "question": "Each server has a 1% chance (p=0.01) of taking >1s. If a request waits on 100 independent servers, how many exceed 1s?",
     "options": [
       "About 10% (1 - 0.99^10 ≈ 0.096).",
       "About 63% (1 - 0.99^100 ≈ 0.634).",
-      "Exactly 1% because all servers run in parallel.",
-      "Exactly 100% because 100 × 1% = 100%."
+      "Exactly 1% since all servers run in parallel.",
+      "Exactly 100% since 100 × 1% = 100%."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 8 Slayt 9 Think: 100 bağımsız sunucunun hepsinin 1 sn altında kalma olasılığı 0.99^100 ≈ 0.366 (%37). Dolayısıyla en az birinin yavaş kalıp kullanıcıyı >1 sn bekletme olasılığı 1 - 0.99^100 ≈ 0.634 (%63)! (10 sunucu için 1 - 0.99^10 ≈ %9.6'dır.)"
@@ -3391,7 +3391,7 @@ const QUESTIONS = [
     "id": 243,
     "chapter": 8,
     "topic": "Little's Law Basic Calculation",
-    "question": "A stable web service receives 200 requests per second and each request stays in the service for an average of 0.25 seconds. According to Little's Law (L = λ × W), how many requests are in progress on average?",
+    "question": "A stable service gets 200 req/s and holds each request for 0.25 s on average. By Little's Law (L=λW), how many are active?",
     "options": [
       "200 requests in progress.",
       "800 requests in progress.",
@@ -3405,7 +3405,7 @@ const QUESTIONS = [
     "id": 244,
     "chapter": 8,
     "topic": "Little's Law with Think Time",
-    "question": "A closed-model load test must generate 200 orders per second. Each order takes 0.25 s to process and each virtual user pauses for 2.0 s of think time between requests. How many virtual users are needed?",
+    "question": "A closed load test targets 200 orders/s with 0.25 s service time and 2.0 s think time. How many virtual users are needed?",
     "options": [
       "400 virtual users (200 × 2.0 s think).",
       "50 virtual users (200 × 0.25 s service).",
@@ -3421,10 +3421,10 @@ const QUESTIONS = [
     "topic": "Closed vs Open Workload & Coordinated Omission",
     "question": "What is 'coordinated omission' in a closed-model performance test?",
     "options": [
-      "When the server slows down, fixed virtual users wait before sending again, dropping arrival rate and under-sampling delays.",
-      "When a test engineer omits the initial warm-up phase and consequently records artificially fast response-time percentiles.",
-      "When two distributed load generators accidentally send identical HTTP headers during the exact same millisecond window.",
-      "When the host monitoring agent drops CPU and memory telemetry samples while the database executes a scheduled backup."
+      "Slow responses stall fixed virtual users, dropping arrival rate and under-sampling delays.",
+      "Skipping the initial warm-up phase produces artificially fast response-time percentiles.",
+      "Two load generators accidentally send identical HTTP headers in the same millisecond window.",
+      "The monitoring agent drops CPU and memory telemetry during a scheduled database backup."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 8 Slayt 10: Closed modelde her sanal kullanıcı cevabı beklemeden yeni istek atmaz; sunucu yavaşlayınca gönderilen yük de düşer ve en yavaş anlarda daha az ölçüm alınır. Bu yanlılığa coordinated omission denir; çözümü sabit varış hızıyla gelen Open Model'dir."
@@ -3433,12 +3433,12 @@ const QUESTIONS = [
     "id": 246,
     "chapter": 8,
     "topic": "Performance Test Execution Phases",
-    "question": "According to the Microsoft Engineering Playbook, what is the proper execution sequence for running a performance test?",
+    "question": "Per the Microsoft Engineering Playbook, what is the proper execution sequence for a performance test?",
     "options": [
-      "Ramp down -> warm up -> hold -> change three server settings simultaneously.",
+      "Ramp down -> warm up -> hold -> tweak three server settings at once.",
       "Warm up -> ramp up to target load -> hold target load -> ramp down.",
-      "Spike immediately to maximum load -> measure for 30 seconds -> terminate without baseline.",
-      "Run only on a developer laptop -> compare average latency -> skip resource monitoring."
+      "Spike directly to peak load -> measure 30 seconds -> stop without baseline.",
+      "Run on a dev laptop -> check mean latency -> skip resource monitoring."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 8 Slayt 11: Doğru koşu sırası: Warm up (cache/JIT ısınsın) -> Ramp up -> Hold (hedef yükte tut) -> Ramp down. Ayrıca baseline tutulmalı ve her iterasyonda tek seferde tek değişiklik yapılmalıdır."
@@ -3447,12 +3447,12 @@ const QUESTIONS = [
     "id": 247,
     "chapter": 8,
     "topic": "k6 Thresholds in CI",
-    "question": "In a CI pipeline running Grafana k6 with thresholds: { http_req_duration: ['p(95)<300'], http_req_failed: ['rate<0.01'] }, what happens if p95 reaches 420 ms, and why does this run NOT replace a full staging load test?",
+    "question": "k6 runs in CI with p(95)<300 and rate<0.01. If p95 hits 420 ms, what happens, and why still run staging load tests?",
     "options": [
-      "k6 logs a non-fatal warning and exits with code 0, making full staging load tests unnecessary once CI runs k6.",
-      "k6 exits non-zero to fail CI, but shared runner hardware differs from production, so staging tests remain needed.",
-      "k6 dynamically switches from an open model to a closed workload model so the latency threshold passes on retry.",
-      "k6 automatically scales up the CI runner's CPU and memory quota until p95 response latency drops below 300 ms."
+      "k6 logs a warning and exits 0, making separate staging load tests unnecessary once CI runs.",
+      "k6 exits non-zero to fail CI, yet shared CI hardware differs from prod, needing staging runs.",
+      "k6 switches from open to closed workload mode so the latency threshold passes on retry.",
+      "k6 auto-scales the CI runner's CPU and memory quota until p95 latency drops under 300 ms."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 8 Slayt 12: Eşik aşılınca k6 non-zero exit code ile çıkar ve pipeline'ı durdurur. Ancak paylaşımlı CI makinesindeki kısa koşu sadece büyük regresyonları yakalar; performans sayıları donanıma bağlı olduğundan prod-benzeri ortamdaki tam testin yerini tutmaz."
@@ -3461,12 +3461,12 @@ const QUESTIONS = [
     "id": 248,
     "chapter": 8,
     "topic": "Reliability Basic Functions",
-    "question": "If T is the random time to failure, which expression correctly defines the failure rate (hazard function) λ(t)?",
+    "question": "If T is random time to failure, which formula defines the failure rate (hazard function) λ(t)?",
     "options": [
-      "λ(t) = ∫ R(t) dt from 0 to infinity, giving the expected mean time to failure.",
-      "λ(t) = 1 - R(t), the cumulative probability of failing on or before time t.",
-      "λ(t) = R(t) / f(t), the conditional probability of surviving beyond time t.",
-      "λ(t) = f(t) / R(t), instantaneous failure rate at time t given survival to t."
+      "λ(t) = ∫ R(t) dt from 0 to infinity, giving expected mean time to failure.",
+      "λ(t) = 1 - R(t), cumulative probability of failing on or before time t.",
+      "λ(t) = R(t) / f(t), conditional probability of surviving beyond time t.",
+      "λ(t) = f(t) / R(t), instantaneous failure rate at t given survival to t."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 8 Slayt 14: R(t) = P(T > t), F(t) = 1 - R(t), f(t) = dF(t)/dt, MTTF = ∫ R(t)dt ve hazard (arıza hızı) fonksiyonu λ(t) = f(t) / R(t)'dir (t anına kadar hayatta kalanlar içindeki anlık arıza hızı)."
@@ -3475,12 +3475,12 @@ const QUESTIONS = [
     "id": 249,
     "chapter": 8,
     "topic": "Bathtub Curve Phases",
-    "question": "In the hardware bathtub curve, one kitchen fan fails after two days and another fails after nine years. Which phase does each belong to, and what factory practice targets the first phase?",
+    "question": "One fan fails after 2 days, another after 9 years. Which bathtub phases are these, and what catches the first?",
     "options": [
-      "Two days = infant mortality (addressed by burn-in testing); nine years = wear-out.",
-      "Both failures belong to useful life because hardware failure rates are always constant.",
-      "Two days = wear-out (addressed by scheduled replacement); nine years = useful life.",
-      "Two days = useful life (addressed by exponential modeling); nine years = infant mortality."
+      "2 days = infant mortality (caught by burn-in testing); 9 years = wear-out.",
+      "Both are useful life because hardware failure rates stay strictly constant.",
+      "2 days = wear-out (scheduled replacement); 9 years = useful life phase.",
+      "2 days = useful life (modeled exponentially); 9 years = infant mortality."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 8 Slayt 16 Think: 2 günde bozulan fan Phase 1 (infant mortality — üretim hatası; fabrikada burn-in testiyle elenir). 9 yılda bozulan fan Phase 3 (wear-out — yaşlanma/aşınma; önleyici değişim gerekir)."
@@ -3489,12 +3489,12 @@ const QUESTIONS = [
     "id": 250,
     "chapter": 8,
     "topic": "Does the Bathtub Curve Always Hold?",
-    "question": "What did Nowlan & Heap (1978) find when studying aircraft components at United Airlines, and how does software differ from hardware regarding wear-out?",
+    "question": "What did Nowlan & Heap (1978) find on aircraft parts, and how does software differ on wear-out?",
     "options": [
-      "All hardware components followed a symmetric normal curve, whereas software defects surface exclusively during factory burn-in testing.",
-      "Over 95% of aircraft components strictly followed the bathtub curve, and software exhibits identical physical wear-out after three years.",
-      "Only ~4% followed the bathtub curve (~68% had early failures then constant rate); software doesn't wear out—code changes shift its rate.",
-      "Zero components exhibited infant mortality failures, and software failure rates always decrease monotonically with every new code release."
+      "All parts followed a normal bell curve, whereas software defects surface only during factory burn-in.",
+      "Over 95% followed the bathtub curve, and software suffers identical physical wear-out after 3 years.",
+      "Only ~4% fit the bathtub (~68% early then flat); software doesn't wear out—code changes shift rate.",
+      "Zero parts showed infant mortality, and software failure rates fall monotonically with every release."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 8 Slayt 18: Nowlan & Heap (1978) çalışmasında parçaların sadece ~%4'ü küvet eğrisine uydu; ~%68'i erken arıza sonrası sabit hızda kaldı (wear-out yok!). Yazılım ise fiziksel olarak aşınmaz; arıza hızı kod değiştikçe (fix düşürür, yeni release artırabilir) değişir."
@@ -3503,12 +3503,12 @@ const QUESTIONS = [
     "id": 251,
     "chapter": 8,
     "topic": "Exponential Distribution Memoryless Property",
-    "question": "A component follows an exponential failure distribution R(t) = e^(-λt). If a unit has already operated without failure for 5 years, how does its probability of failing next week compare to a brand-new unit?",
+    "question": "A unit follows exponential R(t) = e^(-λt) and has run 5 years. How does its failure risk next week compare to a new one?",
     "options": [
-      "Identical, because the exponential distribution is memoryless with a constant failure rate λ.",
-      "Significantly lower, because surviving five full years proves it has passed infant mortality.",
-      "Five times higher, because five years of continuous operation linearly increases failure rate λ.",
-      "Effectively zero until the component reaches and surpasses its rated mean time to failure."
+      "Identical, because the exponential model is memoryless with constant λ.",
+      "Much lower, because surviving five years proves it passed infant mortality.",
+      "Five times higher, because five years of operation linearly scales λ.",
+      "Nearly zero until the unit reaches its rated mean time to failure."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 8 Slayt 19: Üstel (Exponential) dağılımın en kritik özelliği hafızasız (memoryless) olmasıdır — sabit arıza hızı λ yüzünden 5 yıllık cihazın gelecek hafta bozulma olasılığı sıfır cihazla birebir aynıdır."
@@ -3517,12 +3517,12 @@ const QUESTIONS = [
     "id": 252,
     "chapter": 8,
     "topic": "Weibull Shape Parameter β Trap",
-    "question": "In the Weibull reliability function R(t) = e^(-(t/η)^β), what do β < 1, β = 1, and β > 1 represent, and why can a SINGLE Weibull distribution NOT model the entire bathtub curve at once?",
+    "question": "In Weibull R(t)=e^(-(t/η)^β), what do β<1, β=1, β>1 mean, and why can't ONE Weibull draw the full bathtub?",
     "options": [
-      "β selects only the time scale unit (hours vs years), while η controls whether the failure rate rises or falls over time.",
-      "β < 1 is wear-out, β = 1 is infant mortality, β > 1 is useful life; a single curve draws the full U-shape if η > 1.",
-      "Weibull models only software aging effects and cannot represent a constant exponential failure rate for any value of β.",
-      "β < 1 decreasing, β = 1 constant, β > 1 increasing; one fixed β yields only a monotonic hazard rate, never a U-shape."
+      "β only picks time units (hours vs years), while η controls whether failure rate rises or falls.",
+      "β<1 wear-out, β=1 infant, β>1 useful life; a single Weibull draws the full U-shape if η>1.",
+      "Weibull models only software aging and cannot represent a constant exponential rate for any β.",
+      "β<1 falling, β=1 constant, β>1 rising; one fixed β is monotonic and cannot form a U-shape."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 8 Slayt 19-20 Think: β < 1 azalan (infant mortality), β = 1 sabit (Exponential!), β > 1 artan (wear-out). Tek bir Weibull dağılımı (tek sabit β) ya hep azalır, ya düz kalır ya da hep artar — tüm U şeklindeki küvet eğrisini tek başına üretemez; fazlar ayrı fit edilir."
@@ -3531,12 +3531,12 @@ const QUESTIONS = [
     "id": 253,
     "chapter": 8,
     "topic": "Surviving to Own MTTF Calculation",
-    "question": "A server has a constant failure rate and MTTF = 50,000 hours. What is the probability that it survives to its own MTTF (t = 50,000 hours)?",
+    "question": "A server has constant failure rate and MTTF = 50,000 h. What is its probability of surviving to t = 50,000 h?",
     "options": [
-      "100% (1.00), because MTTF represents the guaranteed minimum failure-free life.",
-      "84% (0.84), because constant failure rates keep survival high right up to MTTF.",
-      "50% (0.50), because MTTF is always identical to the median operating lifetime.",
-      "e^(-1) ≈ 37%, meaning roughly 63% of such servers fail before reaching MTTF."
+      "100% (1.00), because MTTF is the guaranteed minimum failure-free life.",
+      "84% (0.84), because constant rates keep survival high until MTTF.",
+      "50% (0.50), because MTTF always equals the median lifetime.",
+      "e^(-1) ≈ 37%, so roughly 63% of such servers fail before MTTF."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 8 Slayt 21: R(t) = e^(-λt) ve λ = 1/MTTF olduğundan R(MTTF) = e^(-1) ≈ 0.368 (%37)! Yani üstel dağılımda cihazların ~%63'ü daha kendi MTTF'ine ulaşamadan bozulur."
@@ -3545,12 +3545,12 @@ const QUESTIONS = [
     "id": 254,
     "chapter": 8,
     "topic": "SSD MTBF Datasheet Misconception",
-    "question": "A vendor's datasheet quotes MTBF = 2,000,000 hours (~228 years) for an SSD. What can you validly conclude about the single SSD in your laptop?",
+    "question": "An SSD datasheet quotes MTBF = 2,000,000 hours (~228 years). What can you conclude about your laptop's SSD?",
     "options": [
-      "In a large fleet during useful life, annualized failure rate is ~0.44%, not a promise one SSD lasts 228 years.",
-      "Your laptop's SSD has a mathematically zero chance of failing during the first ten years of normal ownership.",
-      "Your laptop's SSD is statistically guaranteed to operate without data loss for at least 114 continuous years.",
-      "The manufacturer physically stress-tested that exact SSD model continuously for 228 years in a test laboratory."
+      "In a fleet during useful life, AFR is ~0.44%/yr—not a guarantee one SSD lasts 228 years.",
+      "Your laptop SSD has mathematically zero chance of failing in its first ten years.",
+      "Your laptop SSD is statistically guaranteed to run without data loss for 114 years.",
+      "The vendor physically stress-tested that SSD model continuously for 228 lab years."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 8 Slayt 21 & Open Question 3: 2.000.000 saatlik MTBF büyük bir popülasyonun useful life dönemindeki arıza oranını (8760 / 2.000.000 ≈ %0.44/yıl) gösterir; tek bir SSD'nin wear-out olmadan 228 yıl yaşayacağını asla vadetmez!"
@@ -3559,12 +3559,12 @@ const QUESTIONS = [
     "id": 255,
     "chapter": 8,
     "topic": "MTBF Two Definitions Double-Counting Trap",
-    "question": "Why can the two equations 'MTBF = MTTF + MTTR' and 'A = MTBF / (MTBF + MTTR)' NOT both hold simultaneously?",
+    "question": "Why can't 'MTBF = MTTF + MTTR' and 'A = MTBF / (MTBF + MTTR)' both hold at the same time?",
     "options": [
-      "Together they double-count MTTR: if MTBF = MTTF + MTTR, then A = MTTF / MTBF; IEC 60050-192 excludes repair from MTBF.",
-      "IEC 60050-192 defines steady-state availability as MTTR / (MTTF + MTTR), making both denominators incompatible.",
-      "MTBF is always strictly smaller than MTTF whenever component repair takes longer than one minute of maintenance time.",
-      "Availability can never be defined mathematically for repairable hardware systems that have a non-zero average MTTR."
+      "They double-count MTTR: if MTBF=MTTF+MTTR, A=MTTF/MTBF; IEC 60050-192 excludes repair from MTBF.",
+      "IEC 60050-192 defines availability as MTTR/(MTTF+MTTR), making both denominators incompatible.",
+      "MTBF is always strictly smaller than MTTF whenever component repair takes longer than one minute.",
+      "Availability cannot be defined mathematically for repairable systems with non-zero average MTTR."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 8 Slayt 24-25: Tam döngü tanımında MTBF = MTTF + MTTR'dir ve A = MTTF / MTBF olmalıdır. IEC 60050-192 tanımında ise MTBF onarım süresini içermez (MTTF'in yerini alır) ve A = MTBF / (MTBF + MTTR) olur. İkisini birlikte yazmak MTTR'yi iki kez sayar!"
@@ -3573,7 +3573,7 @@ const QUESTIONS = [
     "id": 256,
     "chapter": 8,
     "topic": "Availability Nines Table",
-    "question": "Assuming a 365-day year (8,760 hours), approximately how much annual downtime is allowed by 99.9%, 99.99%, and 99.999% availability respectively?",
+    "question": "In a 365-day year (8,760 h), how much annual downtime do 99.9%, 99.99%, and 99.999% availability allow?",
     "options": [
       "43 minutes, 4.3 minutes, and 26 seconds.",
       "24 hours, 2.4 hours, and 14.4 minutes.",
@@ -3587,12 +3587,12 @@ const QUESTIONS = [
     "id": 257,
     "chapter": 8,
     "topic": "SLI, SLO, SLA, and Error Budget",
-    "question": "How does Google SRE distinguish between an SLI, an SLO, an SLA, and an Error Budget?",
+    "question": "How does Google SRE distinguish SLI, SLO, SLA, and Error Budget?",
     "options": [
-      "SLI and SLA both denote CPU utilization targets, whereas SLO counts the automated unit tests executed in CI pipelines.",
-      "SLI is the legal contract, SLO the hardware failure rate, SLA the load script, and Error Budget caps memory leaks.",
-      "SLO is always fixed at 100% uptime, while Error Budget measures how many backup servers must be purchased quarterly.",
-      "SLI is the metric, SLO the internal target, SLA the customer contract, and Error Budget (100% - SLO) paces releases."
+      "SLI and SLA both track CPU targets, whereas SLO counts automated unit tests executed in CI.",
+      "SLI is the legal contract, SLO hardware failure rate, SLA load script, and Error Budget caps leaks.",
+      "SLO is always fixed at 100% uptime, while Error Budget tracks how many backup servers to buy.",
+      "SLI is the metric, SLO internal target, SLA contract, and Error Budget (100%-SLO) paces releases."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 8 Slayt 26: SLI = ölçülen metrik, SLO = iç hedef, SLA = yaptırımlı müşteri sözleşmesi, Error Budget = 100% - SLO (bütçe varken hızla release çıkılır, bütçe bitince release yavaşlatılıp güvenilirliğe odaklanılır). Google SRE'ye göre %100 neredeyse asla doğru hedef değildir."
@@ -3601,7 +3601,7 @@ const QUESTIONS = [
     "id": 258,
     "chapter": 8,
     "topic": "Series System Availability Calculation",
-    "question": "An online ordering service depends in series on a web server (A = 0.999), a database (A = 0.9995), and a payment provider (A = 0.998). Assuming independent failures, what is the system's availability and approximate yearly downtime?",
+    "question": "A service chains web (0.999), DB (0.9995), and payment (0.998) in series. What is its availability and yearly downtime?",
     "options": [
       "A ≈ 0.9965 (99.65%), roughly 30.6 hours of downtime per year.",
       "A ≈ 0.9980 (99.80%), roughly 17.5 hours of downtime per year.",
@@ -3615,10 +3615,10 @@ const QUESTIONS = [
     "id": 259,
     "chapter": 8,
     "topic": "Parallel System Reliability Calculation",
-    "question": "Two identical independent components each have reliability R = 0.90 and are connected in parallel (the system works if at least one works). What is the system reliability?",
+    "question": "Two identical independent units (R = 0.90 each) run in parallel (at least one must work). What is system R?",
     "options": [
       "0.99 (1 - (1 - 0.90)^2).",
-      "0.90 (equal to a single component).",
+      "0.90 (same as one component).",
       "0.81 (0.90 × 0.90).",
       "0.95 ((0.90 + 1.00) / 2)."
     ],
@@ -3629,12 +3629,12 @@ const QUESTIONS = [
     "id": 260,
     "chapter": 8,
     "topic": "Common-Cause Failure & Knight-Leveson",
-    "question": "Two web servers run the exact same container image behind a load balancer. Why is the parallel formula 1 - (1 - R)^2 overly optimistic for this setup?",
+    "question": "Two identical web containers run behind a load balancer. Why is 1 - (1 - R)^2 overly optimistic here?",
     "options": [
-      "Common-cause failures break independence: both replicas share code bugs, the load balancer, DNS, certs, or database.",
-      "The parallel reliability formula applies mathematically only when a cluster runs at least three identical replicas.",
-      "Placing a load balancer in front of two replicas automatically doubles the response latency of every healthy request.",
-      "Running identical container images converts a parallel redundancy setup into a Weibull wear-out hazard curve."
+      "Common-cause failures break independence: replicas share bugs, load balancer, DNS, certs, or DB.",
+      "The parallel formula applies mathematically only when a cluster runs at least three replicas.",
+      "Putting a load balancer before two replicas automatically doubles latency on healthy requests.",
+      "Running identical container images converts parallel redundancy into a Weibull wear-out curve."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 8 Slayt 29 & Open Question 4: Paralel formül bağımsız arızalar varsayar. Aynı yazılım kopyaları aynı bug'ları, aynı load balancer'ı, DB'yi veya DNS'i paylaşır (common-cause failure). Knight & Leveson (1986) bağımsız yazılmış 27 programın bile aynı zor girdilerde ortak hata verdiğini gösterdi."
@@ -3643,12 +3643,12 @@ const QUESTIONS = [
     "id": 261,
     "chapter": 8,
     "topic": "AWS us-east-1 October 2025 Case Study",
-    "question": "What triggered the 14+ hour AWS us-east-1 outage in October 2025, and what happened when DynamoDB came back online?",
+    "question": "What triggered the Oct 2025 AWS us-east-1 outage, and what happened when DynamoDB recovered?",
     "options": [
-      "A scheduled 10-minute smoke test exhausted the monthly regional error budget and triggered an automated region halt.",
-      "All hard drives across us-east-1 simultaneously crossed their 10-year Backblaze mechanical wear-out failure peak.",
-      "A single unpatched Apache Struts vulnerability allowed remote attackers to wipe every physical EC2 hypervisor host.",
-      "A race between DNS Enactors emptied DynamoDB's DNS record; on recovery, the backlog triggered EC2 congestive collapse."
+      "A 10-minute smoke test burned the monthly error budget and triggered an automated region shutdown.",
+      "All disks in us-east-1 simultaneously hit their 10-year Backblaze mechanical wear-out peak.",
+      "An unpatched Apache Struts flaw let attackers wipe every physical EC2 hypervisor across the region.",
+      "A DNS Enactor race emptied DynamoDB's DNS record; recovery backlog caused EC2 congestive collapse."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 8 Slayt 30: Yedekli DNS Enactor'lardan biri yavaşlayıp eski DNS planını yenisinin üstüne yazdı, diğerinin temizliği onu sildi ve DynamoDB DNS kaydı boş kaldı. Geri geldiğinde biriken backlog EC2 DropletWorkflow Manager'ı congestive collapse'a soktu!"
@@ -3657,12 +3657,12 @@ const QUESTIONS = [
     "id": 262,
     "chapter": 8,
     "topic": "Performability & Retry Storms",
-    "question": "How does 'exponential backoff with jitter' mitigate one of the feedback loops where performance degradation turns into reliability failure?",
+    "question": "How does 'exponential backoff with jitter' stop performance degradation from causing reliability collapse?",
     "options": [
-      "It avoids retry storms by spacing retries exponentially with randomness so clients don't slam a busy server together.",
-      "It converts an open-arrival load test into a closed workload model so slow tail percentiles disappear from reports.",
-      "It eliminates memory leaks and unreleased sockets in long-running services by restarting worker containers every hour.",
-      "It guarantees 100% end-to-end availability by permanently routing all failed upstream requests to a local cache."
+      "Prevents retry storms by spacing retries exponentially with randomness so clients don't pile on.",
+      "Turns an open-arrival load test into a closed model so tail percentiles disappear from reports.",
+      "Stops memory leaks and open sockets in long-running services by restarting containers every hour.",
+      "Guarantees 100% end-to-end availability by routing all failed upstream calls to a local cache."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 8 Slayt 32 Think (& Group 1-10 payment_client.py!): Overload -> timeout -> anında retry döngüsü (retry storm) sistemi kilitler. Exponential backoff bekleme süresini üstel artırır, jitter ise binlerce istemcinin aynı milisaniyede senkronize saldırmasını (thundering herd) önler."
@@ -3671,11 +3671,11 @@ const QUESTIONS = [
     "id": 263,
     "chapter": 8,
     "topic": "Software Aging & Rejuvenation",
-    "question": "Software does not suffer physical metal fatigue, yet long-running services still degrade and crash over days. What are this phenomenon and Huang et al.'s (1995) proactive countermeasure called?",
+    "question": "Long-running services degrade over days despite zero physical wear. What are this effect and Huang et al.'s (1995) fix?",
     "options": [
-      "Common-cause failure and N-version programming.",
+      "Common-cause failure and N-version coding.",
       "Software aging and software rejuvenation.",
-      "Coordinated omission and open-model load generation.",
+      "Coordinated omission and open-model loading.",
       "Infant mortality and factory burn-in testing."
     ],
     "answer": 1,
@@ -3685,12 +3685,12 @@ const QUESTIONS = [
     "id": 264,
     "chapter": 8,
     "topic": "Detecting Memory Leaks in Soak Tests",
-    "question": "During a 4-hour soak test at constant load, zero HTTP requests fail, yet memory usage and p95 latency steadily climb throughout the entire run. How should you interpret this result?",
+    "question": "In a 4-hour soak test at steady load, errors are 0% but memory and p95 climb continuously. How do you read this?",
     "options": [
-      "The climbing latency curve is normal JIT warm-up behavior and can be ignored unless errors exceed 5%.",
-      "The load generator experienced coordinated omission and must be reconfigured to use a closed model.",
-      "The soak test passed cleanly because the HTTP error rate remained strictly at 0% throughout all 4 hours.",
-      "A steadily climbing memory or p95 curve indicates a defect (software aging/leak) even with zero errors."
+      "The rising latency curve is normal JIT warm-up and can be ignored unless errors pass 5%.",
+      "The load generator hit coordinated omission and must be switched to a closed test model.",
+      "The soak test passed cleanly because the HTTP error rate stayed strictly at 0% for 4 hours.",
+      "Steadily climbing memory or p95 signals a defect (aging/leak) even with zero HTTP errors."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 8 Slayt 34: Sabit yük altında bellek, açık bağlantı veya p95 eğrisi sürekli tırmanıyorsa hiçbir istek henüz fail vermemiş olsa bile bu bir defect'tir! 10 dakikalık kısa yük testi bunu neredeyse hiç yakalamaz."
@@ -3699,12 +3699,12 @@ const QUESTIONS = [
     "id": 265,
     "chapter": 8,
     "topic": "Data Center Case Study Arithmetic Audit",
-    "question": "A data center has 10,000 servers, each with MTBF = 50,000 hours, and uses N+1 redundancy while claiming 'Five Nines' with 99.995% availability. What two contradictions exist in these numbers?",
+    "question": "A DC has 10,000 servers (MTBF 50,000 h), N+1 spares, and claims 'Five Nines' at 99.995%. Spot both flaws.",
     "options": [
-      "99.995% is not Five Nines (99.999%), and 10,000/50,000 = 0.2 failures/h (~4.8/day), so N+1 (one spare) is inadequate.",
-      "10,000 servers with 50,000-hour MTBF experience only one failure per year, rendering N+1 spare capacity unnecessary.",
-      "N+1 redundancy mathematically guarantees zero daily server failures, making the 99.995% availability claim too low.",
-      "A 50,000-hour server MTBF is physically impossible, and 99.995% already exceeds Five Nines by a factor of ten."
+      "99.995% isn't Five Nines (99.999%), and 10k/50k = 0.2/h (~4.8/day), so one N+1 spare is too few.",
+      "10,000 servers at 50,000 h MTBF fail once per year, making N+1 spare capacity unneeded.",
+      "N+1 redundancy mathematically guarantees zero daily failures, making 99.995% an underestimate.",
+      "50,000-hour server MTBF is physically impossible, and 99.995% already beats Five Nines by 10×."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 8 Slayt 36-37 Think: (1) Five Nines %99.999'dur, %99.995 değildir! (2) 10.000 × (1/50.000) = 0.2 arıza/saat → günde 0.2 × 24 = 4.8 (~5 sunucu arızası/gün)! Günde 5 sunucu patlarken sadece 1 yedek (N+1) yetmez."
@@ -3713,12 +3713,12 @@ const QUESTIONS = [
     "id": 266,
     "chapter": 8,
     "topic": "Automotive ECU Case Study FIT Audit",
-    "question": "An automotive ECU requires safety-critical reliability of < 10 FIT (1 FIT = 1 failure per 10^9 device-hours) over a 15-year (~131,000 h) life. The project reports 'achieved MTTF > 200,000 hours, exceeding requirements.' Why is this claim severely wrong?",
+    "question": "An ECU needs <10 FIT (1/10^9 h) over 15 yr (~131k h) but claims 'MTTF > 200,000 h exceeds spec.' Why is this wrong?",
     "options": [
-      "15 years of continuous operation equals 1,310,000 hours, so 200,000 hours falls short by only a factor of 6.5.",
-      "< 10 FIT requires MTTF > 10,000 hours, meaning 200,000 hours actually exceeds the target by a factor of 20×.",
-      "FIT measures only software response latency in milliseconds and cannot be converted into hardware MTTF hours.",
-      "< 10 FIT needs MTTF > 100M h; 200k h is 5,000 FIT (500× worse) and yields only ~52% 15-year survival."
+      "15 years equals 1,310,000 hours, so 200,000 h falls short of the life target by only 6.5×.",
+      "<10 FIT needs MTTF > 10,000 h, so 200,000 h actually beats the safety requirement by 20×.",
+      "FIT measures software latency in ms and cannot be converted into hardware MTTF hours.",
+      "<10 FIT needs MTTF > 100M h; 200k h is 5,000 FIT (500× worse) with only ~52% 15-year survival."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 8 Slayt 36 & 38 Think: 1 FIT = 10^-9 arıza/saat. < 10 FIT demek MTTF > 10^9 / 10 = 100.000.000 (100 milyon) saat! Oysa 200.000 saat = 5.000 FIT (hedefin 500 katı kötü!) ve e^(-131.000/200.000) ≈ %52 sağ kalım demektir."
@@ -3727,12 +3727,12 @@ const QUESTIONS = [
     "id": 267,
     "chapter": 8,
     "topic": "Auditing an Average Latency Report",
-    "question": "A test report states only: 'Average response time = 120 ms.' Which three additional numbers should you ask for before accepting this result?",
+    "question": "A report says only: 'Average response time = 120 ms.' Which 3 figures must you ask for first?",
     "options": [
-      "Total source lines of code, Cyclomatic complexity score, and the latest Git commit author and branch.",
-      "Tail percentiles (p95/p99/max), error/timeout rate, and workload rate (RPS) with duration/hardware.",
-      "Container image size in megabytes, count of GitHub Actions runners, and the exact JUnit 5 version.",
-      "Weibull shape parameter β, DREAD discoverability score, and total count of unit test mock objects."
+      "Total source lines of code, Cyclomatic complexity score, and latest Git author and branch.",
+      "Tail percentiles (p95/p99/max), error/timeout rate, and workload (RPS, duration, hardware).",
+      "Container image size in MB, count of GitHub Actions runners, and exact JUnit 5 version.",
+      "Weibull shape parameter β, DREAD discoverability score, and total unit test mock count."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 8 Slayt 40 Open Question 1: Tek başına ortalama anlamsızdır! Mutlaka (1) p95/p99/max kuyruk gecikmeleri, (2) hata ve timeout oranı (hızlı dönen 500'ler ortalamayı düşürür!), (3) hangi yük (RPS), süre ve donanımda ölçüldüğü sorulmalıdır."
@@ -3741,12 +3741,12 @@ const QUESTIONS = [
     "id": 268,
     "chapter": 8,
     "topic": "Laptop Load Generator Pitfalls",
-    "question": "Why can a load generator running on a developer's laptop report inaccurate response-time percentiles?",
+    "question": "Why can a load generator running on a developer's laptop report inaccurate latency percentiles?",
     "options": [
-      "Desktop operating systems automatically round all outbound HTTP latency timestamps to the nearest full minute to save battery power.",
-      "Laptop CPU/network/socket limits bottleneck the generator, while Wi-Fi jitter, background apps, or coordinated omission skew times.",
-      "Developer laptops cannot execute Python or JavaScript load tools such as Locust or k6 without purchasing an enterprise cloud license.",
-      "Running load tools locally disables TCP client timeouts, causing every stalled or dropped request to be logged with a 0 ms latency."
+      "Desktop OSes round outbound HTTP latency timestamps to the nearest full minute to save battery power.",
+      "Laptop CPU/socket limits bottleneck load, while Wi-Fi jitter, apps, or coordinated omission skew times.",
+      "Developer laptops cannot run k6 or Locust load scripts without purchasing an enterprise cloud license.",
+      "Local load tools disable TCP timeouts, logging every stalled or dropped request as 0 ms latency."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 8 Slayt 40 Open Question 2: Laptopun kendi CPU/RAM/ağ/soket darboğazı (özellikle SUT ile aynı makinedeyse kaynak yarışı), arka plan işlemleri/Wi-Fi/termal throttling ve coordinated omission sahte gecikmeler üretir."
@@ -3755,12 +3755,12 @@ const QUESTIONS = [
     "id": 269,
     "chapter": 9,
     "topic": "Combinatorial Explosion",
-    "question": "A web application has 5 configuration parameters with 4, 3, 3, 3, and 2 values respectively. How many total exhaustive test cases exist?",
+    "question": "A web app has 5 parameters with 4, 3, 3, 3, and 2 values. How many exhaustive test cases exist?",
     "options": [
-      "36 combinations (top three: 4 × 3 × 3).",
-      "12 combinations (top two: 4 × 3 pairs).",
-      "216 combinations (4 × 3 × 3 × 3 × 2).",
-      "15 combinations (sum: 4 + 3 + 3 + 3 + 2)."
+      "36 combinations from the three largest parameters (4 × 3 × 3).",
+      "12 combinations from the two largest parameters (4 × 3).",
+      "216 exhaustive combinations (4 × 3 × 3 × 3 × 2).",
+      "15 combinations from summing the values (4 + 3 + 3 + 3 + 2)."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 9 Slayt 6: Toplam kombinasyon sayısı parametrelerin değer sayılarının çarpımıdır: 4 × 3 × 3 × 3 × 2 = 216. (12 = 2-way alt sınırı, 36 = 3-way alt sınırıdır.)"
@@ -3769,12 +3769,12 @@ const QUESTIONS = [
     "id": 270,
     "chapter": 9,
     "topic": "Massive Combinatorial Space",
-    "question": "A system has 10 independent parameters, each taking 5 possible values. How many total combinations exist, and what is the theoretical lower bound for a 2-way (pairwise) suite?",
+    "question": "With 10 parameters of 5 values each, what are the exhaustive count and 2-way lower bound?",
     "options": [
-      "9,765,625 total combinations (5^10); pairwise lower bound is 25 tests (5 × 5).",
-      "100,000 total combinations (10^5); pairwise lower bound is 125 tests (5^3).",
-      "50 total combinations (10 × 5); pairwise lower bound is 10 tests (5 + 5).",
-      "9,765,625 total combinations (5^10); pairwise lower bound is 50 tests (10 × 5)."
+      "9,765,625 total (5^10); 2-way lower bound is 25 tests (5 × 5).",
+      "100,000 total (10^5); 2-way lower bound is 125 tests (5^3).",
+      "50 total (10 × 5); 2-way lower bound is 10 tests (5 + 5).",
+      "9,765,625 total (5^10); 2-way lower bound is 50 tests (10 × 5)."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 9 Slayt 5 & 15: 10 parametre × 5 değer → toplam 5^10 = 9.765.625 kombinasyon! 2-way (pairwise) alt sınırı en büyük iki parametrenin çarpımı: 5 × 5 = 25 test (3-way alt sınırı 5^3 = 125)."
@@ -3783,12 +3783,12 @@ const QUESTIONS = [
     "id": 271,
     "chapter": 9,
     "topic": "Where Model Values Come From",
-    "question": "Screen resolution has hundreds of possible settings, yet a combinatorial model lists only three values. How should those discrete values be selected?",
+    "question": "Screen resolution has hundreds of settings, yet a model lists only three. How are they chosen?",
     "options": [
-      "Week 6 partitioning: one representative per equivalence class plus boundary values.",
-      "Picking three consecutive pixel widths at random from the highest supported display resolution.",
-      "Allowing the pairwise generator to fuzz arbitrary floating-point viewport strings at runtime.",
-      "Copying only the three viewport widths that triggered alerts during the last stress test."
+      "Week 6 partitioning: one value per equivalence class plus boundaries.",
+      "Three consecutive pixel widths picked near the highest display setting.",
+      "Random floating-point viewport strings fuzzed by the generator at runtime.",
+      "Only the three viewport widths that failed during the last stress test."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 9 Slayt 7 & Open Question 3: Sürekli veya çok geniş alanlar Week 6 teknikleriyle (Equivalence Partitioning + Boundary Value Analysis) ayrıklaştırılır. Model yalnızca içine koyduğun değerler kadar iyidir."
@@ -3797,12 +3797,12 @@ const QUESTIONS = [
     "id": 272,
     "chapter": 9,
     "topic": "NIST Empirical Fault Data",
-    "question": "According to NIST studies (Kuhn & Reilly 2002; Kuhn, Wallace & Gallo 2004) across medical devices, NASA databases, Mozilla, and Apache, what percentage of failures would pairwise (2-way) testing have caught, and what was the maximum interaction strength observed?",
+    "question": "In NIST studies (medical, NASA, Mozilla, Apache), what fault share did 2-way catch, and what was max t?",
     "options": [
-      "70% to 97% depending on the system; no observed failure required more than 6 parameters.",
-      "Exactly 90% across all four software domains; several failures required up to 12 parameters.",
-      "100% of reported failures in all four systems, showing 3-way suites add no defect detection.",
-      "Between 20% and 40% across the four systems; at least 8-way coverage was needed to reach 80%."
+      "70%–97% depending on the system; no observed bug needed >6 parameters.",
+      "Exactly 90% across all four domains; several bugs needed 12 parameters.",
+      "100% of reported failures, showing 3-way suites add zero defect detection.",
+      "20%–40% across all four systems; 8-way coverage was needed to reach 80%."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 9 Slayt 8-9: NIST verilerine göre pairwise (en fazla 2 parametre) Apache'de %70, Mozilla'da %76, NASA'da %93, Medical cihazlarda %97 yakalardı (%70–%97 aralığı). Hiçbir hata 6'dan fazla parametre gerektirmedi (Medical/NASA ≤ 4, Mozilla/Apache ≤ 6)."
@@ -3811,12 +3811,12 @@ const QUESTIONS = [
     "id": 273,
     "chapter": 9,
     "topic": "Misquoting NIST Data Trap",
-    "question": "A blog post claims: 'NIST proved that 90% of software bugs are caused by the interaction of two parameters.' What are the TWO flaws in this claim?",
+    "question": "A blog claims 'NIST proved 90% of bugs come from 2-parameter interactions.' What are the TWO flaws?",
     "options": [
-      "The counts excluded single-parameter faults entirely, and true 2-way parameter interactions were never observed in Mozilla or Apache.",
-      "The measured pairwise detection rate stayed below 15%, and NIST restricted the study to closed-source proprietary operating systems.",
-      "Rates varied by system (70%–97%), and the figures are cumulative ('at most two'), so most caught bugs were actually 1-parameter faults.",
-      "NIST studied only embedded automotive hardware failures, and the figures measured crash latency rather than defect percentages."
+      "Counts excluded 1-way faults, and true 2-way faults never occurred in Mozilla or Apache.",
+      "Pairwise caught under 15% of faults, and NIST tested only proprietary desktop OSes.",
+      "Rates varied (70%–97%) and are cumulative ('at most 2'), so most were 1-way faults.",
+      "NIST studied only automotive hardware and measured crash latency instead of bug rates."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 9 Slayt 9 Think tuzağı: (1) Oran sabit %90 değil, sisteme göre %70–%97 arasında değişir. (2) Daha önemlisi, sayılar kümülatiftir ('en fazla 2'); örneğin Medical'daki %97'nin %66'sı zaten 1 parametreli hatadır, sadece %31'i iki parametreli etkileşimdir!"
@@ -3825,7 +3825,7 @@ const QUESTIONS = [
     "id": 274,
     "chapter": 9,
     "topic": "Counting Total Pairs",
-    "question": "Three parameters A, B, and C each have 2 values (a1/a2, b1/b2, c1/c2). How many distinct value pairs exist in total, and what is the minimum number of tests needed to cover all of them?",
+    "question": "Parameters A, B, C each have 2 values (a1/a2, b1/b2, c1/c2). What are the total pairs and min 2-way tests?",
     "options": [
       "8 distinct pairs; minimum 8 tests (one row per full combination).",
       "12 distinct pairs; minimum 4 tests (each row covers 3 pairs).",
@@ -3839,12 +3839,12 @@ const QUESTIONS = [
     "id": 275,
     "chapter": 9,
     "topic": "Checking Pairs Covered by a Row",
-    "question": "Given Test 3 = (a2, b1, c2) in a 3-parameter pairwise suite, which exact set of pairs does Test 3 cover?",
+    "question": "In a 3-parameter pairwise suite, which exact pairs does Test 3 = (a2, b1, c2) cover?",
     "options": [
-      "(a1, b1), (a2, c1), and (b1, c2).",
-      "(a2, b1), (a2, c2), and (b1, c2).",
-      "(a2, b2), (a2, c2), and (b2, c2).",
-      "(a2, b1, c2) as a single pair only."
+      "The three pairs (a1, b1), (a2, c1), and (b1, c2).",
+      "The three pairs (a2, b1), (a2, c2), and (b1, c2).",
+      "The three pairs (a2, b2), (a2, c2), and (b2, c2).",
+      "Only the single 3-tuple (a2, b1, c2) as one pair."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 9 Slayt 12 Think: 3 parametreli bir satır C(3,2) = 3 farklı ikili çifti aynı anda kapsar: (a2, b1), (a2, c2) ve (b1, c2)."
@@ -3853,12 +3853,12 @@ const QUESTIONS = [
     "id": 276,
     "chapter": 9,
     "topic": "Covering Array Lower Bound (2-way vs 3-way)",
-    "question": "A smart home model has Lighting (4 values), Temperature (3), Security (3), and Music (3). What are the theoretical lower bounds for a 2-way suite and a 3-way suite?",
+    "question": "Smart Home has Lighting (4), Temp (3), Security (3), and Music (3). What are the 2-way and 3-way lower bounds?",
     "options": [
-      "2-way lower bound = 12 tests (4 × 3); 3-way lower bound = 36 tests (4 × 3 × 3).",
-      "2-way lower bound = 7 tests (4 + 3); 3-way lower bound = 10 tests (4 + 3 + 3).",
-      "2-way lower bound = 16 tests (4 × 4); 3-way lower bound = 108 tests (4 × 3 × 3 × 3).",
-      "2-way lower bound = 9 tests (3 × 3); 3-way lower bound = 27 tests (3 × 3 × 3)."
+      "2-way lower bound is 12 tests (4 × 3); 3-way is 36 tests (4 × 3 × 3).",
+      "2-way lower bound is 7 tests (4 + 3); 3-way is 10 tests (4 + 3 + 3).",
+      "2-way lower bound is 16 tests (4 × 4); 3-way is 108 tests (4 × 3 × 3 × 3).",
+      "2-way lower bound is 9 tests (3 × 3); 3-way is 27 tests (3 × 3 × 3)."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 9 Slayt 13 & 31-32: t-way alt sınırı en çok değere sahip t parametrenin değer sayılarının çarpımıdır. 2-way → 4 × 3 = 12; 3-way → 4 × 3 × 3 = 36 (toplam kombinasyon 108)."
@@ -3867,12 +3867,12 @@ const QUESTIONS = [
     "id": 277,
     "chapter": 9,
     "topic": "Why No Tool Can Beat the Lower Bound",
-    "question": "For a web app with parameter sizes (4, 3, 3, 3, 2), why can no combinatorial tool — however clever — generate a valid 3-way covering array with fewer than 36 tests?",
+    "question": "For parameter sizes (4, 3, 3, 3, 2), why can NO tool build a valid 3-way array with fewer than 36 tests?",
     "options": [
-      "Every individual parameter value must appear at least 12 times to satisfy 3-way orthogonal balance rules.",
-      "Greedy covering-array generators require at least 36 warm-up rows before constraint solving can converge.",
-      "Valid 3-way covering arrays must form square matrices whose row count is always an even multiple of 6.",
-      "The three largest parameters have 4 × 3 × 3 = 36 distinct triples, and each row covers at most one."
+      "Each parameter value must appear 12 times to satisfy 3-way orthogonal balance rules.",
+      "Greedy array generators require 36 warm-up rows before constraint solving converges.",
+      "Valid 3-way covering arrays must be square matrices whose row count is divisible by 6.",
+      "The three largest parameters form 4 × 3 × 3 = 36 triples, and each row covers one."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 9 Slayt 13 Think: Sadece en büyük üç parametrenin (4, 3, 3) oluşturduğu 36 benzersiz üçlü vardır ve her test satırı bu üç parametreden yalnızca bir üçlü alabilir — güvercin yuvası ilkesi gereği 36'nın altına inmek matematiksel olarak imkânsızdır."
@@ -3881,12 +3881,12 @@ const QUESTIONS = [
     "id": 278,
     "chapter": 9,
     "topic": "Adding Parameters vs Adding Values",
-    "question": "Why does adding a new parameter to a combinatorial model typically cost far fewer extra tests than adding new values to existing parameters?",
+    "question": "Why does adding a new parameter cost far fewer extra tests than adding values to existing parameters?",
     "options": [
-      "Adding another parameter lowers the theoretical minimum because additional columns let more pairs be omitted.",
-      "Combinatorial tools silently ignore newly added parameters until the user raises covering strength t above 4.",
-      "Adding values to existing parameters doubles constraint complexity, whereas adding parameters simplifies rules.",
-      "For fixed t, suite size grows slowly (~log k) with parameters k, while the lower bound grows as v^t with values v."
+      "Adding another parameter lowers the minimum because extra columns let pairs be omitted.",
+      "Combinatorial tools silently ignore newly added parameters until strength t exceeds 4.",
+      "Adding values doubles constraint rules, whereas adding parameters removes constraints.",
+      "For fixed t, size grows ~log k with parameters k, but the lower bound grows as v^t."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 9 Slayt 14 & Open Question 2: Sabit t için yeni parametre eklemek test sayısını logaritmik O(log k) yavaş artırır; oysa mevcut parametreye değer eklemek alt sınırı v^t ile patlatır (5 değer → 25, 10 değer → 100 test). Bu yüzden değerleri az ve öz tut, parametre eklemekten korkma!"
@@ -3897,10 +3897,10 @@ const QUESTIONS = [
     "topic": "Orthogonal Arrays vs Covering Arrays",
     "question": "How does a covering array differ from an orthogonal array in combinatorial testing?",
     "options": [
-      "Orthogonal arrays support only 1-way each-choice coverage, whereas covering arrays are defined exclusively for 3-way through 6-way.",
-      "Orthogonal arrays require equal t-tuple frequency (and may not exist for mixed sizes); covering arrays only require 'at least once'.",
-      "Covering arrays cannot model constraints or mixed-domain parameters, whereas orthogonal arrays solve arbitrary constraints.",
-      "Covering arrays strictly forbid repeating any value pair across rows, whereas orthogonal arrays permit unlimited duplicate rows."
+      "Orthogonal arrays handle only 1-way each-choice, whereas covering arrays start at 3-way.",
+      "Orthogonal arrays need equal tuple frequency (often absent for mixed sizes); covering arrays need ≥1.",
+      "Covering arrays cannot model mixed domains or constraints, while orthogonal arrays solve both.",
+      "Covering arrays forbid repeating any pair across rows, while orthogonal arrays allow duplicates."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 9 Slayt 14: Orthogonal array daha katıdır (her çift tam eşit sayıda geçmeli — her parametre boyutu karışımı için mevcut değildir). Covering array tekrarlara izin verir ('en az 1 kez'), dolayısıyla her karışım için üretilebilir ve pratikte daha küçük/esnektir."
@@ -3909,12 +3909,12 @@ const QUESTIONS = [
     "id": 280,
     "chapter": 9,
     "topic": "1-Way Coverage vs Smoke Testing",
-    "question": "How does 1-way (each-choice) combinatorial coverage differ in purpose from a smoke test?",
+    "question": "How does 1-way (each-choice) coverage differ in purpose from a smoke test?",
     "options": [
-      "1-way systematically covers every pair of parameter values, whereas a smoke test verifies every 3-way combination.",
-      "Both are synonymous ISTQB standards describing exhaustive execution of all valid input parameter combinations.",
-      "1-way executes only against live production traffic, whereas a smoke test replaces unit and integration test suites.",
-      "1-way ensures every modeled parameter value appears at least once; a smoke test quickly verifies core build health."
+      "1-way covers every pair of parameter values, whereas a smoke test checks every 3-way tuple.",
+      "Both are synonymous ISTQB terms for exhaustive execution of all valid input combinations.",
+      "1-way runs only against live production traffic, while smoke tests replace unit suites.",
+      "1-way covers every modeled parameter value at least once; smoke checks core build health."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 9 Slayt 15 Think: 1-way (each choice) her parametrenin her değerinin en az bir testte görünmesini garanti eden sistematik bir kapsama kriteridir; smoke test ise derlenen/dağıtılan sistemin temel akışlarının ayakta olduğunu doğrulayan hızlı sağlık kontrolüdür."
@@ -3923,12 +3923,12 @@ const QUESTIONS = [
     "id": 281,
     "chapter": 9,
     "topic": "2-Way vs 3-Way Fault Detection",
-    "question": "In a restaurant system, a printer bug occurs ONLY when dish = mantı, order_type = takeaway, and payment = meal_card simultaneously. What can you guarantee about a 2-way (pairwise) suite vs a 3-way suite?",
+    "question": "A bug fires ONLY when dish=mantı, order_type=takeaway, and payment=meal_card. What do 2-way vs 3-way guarantee?",
     "options": [
-      "Neither a 2-way nor a 3-way suite can guarantee detecting it; only full exhaustive testing ensures coverage.",
-      "A 1-way suite already guarantees detecting it whenever mantı, takeaway, and meal_card appear in any row.",
-      "Every valid 2-way suite guarantees detecting it because all three pairwise sub-combinations are covered.",
-      "A 2-way suite may hit that triple only by chance; a 3-way suite guarantees detecting this 3-way fault."
+      "Neither 2-way nor 3-way guarantees catching it; only full exhaustive testing ensures it.",
+      "A 1-way suite already guarantees catching it once all three values appear anywhere.",
+      "Every valid 2-way suite guarantees catching it because all three sub-pairs are covered.",
+      "2-way may hit that triple only by chance; a 3-way suite guarantees catching this 3-way fault."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 9 Slayt 16: Üç parametrenin aynı satırda buluşmasını gerektiren hata bir 3-way fault'tur. 2-way (pairwise) setinde şans eseri denk gelebilir ama garanti değildir; ancak 3-way seti (veya o üç parametreyi içeren @ 3 sub-model) bunu kesin yakalar."
@@ -3939,10 +3939,10 @@ const QUESTIONS = [
     "topic": "ACTS vs PICT vs allpairspy",
     "question": "Which description accurately matches NIST ACTS, Microsoft PICT, and allpairspy?",
     "options": [
-      "ACTS is a Python pytest decorator plugin; PICT is a JUnit 5 Java assertion framework for web UIs; allpairspy is an intercepting DAST proxy for REST APIs.",
-      "ACTS (NIST) uses IPOG (t = 2..6) with constraints; PICT (Microsoft) is a CLI with sub-models, weights, seeds, and ~invalid; allpairspy is a Python library.",
-      "ACTS supports only unconstrained t = 2 tables; PICT requires a paid enterprise AWS license for CLI execution; allpairspy compiles models into TLA+ specs.",
-      "All three tools drive headless web browsers directly, replay recorded session cookies, and automatically assert expected HTTP status codes and payloads."
+      "ACTS is a pytest plugin; PICT is a JUnit 5 web assertion tool; allpairspy is a DAST proxy.",
+      "ACTS uses IPOG (t=2..6); PICT is a CLI with sub-models/weights/seeds/~; allpairspy is a Python lib.",
+      "ACTS only handles unconstrained t=2; PICT needs a paid AWS license; allpairspy outputs TLA+.",
+      "All three drive headless browsers, replay session cookies, and assert HTTP status codes."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 9 Slayt 18: ACTS (NIST, v3.3, IPOG ailesi, t=2..6), PICT (Microsoft açık kaynak CLI, /o:N, /e:seeds, /r:seed, constraints/weights/sub-models/~invalid), allpairspy (Python kütüphanesi — Group 1-10'da kullanılan)."
@@ -3951,12 +3951,12 @@ const QUESTIONS = [
     "id": 283,
     "chapter": 9,
     "topic": "Why ACTS and PICT Give Different Suite Sizes",
-    "question": "You feed the exact same model into ACTS and PICT and get 17 tests from ACTS and 19 tests from PICT. Why do they differ, and is the smaller suite always better?",
+    "question": "The same model yields 17 tests in ACTS and 19 in PICT. Why do they differ, and is smaller always better?",
     "options": [
-      "PICT automatically appends two synthetic negative-test rows to every output table even when no ~ invalid prefix is declared.",
-      "One tool must have an implementation defect because every combinatorial model has a single unique valid covering array size.",
-      "They use different heuristics (IPOG vs greedy); smaller cuts runtime cost, while slightly larger can catch extra higher-way tuples.",
-      "The smaller suite is always strictly superior because reducing row count mathematically increases accidental 3-way interaction coverage."
+      "PICT always appends two synthetic negative rows even when no ~ invalid prefix is declared.",
+      "One tool has a bug because every combinatorial model has one unique minimum array size.",
+      "Different heuristics (IPOG vs greedy); smaller is cheaper, yet larger can catch extra 3-way tuples.",
+      "Smaller is always strictly better because fewer rows mathematically increase 3-way coverage."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 9 Slayt 18 Think: Minimum covering array bulmak zor bir optimizasyon problemidir; ACTS ve PICT farklı sezgisel (heuristic) algoritmalar kullanır. Daha küçük set daha ucuzdur ama her zaman daha iyi değildir (biraz daha büyük set şans eseri daha fazla 3-way etkileşim kapsayabilir)."
@@ -3965,12 +3965,12 @@ const QUESTIONS = [
     "id": 284,
     "chapter": 9,
     "topic": "PICT CLI Flags",
-    "question": "In Microsoft PICT, what do the command-line options /o:3, /e:seeds.txt, and /r:42 do respectively?",
+    "question": "In Microsoft PICT, what do the CLI flags /o:3, /e:seeds.txt, and /r:42 do respectively?",
     "options": [
-      "Set strength to 3-way, include mandatory seed rows from seeds.txt, and seed randomization with 42.",
-      "Optimize constraints across 3 passes, export an HTML matrix to seeds.txt, and abort after 42 seconds.",
-      "Spawn 3 parallel solver threads, encrypt the seeds.txt model file, and cap each parameter at 42 values.",
-      "Cap output at 3 rows maximum, exclude values listed in seeds.txt as invalid, and repeat 42 runs."
+      "Set 3-way strength, include mandatory seed rows from seeds.txt, and fix random seed 42.",
+      "Run 3 constraint passes, export an HTML matrix to seeds.txt, and time out after 42 seconds.",
+      "Use 3 solver threads, encrypt the seeds.txt model file, and cap each parameter at 42 values.",
+      "Cap output at 3 rows, exclude values in seeds.txt as invalid, and repeat execution 42 times."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 9 Slayt 18 & 22: PICT bayrakları: /o:N gücü (t) belirler (varsayılan 2), /e:file zorunlu seed satırlarını ekler, /r:42 sabit random seed ile tekrarlanabilir üretim yapar."
@@ -3979,12 +3979,12 @@ const QUESTIONS = [
     "id": 285,
     "chapter": 9,
     "topic": "Deleting Invalid Rows Manually Trap",
-    "question": "An e-commerce model generates a pairwise suite without constraints, producing impossible rows such as (PayPal, Amex, 3D Secure, Chrome). Why is manually deleting those impossible rows AFTER generation a mistake?",
+    "question": "Why is manually deleting impossible rows like (PayPal, Amex, 3D Secure, Chrome) AFTER generation a mistake?",
     "options": [
-      "Manually removing invalid rows forces the remaining table to expand beyond the exhaustive combination count.",
-      "Pruning impossible rows after generation silently upgrades the remaining matrix from 2-way into 3-way coverage.",
-      "Deleting an impossible row also drops valid pairs inside it (e.g., 3D Secure + Chrome), breaking pairwise coverage.",
-      "Post-generation deletion is mathematically equivalent to modeling constraints and preserves 100% valid pairwise coverage."
+      "Removing invalid rows manually forces the remaining table to exceed the exhaustive count.",
+      "Pruning impossible rows after generation silently upgrades the remaining matrix to 3-way.",
+      "Deleting an impossible row also drops valid pairs inside it (e.g., 3D Secure + Chrome), breaking 2-way.",
+      "Post-generation deletion equals modeling constraints and keeps 100% valid pairwise coverage."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 9 Slayt 24: Çok kritik sınav tuzağı! İmkânsız satırı sonradan elinle silersen, o satırın içindeki GEÇERLİ çiftleri de (başka satırda geçmiyorsa) çöpe atmış olursun ve pairwise kapsama bozulur. Constraint'i baştan araca vermelisin!"
@@ -3993,12 +3993,12 @@ const QUESTIONS = [
     "id": 286,
     "chapter": 9,
     "topic": "Invalid Values (~) and Masking",
-    "question": "In PICT, marking an out-of-range age as ~-1 guarantees that ~-1 is paired ONLY with valid values of other parameters and never with another invalid value. Why does PICT enforce this rule?",
+    "question": "PICT pairs an invalid value (~-1) ONLY with valid values, never another ~ value. Why?",
     "options": [
-      "To avoid masking: two invalid values let the first error stop execution before the second check runs.",
-      "Because PICT's text parser cannot tokenize or serialize more than a single ~ marker within one output row.",
-      "To shrink the final test suite below the theoretical 2-way lower bound by pruning redundant negative rows.",
-      "To ensure every invalid test case triggers an unhandled HTTP 500 Internal Server Error during execution."
+      "To avoid masking: two invalid inputs let the first error stop before the second runs.",
+      "Because PICT's text parser cannot tokenize more than one ~ marker inside any output row.",
+      "To shrink the generated suite below the 2-way lower bound by dropping negative test rows.",
+      "To guarantee every negative test row triggers an unhandled HTTP 500 error during execution."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 9 Slayt 21: Masking (maskeleme) etkisi! Bir testte iki geçersiz değer (ör. menüde olmayan yemek + süresi dolmuş kart) birlikte olursa sistem ilk hatada isteği reddeder, ikinci geçersiz değerin kontrolüne hiç ulaşılmaz. Bu yüzden PICT her ~ invalid değeri sadece valid değerlerle eşleştirir."
@@ -4007,12 +4007,12 @@ const QUESTIONS = [
     "id": 287,
     "chapter": 9,
     "topic": "Other Causes of Masking",
-    "question": "Besides putting two invalid input values in the same test row, what else can cause 'masking' in combinatorial testing?",
+    "question": "Besides two invalid values in one row, what else causes 'masking' in combinatorial testing?",
     "options": [
-      "Passing a deterministic random seed such as /r:42 when generating the covering array matrix from the model.",
-      "Assigning a higher selection weight such as Chrome (10) to prioritize a dominant production web browser.",
-      "An early 401/403 auth failure, crash/exception, or short-circuit branch halting before later parameters run.",
-      "Exporting the generated combinatorial test table in tab-separated text format rather than standard CSV."
+      "Passing a deterministic random seed like /r:42 when generating the covering array matrix.",
+      "Assigning a higher weight like Chrome (10) to prioritize a dominant production browser.",
+      "An early 401/403 auth failure, crash, or short-circuit branch before later inputs run.",
+      "Exporting the generated combinatorial test table in tab-separated text instead of CSV."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 9 Slayt 21 Think: Bir testte önceki bir adımın yetki reddi (401/403), erken exception/crash ya da short-circuit &&/|| dallanması diğer parametrelerin kodda işlenmesini engellerse aynı şekilde masking (maskeleme) oluşur."
@@ -4021,12 +4021,12 @@ const QUESTIONS = [
     "id": 288,
     "chapter": 9,
     "topic": "PICT Weights Behavior",
-    "question": "In a PICT model, you write Browser: Chrome (10), Firefox, Safari, Edge. What effect does the weight (10) have on the generated test suite?",
+    "question": "In PICT, you write `Browser: Chrome (10), Firefox, Safari, Edge`. What does the weight (10) do?",
     "options": [
-      "It multiplies every row containing Chrome by 10, raising the theoretical pairwise lower bound tenfold.",
-      "It forces Chrome into every generated test row while excluding Edge from the resulting test suite.",
-      "It elevates Chrome into a 3-way interaction sub-model while downgrading Safari to 1-way coverage.",
-      "It hints PICT to favor Chrome on free choices without reducing pairwise coverage of other browsers."
+      "Multiplies every Chrome row by 10, raising the theoretical pairwise lower bound tenfold.",
+      "Forces Chrome into every generated row while dropping Edge from the resulting test suite.",
+      "Upgrades Chrome to a 3-way sub-model while downgrading Safari and Edge to 1-way coverage.",
+      "Hints PICT to prefer Chrome on free choices without reducing pairwise coverage of other browsers."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 9 Slayt 22: Weight (ağırlık) yalnızca bir ipucudur (hint). PICT serbest seçim yapabildiği satırlarda Chrome'u tercih eder ama coverage'ı ASLA azaltmaz; diğer değerlerin tüm çiftleri yine kapsanır."
@@ -4035,12 +4035,12 @@ const QUESTIONS = [
     "id": 289,
     "chapter": 9,
     "topic": "PICT Sub-Models",
-    "question": "Your web application has 12 parameters, and three of them (Browser, OS, Resolution) interact closely and carry high layout risk. How does PICT let you test those three more thoroughly without exploding the whole suite to 3-way?",
+    "question": "In a 12-parameter app, only Browser, OS, and Resolution need 3-way testing. How does PICT handle this?",
     "options": [
-      "Delete the other 9 parameters from the PICT file so the generator only models layout fields.",
+      "Delete the other 9 parameters from the PICT file so the generator models only layout fields.",
       "Prefix Browser, OS, and Resolution values with ~ to isolate them into single-fault rows.",
       "Run PICT with /o:1 globally and manually duplicate every generated Browser row three times.",
-      "Define a sub-model { Browser, OS, Resolution } @ 3 while leaving the rest at 2-way."
+      "Define a sub-model { Browser, OS, Resolution } @ 3 while keeping the rest at 2-way."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 9 Slayt 22: Sub-model ({ Browser, OS, Resolution } @ 3) sadece sıkı etkileşen kritik parametre grubunda gücü 3-way'e çıkarıp modelin geri kalanını 2-way tutar — maliyet/risk dengesi için harika bir araçtır."
@@ -4049,12 +4049,12 @@ const QUESTIONS = [
     "id": 290,
     "chapter": 9,
     "topic": "PICT Seeding",
-    "question": "Why would a team supply a seeds file (/e:seeds.txt) to PICT, and must every seed row specify a value for every parameter?",
+    "question": "Why pass `/e:seeds.txt` to PICT, and must each seed row specify every parameter?",
     "options": [
-      "To forbid invalid combinations from appearing in the suite; every seed row must specify all columns with no blanks.",
-      "To supply expected HTTP response oracles for each generated row; leaving any column empty causes a syntax error.",
-      "To randomize execution order across CI runners; providing a seed file eliminates the need for input partitioning.",
-      "To guarantee critical setups or bug repros appear in the suite; seed rows may be partial and PICT completes them."
+      "Forbids invalid combinations from output; every seed row must specify all columns completely.",
+      "Attaches expected HTTP oracles per row; leaving any parameter blank triggers a syntax error.",
+      "Randomizes CI execution order; supplying a seed file removes the need for input partitioning.",
+      "Guarantees critical rows or bug repros appear; partial rows are valid and PICT fills gaps."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 9 Slayt 20 & 22: Seeding (/e:seeds.txt) kritik veya geçmişte bug çıkarmış satırların mutlaka test setinde kalmasını sağlar; araç kalan çiftleri bu satırların etrafına örer. Seed satırları kısmi (partial) de olabilir!"
@@ -4063,12 +4063,12 @@ const QUESTIONS = [
     "id": 291,
     "chapter": 9,
     "topic": "E-Commerce Case Study Lower Bound",
-    "question": "An e-commerce checkout model has Payment Type (4), Card Provider (4), User Bank (3), Currency (3), Authentication (3), and Browser (3). What are the total combinations and the unconstrained pairwise lower bound?",
+    "question": "Checkout has Payment (4), Card (4), Bank (3), Currency (3), Auth (3), Browser (3). What are total and 2-way lower bound?",
     "options": [
-      "1,296 total combinations; pairwise lower bound is 12 tests (4 × 3).",
-      "1,296 total combinations; pairwise lower bound is 16 tests (4 × 4).",
-      "1,296 total combinations; pairwise lower bound is 20 tests (4 + 4 + 3 + 3 + 3 + 3).",
-      "432 total combinations; pairwise lower bound is 16 tests (4 × 4)."
+      "1,296 total combinations; unconstrained 2-way lower bound is 12 tests (4 × 3).",
+      "1,296 total combinations; unconstrained 2-way lower bound is 16 tests (4 × 4).",
+      "1,296 total combinations; unconstrained 2-way lower bound is 20 tests (sum).",
+      "432 total combinations; unconstrained 2-way lower bound is 16 tests (4 × 4)."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 9 Slayt 23-24: Toplam = 4 × 4 × 3 × 3 × 3 × 3 = 1.296. En büyük iki parametre Payment Type (4) ve Card Provider (4) olduğu için unconstrained pairwise alt sınırı 4 × 4 = 16 testtir."
@@ -4079,10 +4079,10 @@ const QUESTIONS = [
     "topic": "When Combinatorial Testing Is NOT Primary Tool",
     "question": "For which testing problem is combinatorial (pairwise) testing NOT the primary tool?",
     "options": [
-      "Testing REST API endpoints that accept many independent query or JSON body parameters.",
-      "Testing multi-step sequential user workflows and state machines where operation order matters.",
-      "Testing complex configuration screens with numerous semi-independent dropdown options.",
-      "Testing web application compatibility across browsers, operating systems, languages, and themes."
+      "REST API endpoints accepting many independent query string or JSON body parameters.",
+      "Multi-step sequential workflows and state machines where operation order matters.",
+      "Complex configuration screens with numerous semi-independent dropdown settings.",
+      "Web app compatibility across browsers, operating systems, locales, and UI themes."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 9 Slayt 26-27: Covering array her satırda tek bir andaki değer kümesine bakar ve işlem SIRASINI yok sayar! Sıralı akışlar ve durum makineleri için Week 6 state transition ve Week 7 stateful model-based testing gerekir."
@@ -4091,12 +4091,12 @@ const QUESTIONS = [
     "id": 293,
     "chapter": 9,
     "topic": "The Oracle Problem in Combinatorial Testing",
-    "question": "PICT generates a 180-row covering array for a pricing API. What crucial piece of information is completely missing from PICT's output, and how do engineers solve it at scale?",
+    "question": "PICT outputs 180 rows for a pricing API. What crucial piece is missing, and how do teams solve it at scale?",
     "options": [
       "Expected outputs (the oracle); at scale, use Week 7 properties, a reference model, or crash/5xx checks.",
-      "Half of the symmetric parameter pairs, which engineers recover by executing the generated matrix twice.",
-      "Valid UTF-8 string payloads for JSON APIs, which teams generate by piping output through ZAP passive scan.",
-      "Parameter column headers in the output table, which engineers restore by passing the /o:3 CLI flag."
+      "Half of the symmetric parameter pairs, which teams recover by executing the matrix twice.",
+      "Valid UTF-8 JSON payloads, which teams build by piping PICT output through ZAP passive scan.",
+      "Column headers in the generated table, which teams restore by adding the /o:3 CLI flag."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 9 Slayt 27: Covering array sana hangi girdileri koşacağını söyler ama doğru çıktının ne olduğunu söylemez (Oracle problemi!). 20 satır elle yazılabilir; yüzlerce satırda otomatik oracle (Week 7 property'leri, basit referans model veya en azından crash/500 yok kontrolü) gerekir."
@@ -4105,12 +4105,12 @@ const QUESTIONS = [
     "id": 294,
     "chapter": 9,
     "topic": "Lockheed Martin & NIST Industry Evidence",
-    "question": "What results did Lockheed Martin and NIST report across eight pilot projects over two years (Hagar et al., IEEE Computer, 2015)?",
+    "question": "What did Lockheed Martin and NIST report across eight 2-year pilot projects (Hagar et al., 2015)?",
     "options": [
-      "Pairwise suites reached 100% mutation score and replaced all unit and integration suites.",
-      "Practical adoption, roughly 20% lower testing cost, and 20% to 50% higher test coverage.",
-      "Only 6-way covering arrays proved practical, whereas 2-way suites found zero field defects.",
-      "Pilot teams dropped combinatorial methods after one month because modeling costs tripled."
+      "Pairwise suites hit 100% mutation score and replaced all unit and integration tests.",
+      "Practical adoption, ~20% lower testing cost, and 20%–50% higher test coverage.",
+      "Only 6-way arrays proved practical, whereas 2-way suites detected zero field defects.",
+      "Pilot teams dropped combinatorial testing after one month as modeling costs tripled."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 9 Slayt 28: Lockheed Martin & NIST'in 2 yıllık 8 pilot projesinde (Hagar et al., 2015) test maliyetinde ~%20 düşüş ve test kapsamasında %20–%50 artış raporlandı. Endüstride en yaygın kullanım alanı configuration testing'dir."
@@ -4119,12 +4119,12 @@ const QUESTIONS = [
     "id": 295,
     "chapter": 9,
     "topic": "Interpreting Zero Failures in Pairwise Suite",
-    "question": "Your pairwise (t = 2) test suite completes with zero failures. What can you NOT conclude from this green run?",
+    "question": "Your 2-way (pairwise) suite passes with zero failures. What can you NOT conclude?",
     "options": [
-      "That every modeled pair of parameter values actually executed at least once during the test run.",
-      "Absence of 3-way+ interaction faults, bugs on omitted values, or sequence/state-dependent defects.",
-      "That the combinatorial generator actually satisfied its configured covering strength of t = 2.",
-      "That every single modeled parameter value appeared in at least one test case inside the matrix."
+      "That every modeled pair of parameter values executed at least once during the run.",
+      "Absence of 3-way+ interaction bugs, omitted-value bugs, or sequence/state defects.",
+      "That the combinatorial generator met its configured covering strength of t = 2.",
+      "That every modeled parameter value appeared in at least one test case in the suite."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 9 Slayt 29 & Open Question 1: Pairwise'ın yeşil geçmesi sadece modele konulan değerlerin tüm 1-way ve 2-way kombinasyonlarının hata vermediğini gösterir; 3-way+ hatalar, modele hiç konmamış değerler ve sıra/state hataları hâlâ saklı olabilir!"
@@ -4133,12 +4133,12 @@ const QUESTIONS = [
     "id": 296,
     "chapter": 9,
     "topic": "Combining Pairwise with Property-Based Testing",
-    "question": "How do combinatorial (pairwise) testing (Week 9) and property-based testing (Week 7) complement each other most effectively?",
+    "question": "How do pairwise testing (Week 9) and property-based testing (Week 7) best complement each other?",
     "options": [
-      "Pairwise systematically covers parameter pairs while Week 7 properties serve as automated row oracles (and vary payloads).",
-      "Restrict Hypothesis generators strictly to 1-way covering arrays so no two configuration parameters interact together.",
-      "Reserve pairwise matrices strictly for pure mathematical functions while using PBT solely for browser/OS compatibility.",
-      "Replace all pairwise model constraints with random PBT shrinking so impossible configurations still execute at runtime."
+      "Pairwise systematically covers parameter pairs while Week 7 properties act as automated row oracles.",
+      "Restrict Hypothesis generators to 1-way arrays so no two configuration parameters interact.",
+      "Use pairwise strictly for pure math functions and PBT solely for browser/OS compatibility.",
+      "Replace pairwise constraints with PBT shrinking so impossible configurations still execute."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 9 Slayt 27 & Open Question 4: Pairwise sistematik girdi çiftlerini üretir, Week 7 property'leri (invariant'lar) ise her satır için otomatik oracle olur! Ayrıca her kombinasyonun içindeki veri alanlarını PBT generator'larıyla zenginleştirebilirsin."
@@ -4147,12 +4147,12 @@ const QUESTIONS = [
     "id": 297,
     "chapter": 9,
     "topic": "Who Writes Constraints & Risk of Wrong Constraints",
-    "question": "What goes wrong if a constraint in a PICT/ACTS model is written too strictly (over-constrained), and who should author/review constraints?",
+    "question": "What happens if a PICT/ACTS constraint is over-constrained, and who should review constraints?",
     "options": [
-      "It crashes the system under test during suite execution; only automated DAST scanners should infer and maintain constraint rules.",
-      "It excludes valid production combinations, leaving blind spots; testers and developers should review constraints against the spec.",
-      "Faulty constraints have zero effect on pairwise coverage because PICT ignores constraint clauses during tuple generation.",
-      "It silently raises covering strength from 2-way to 4-way; only backend developers should author constraint files independently."
+      "The system under test crashes at runtime; only DAST scanners should infer constraint rules.",
+      "Valid combos get excluded (blind spots); testers and devs review rules against the spec.",
+      "Faulty constraints have zero impact because PICT ignores constraint clauses during generation.",
+      "Covering strength silently jumps from 2-way to 4-way; only backend devs should author rules."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 9 Slayt 30 Open Question 5: Constraint aşırı kısıtlayıcı (over-constrained) yazılırsa gerçekte geçerli olan kombinasyonlar yasaklanır ve oradaki bug'lar hiç test edilmez! Eksik (under-constrained) yazılırsa da imkânsız satırlar çıkar. Testçi ve geliştirici şartnameye göre birlikte review etmelidir."
@@ -4161,12 +4161,12 @@ const QUESTIONS = [
     "id": 298,
     "chapter": 9,
     "topic": "Handling Continuous Inputs in Combinatorial Models",
-    "question": "An order API accepts continuous numeric parameters such as total_price and delivery_temperature. How do you include them in a combinatorial model?",
+    "question": "An order API takes continuous numeric inputs (`total_price`, `delivery_temp`). How do you model them?",
     "options": [
-      "Exclude all numeric parameters completely because covering arrays apply only to boolean UI checkboxes.",
-      "Enumerate every representable floating-point value between 0 and 10,000 as an explicit parameter level.",
-      "Collapse each continuous range to its arithmetic mean so every numeric parameter has a single fixed value.",
-      "Discretize each range into equivalence partition representatives, boundary values, and ~ invalid values."
+      "Exclude numeric inputs completely because covering arrays apply only to boolean checkboxes.",
+      "Enumerate every floating-point value from 0 to 10,000 as an explicit parameter level.",
+      "Collapse each range to its arithmetic mean so every numeric parameter has one fixed value.",
+      "Discretize each range into equivalence class reps, boundary values, and ~ invalid values."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 9 Slayt 7 & Open Question 3: Sürekli değişkenler (fiyat, sıcaklık) doğrudan sonsuz değer alır; EP ile temsili bölümlere ayrılıp kritik BVA sınır değerleri (ve gerekiyorsa ~ invalid değerler) seçilerek modele konur."
@@ -4175,12 +4175,12 @@ const QUESTIONS = [
     "id": 299,
     "chapter": 9,
     "topic": "PICT Constraint Syntax",
-    "question": "In a PICT model for a Smart Home system, which constraint correctly enforces that whenever Security is 'Armed Away', Lighting must be 'Off'?",
+    "question": "In PICT, which constraint enforces that when `Security` is `'Armed Away'`, `Lighting` must be `'Off'`?",
     "options": [
       "ASSERT [Security] = \"Armed Away\" AND [Lighting] = ~Off;",
       "IF [Security] = \"Armed Away\" THEN [Lighting] = \"Off\";",
-      "WHEN Security == Armed Away FORCE Lighting != On",
-      "{ Security, Lighting } @ 3;"
+      "WHEN Security == Armed Away FORCE Lighting != On;",
+      "{ Security, Lighting } @ 3; REQUIRE Lighting = Off;"
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 9 Slayt 20 & 31: PICT constraint sözdizimi köşeli parantezli parametre adlarıyla IF [Param] = \"Val\" THEN [Other] = \"Val\"; biçimindedir."
@@ -4189,7 +4189,7 @@ const QUESTIONS = [
     "id": 300,
     "chapter": 9,
     "topic": "Group 1-10 Bistro Pairwise Application",
-    "question": "In a Bistro order API, a pairwise test covers 3 parameters: order_type (3 values: dine_in, takeaway, delivery), payment_method (3 values: cash, card, voucher), and coupon (2 values: none, ten_pct). What are the full combinations and the pairwise lower bound?",
+    "question": "Bistro API has `order_type` (3), `payment_method` (3), and `coupon` (2). What are total combos and 2-way lower bound?",
     "options": [
       "18 full combinations (3 × 3 × 2); pairwise lower bound is 9 tests (3 × 3).",
       "8 full combinations (3 + 3 + 2); pairwise lower bound is 6 tests (3 × 2).",
@@ -4203,12 +4203,12 @@ const QUESTIONS = [
     "id": 301,
     "chapter": 9,
     "topic": "Generalization of NIST Studies Question",
-    "question": "The classic NIST fault-interaction studies (Mozilla, Apache, NASA, FDA) were published between 1999 and 2004. How should a test engineer check whether similar interaction strengths hold for a modern microservice web app?",
+    "question": "NIST's fault studies date from 1999–2004. How should you verify if similar t-way strengths hold for your app?",
     "options": [
-      "Mandate exhaustive 6-way covering arrays on every pull request regardless of CI build runtime or cloud budget.",
-      "Abandon combinatorial testing entirely because cloud and browser architectures evolved significantly after 2004.",
-      "Audit internal bug trackers and postmortems to measure how many parameters triggered past production defects.",
-      "Assume 1-way testing is fully sufficient because modern microservice frameworks prevent multi-parameter bugs."
+      "Mandate 6-way covering arrays on every pull request regardless of CI time or cloud budget.",
+      "Drop combinatorial testing entirely because cloud and browser stacks evolved after 2004.",
+      "Audit your bug tracker and postmortems to measure how many parameters triggered past bugs.",
+      "Assume 1-way suffices because modern microservice frameworks prevent multi-parameter faults."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 9 Slayt 28 Think: Eski verileri körü körüne genellemek yerine kendi projenin/kurumunun geçmiş hata raporlarını (bug tracker / postmortem) inceleyip kaç parametrenin hataları tetiklediğini ampirik olarak ölçmek en sağlıklı mühendislik yaklaşımıdır."
@@ -4217,12 +4217,12 @@ const QUESTIONS = [
     "id": 302,
     "chapter": 10,
     "topic": "IBM Cost of a Data Breach 2026",
-    "question": "According to IBM's Cost of a Data Breach Report 2026, roughly how long does it take on average to identify and contain a breach, and why does a 200-day breach cost far more than a 30-day breach?",
+    "question": "Per IBM's 2026 report, what is the mean breach identify+contain time, and why does 200 days cost far more than 30?",
     "options": [
-      "247 days (183 identify + 64 contain); longer dwell time expands lateral movement, data theft, recovery effort, and fines.",
-      "365 days (200 identify + 165 contain); IBM data shows detection duration has no measurable effect on total breach cost.",
-      "64 days (32 identify + 32 contain); healthcare consistently records the lowest average breach cost across all sectors.",
-      "24 days (18 identify + 6 contain); extended breaches mainly increase routine cloud hosting and server electricity expenses."
+      "247 days (183 + 64); longer dwell time widens lateral movement, theft, cleanup, and fines.",
+      "365 days (200 + 165); IBM found detection duration has no measurable effect on breach cost.",
+      "64 days (32 + 32); healthcare consistently has the lowest average breach cost of all sectors.",
+      "24 days (18 + 6); extended breaches mostly raise routine cloud hosting and electricity bills."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 10 Slayt 5 Think: IBM 2026 raporuna göre küresel ortalama maliyet $4.99M (sağlık en pahalı: $6.64M), ortalama tespit+durdurma 247 gün (183 + 64). Saldırgan içeride ne kadar uzun kalırsa o kadar çok sistem/veri ele geçirir, temizlik ve yasal cezalar katlanır."
@@ -4231,12 +4231,12 @@ const QUESTIONS = [
     "id": 303,
     "chapter": 10,
     "topic": "Four Landmark Breaches Comparison",
-    "question": "Consider four major breaches: Equifax (2017), SolarWinds (2020), Log4Shell (2021), and MOVEit (2023). Which ONE could have been found by testing the company's own application code, and what was needed for the others?",
+    "question": "Among Equifax (2017), SolarWinds (2020), Log4Shell (2021), and MOVEit (2023), which ONE was an own-code bug?",
     "options": [
-      "Only SolarWinds stemmed from a custom application unit-test gap; Equifax, Log4Shell, and MOVEit were hardware failures.",
-      "Only Equifax involved a custom application defect; SolarWinds, Log4Shell, and MOVEit resulted from stolen backup media.",
-      "Only MOVEit (own-code SQLi via SAST/DAST); Equifax and Log4Shell needed SCA/patching, and SolarWinds needed build integrity.",
-      "All four breaches were custom-code SQL injection bugs that a single unauthenticated passive ZAP scan would have flagged."
+      "Only SolarWinds came from a custom unit-test gap; Equifax, Log4Shell, and MOVEit were hardware bugs.",
+      "Only Equifax involved a custom application bug; SolarWinds, Log4Shell, and MOVEit used stolen backups.",
+      "Only MOVEit (SQLi via SAST/DAST); Equifax/Log4Shell needed SCA, SolarWinds needed build integrity.",
+      "All four breaches were custom-code SQL injection bugs that a single unauthenticated ZAP scan catches."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 10 Slayt 6-7 Think: MOVEit (2023) şirketin kendi kodundaki SQLi açığıydı (SAST/DAST yakalardı). Equifax (Apache Struts) ve Log4Shell (Log4j) 3. parti kütüphane açıklarıydı (SCA + yama yönetimi). SolarWinds ise build pipeline'a enjekte edilen arka kapıydı (supply chain / build güvenliği)!"
@@ -4245,12 +4245,12 @@ const QUESTIONS = [
     "id": 304,
     "chapter": 10,
     "topic": "Security Across SDLC - SAST vs SCA vs DAST",
-    "question": "Which security testing technique inspects third-party libraries and dependencies during the Build phase and would have flagged Log4Shell?",
+    "question": "Which security testing technique inspects third-party dependencies at Build time and would flag Log4Shell?",
     "options": [
-      "Manual UI exploratory usability testing.",
-      "SCA (Software Composition Analysis).",
-      "DAST (Dynamic Application Security Testing).",
-      "SAST (Static Application Security Testing) of custom business logic only."
+      "Manual exploratory UI testing focused on user workflows and layout consistency.",
+      "SCA (Software Composition Analysis) checking dependencies against CVE databases.",
+      "DAST (Dynamic Application Security Testing) probing the running web application.",
+      "SAST (Static Application Security Testing) reading only custom business logic."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 10 Slayt 8: Design → Threat Modeling; Code → SAST (kendi kaynak kodunu çalıştırmadan okur); Build → SCA (3. parti kütüphaneleri CVE veritabanına karşı tarar — Log4Shell!); Test → DAST (çalışan uygulamaya dışarıdan saldırır — ZAP!); Release/Run → Pentest + Logging/Monitoring."
@@ -4259,12 +4259,12 @@ const QUESTIONS = [
     "id": 305,
     "chapter": 10,
     "topic": "Threat Modeling Four Questions",
-    "question": "What are the four classic questions that structure the Threat Modeling process?",
+    "question": "What are the four classic questions that structure Threat Modeling?",
     "options": [
-      "(1) Which browser is used? (2) What is the p95 latency? (3) How many pods run? (4) What is the MTBF?",
-      "(1) Who wrote the code? (2) How many lines changed? (3) What is the DREAD score? (4) Is CI green?",
-      "(1) What is the budget? (2) Which vendor is cheapest? (3) Is Docker installed? (4) Are logs compressed?",
-      "(1) What are we building? (2) What can go wrong? (3) What will we do about it? (4) Did we do a good job?"
+      "(1) Which browser? (2) What is p95 latency? (3) How many pods run? (4) What is the MTBF?",
+      "(1) Who wrote it? (2) How many lines changed? (3) What is DREAD? (4) Is the CI build green?",
+      "(1) What is the budget? (2) Which vendor is cheapest? (3) Is Docker up? (4) Are logs zipped?",
+      "(1) What are we building? (2) What can go wrong? (3) What will we do? (4) Did we do well?"
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 10 Slayt 10: Threat Modeling 4 döngüsel sorudan oluşur: (1) Ne inşa ediyoruz? (DFD), (2) Ne ters gidebilir? (STRIDE), (3) Ne yapacağız? (Mitigation), (4) İyi iş çıkardık mı? (Doğrulama)."
@@ -4273,7 +4273,7 @@ const QUESTIONS = [
     "id": 306,
     "chapter": 10,
     "topic": "STRIDE - Spoofing vs Elevation of Privilege",
-    "question": "Which pair correctly maps STRIDE threat categories to the exact security property each threat breaks?",
+    "question": "Which pair correctly maps STRIDE threats to the exact security property each breaks?",
     "options": [
       "Spoofing breaks Availability; Elevation of Privilege breaks Non-repudiation.",
       "Spoofing breaks Authentication; Elevation of Privilege breaks Authorization.",
@@ -4287,12 +4287,12 @@ const QUESTIONS = [
     "id": 307,
     "chapter": 10,
     "topic": "STRIDE - Tampering, Repudiation, Info Disclosure, DoS",
-    "question": "A customer deletes the audit log and claims 'I never placed that 2,000 TL order', and the server has no record proving they did. Which STRIDE threat and broken security property does this illustrate?",
+    "question": "A user deletes the audit log and denies placing a 2,000 TL order, with no server proof. Which STRIDE threat is this?",
     "options": [
-      "Information Disclosure, breaking Integrity.",
-      "Repudiation, breaking Non-repudiation.",
-      "Tampering, breaking Availability.",
-      "Denial of Service, breaking Confidentiality."
+      "Information Disclosure, which breaks the Data Integrity property.",
+      "Repudiation, which breaks the Non-repudiation security property.",
+      "Tampering, which breaks the system Availability security property.",
+      "Denial of Service, which breaks the Confidentiality property."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 10 Slayt 11-12: STRIDE tam tablosu — Spoofing→Authentication, Tampering→Integrity, Repudiation→Non-repudiation, Information Disclosure→Confidentiality, DoS→Availability, Elevation of Privilege→Authorization."
@@ -4301,12 +4301,12 @@ const QUESTIONS = [
     "id": 308,
     "chapter": 10,
     "topic": "STRIDE - Information Disclosure Example",
-    "question": "When an application catches an internal database error and returns the full SQL query, table names, and stack trace in the HTTP 500 JSON body, which STRIDE category is primarily violated?",
+    "question": "An HTTP 500 JSON error returns the raw SQL query, table names, and stack trace. Which STRIDE threat is violated?",
     "options": [
       "Elevation of Privilege (breaking Authorization).",
       "Information Disclosure (breaking Confidentiality).",
-      "Repudiation (breaking Non-repudiation).",
-      "Denial of Service (breaking Availability)."
+      "Repudiation (breaking Non-repudiation of actions).",
+      "Denial of Service (breaking service Availability)."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 10 Slayt 11-12: Hata mesajlarında hassas veri/stack trace sızdırmak veya fişte tam kart numarası göstermek Information Disclosure (Confidentiality ihlali) örneğidir."
@@ -4315,12 +4315,12 @@ const QUESTIONS = [
     "id": 309,
     "chapter": 10,
     "topic": "Trust Boundary Threat Analysis",
-    "question": "In an online ordering system (Browser -> Web Server -> Payment Provider), an attacker sends a forged 'payment_succeeded' webhook directly to the Web Server pretending to be the Payment Provider. Which trust boundary and STRIDE threats are involved?",
+    "question": "An attacker sends a forged `payment_succeeded` webhook to Web Server posing as Payment Provider. Which boundary & threats?",
     "options": [
-      "Browser <-> Payment Provider boundary; Denial of Service (exhausted checkout pool) and Repudiation only.",
-      "Developer <-> CI/CD repository boundary; Repudiation (unsigned git commits) and Elevation of Privilege only.",
-      "Web Server <-> Payment Provider boundary; Spoofing (forged sender) and Tampering (altered payment status).",
-      "Web Server <-> Database storage boundary; Information Disclosure (leaked schema) and Availability only."
+      "Browser <-> Payment Provider; Denial of Service (pool exhaustion) and Repudiation only.",
+      "Developer <-> CI/CD repository; Repudiation (unsigned git commits) and Privilege Escalation.",
+      "Web Server <-> Payment Provider; Spoofing (forged sender) and Tampering (fake payment status).",
+      "Web Server <-> Database storage; Information Disclosure (leaked schema) and Availability."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 10 Slayt 12 Think: Web Server ↔ Payment Provider güven sınırında imza/HMAC doğrulaması yoksa saldırgan kendini ödeme sağlayıcı gibi tanıtıp (Spoofing) sahte ödeme onayıyla sipariş durumunu bozabilir (Tampering)."
@@ -4329,12 +4329,12 @@ const QUESTIONS = [
     "id": 310,
     "chapter": 10,
     "topic": "Why Microsoft Abandoned DREAD",
-    "question": "Why did Microsoft stop using its own DREAD risk-scoring model by 2008, and which factor caused the most disagreement?",
+    "question": "Why did Microsoft abandon DREAD by 2008, and which factor sparked the most disagreement?",
     "options": [
-      "DREAD's taxonomy could score Denial of Service outages only and lacked rules for injection flaws.",
-      "The unweighted arithmetic formula for averaging five risk criteria proved mathematically inconsistent.",
-      "Evaluators assigned wildly different subjective scores to the same threat, especially on Discoverability.",
-      "Regulatory auditors prohibited DREAD risk matrices under European GDPR and Turkish TCK compliance rules."
+      "DREAD's taxonomy could score Denial of Service outages only and omitted injection flaws.",
+      "The unweighted average formula across five risk criteria proved mathematically inconsistent.",
+      "Evaluators gave wildly different subjective scores to the same threat, especially Discoverability.",
+      "Auditors banned DREAD risk matrices under European GDPR and Turkish TCK compliance rules."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 10 Slayt 14: DREAD'in aritmetiği değil, içine girilen öznel (subjektif) puanlar sorundu! Farklı kişiler aynı açığa çok farklı puanlar verdi; özellikle Discoverability en çok tartışılan faktördü. Microsoft 2008'de DREAD'i bıraktı."
@@ -4343,12 +4343,12 @@ const QUESTIONS = [
     "id": 311,
     "chapter": 10,
     "topic": "CVSS vs DREAD",
-    "question": "How does CVSS (Common Vulnerability Scoring System, maintained by FIRST, current version v4.0) improve over DREAD?",
+    "question": "How does CVSS (maintained by FIRST, currently v4.0) improve over DREAD?",
     "options": [
-      "It completely replaces STRIDE threat modeling and eliminates the need for DAST scans or pentesting.",
-      "It derives a 0–10 score from defined, repeatable technical metrics instead of subjective 1–10 guesses.",
-      "It automatically generates and deploys production server hotfixes without requiring engineering review.",
-      "It guarantees identical business-risk impact for any two organizations regardless of deployment context."
+      "Replaces STRIDE threat modeling completely and eliminates DAST scans or pentesting.",
+      "Computes a repeatable 0–10 score from defined technical metrics instead of 1–10 guesses.",
+      "Automatically generates and deploys production hotfixes without engineering review.",
+      "Guarantees identical business-risk impact for any two firms regardless of deployment."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 10 Slayt 14: CVSS (FIRST, güncel v4.0) tanımlı ve nesnel metriklerden 0–10 arası tekrarlanabilir puan üretir (ör. MOVEit SQLi = 9.8). Yine de tek bir skora körü körüne güvenilmemeli, iş bağlamı da dikkate alınmalıdır."
@@ -4357,12 +4357,12 @@ const QUESTIONS = [
     "id": 312,
     "chapter": 10,
     "topic": "OWASP Top 10:2025 New Categories",
-    "question": "Which two categories are NEW in the OWASP Top 10:2025 list compared to the 2021 edition, and where did Server-Side Request Forgery (SSRF) move?",
+    "question": "Which two categories are NEW in OWASP Top 10:2025 (vs 2021), and where did SSRF move?",
     "options": [
-      "A04 Cryptographic Failures and A07 Authentication Failures are new; SSRF was merged into A03 Supply Chain.",
-      "A02 Security Misconfiguration and A06 Insecure Design are new; SSRF was dropped as an obsolete threat.",
-      "A03 Software Supply Chain Failures and A10 Mishandling of Exceptional Conditions; SSRF merged into A01.",
-      "A01 Broken Access Control and A05 Injection are new additions; SSRF moved into A10 Exceptional Conditions."
+      "A04 Crypto Failures and A07 Auth Failures are new; SSRF merged into A03.",
+      "A02 Misconfiguration and A06 Insecure Design are new; SSRF was retired.",
+      "A03 Supply Chain Failures and A10 Exceptional Conditions; SSRF merged into A01.",
+      "A01 Broken Access Control and A05 Injection are new; SSRF moved to A10."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 10 Slayt 16: OWASP Top 10:2025'te A03 (Software Supply Chain Failures — ör. SolarWinds/Log4Shell) ve A10 (Mishandling of Exceptional Conditions) YENİDİR! 2021'de ayrı olan SSRF artık A01 Broken Access Control altındadır; Injection ise A03'ten A05'e kaymıştır!"
@@ -4371,12 +4371,12 @@ const QUESTIONS = [
     "id": 313,
     "chapter": 10,
     "topic": "OWASP Top 10:2025 Injection Numbering Shift",
-    "question": "An older slide deck labels SQL Injection as 'A03: SQL Injection'. Under the OWASP Top 10:2025 classification, what is Injection's current category code?",
+    "question": "Old slides list SQL Injection as 'A03'. What is Injection's code in OWASP Top 10:2025?",
     "options": [
-      "A05: Injection (A03 is now Supply Chain Failures).",
-      "A10: Injection (shifted to the bottom of the 2025 list).",
-      "A03: Injection (its numbering stayed unchanged in 2025).",
-      "A01: Injection (replacing Broken Access Control)."
+      "A05: Injection (A03 is now Software Supply Chain Failures).",
+      "A10: Injection (shifted to the bottom of the 2025 ranking).",
+      "A03: Injection (its numbering stayed unchanged from 2021).",
+      "A01: Injection (replacing Broken Access Control at the top)."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 10 Slayt 16-17: Hoca Slayt 16'da özellikle uyarıyor: Injection 2021'de A03 idi ama 2025 listesinde A05'e taşındı (A03 artık Software Supply Chain Failures!)."
@@ -4385,12 +4385,12 @@ const QUESTIONS = [
     "id": 314,
     "chapter": 10,
     "topic": "A06 Insecure Design Detection",
-    "question": "Why can NO automated vulnerability scanner (such as ZAP) reliably detect A06: Insecure Design, and which activity from Week 10 CAN catch it?",
+    "question": "Why can NO scanner like ZAP reliably find A06: Insecure Design, and what Week 10 activity CAN?",
     "options": [
-      "Dynamic scanners cannot decrypt TLS/HTTPS traffic, whereas build-phase SCA tools reliably flag insecure design.",
-      "Insecure design reflects hardware resource exhaustion best uncovered through a 24-hour production soak test.",
-      "It stems from missing architectural controls rather than payload patterns; design-time Threat Modeling catches it.",
-      "A06 applies strictly to native mobile codebases in Swift, whereas ZAP inspects only compiled Java web bytecode."
+      "Dynamic scanners cannot decrypt TLS traffic, whereas build-phase SCA flags insecure design.",
+      "Insecure design is hardware exhaustion uncovered only by a 24-hour production soak test.",
+      "Missing architectural controls, not payload patterns; Threat Modeling catches it.",
+      "A06 applies strictly to native Swift mobile apps, while ZAP inspects only compiled Java."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 10 Slayt 30 Think: A06 Insecure Design kodlama hatası değil mimari/tasarım eksikliğidir (ör. rate limit hiç tasarlanmamış, güvenlik sorusuyla şifre sıfırlama). Otomatik tarayıcı iş tasarımını bilmediği için bunu bulamaz; tasarım aşamasındaki Threat Modeling yakalar!"
@@ -4399,12 +4399,12 @@ const QUESTIONS = [
     "id": 315,
     "chapter": 10,
     "topic": "SQL Injection Root Cause & Parameterized Queries",
-    "question": "Why does a parameterized query (prepared statement) completely stop SQL injection, whereas manually stripping single quotes (') from user input does NOT?",
+    "question": "Why do parameterized queries stop SQLi while stripping single quotes (') from input fails?",
     "options": [
-      "Parameterized queries encrypt database tables with AES-256 at rest, whereas quote stripping is supported only in PostgreSQL drivers.",
-      "Parameterized queries separate SQL code from data; quote stripping misses numeric SQLi (id = 1 OR 1=1), bypasses, and breaks O'Brien.",
-      "Manual quote stripping neutralizes every SQL injection vector, whereas prepared statements exist mainly to accelerate ORDER BY sorting.",
-      "Parameterized queries execute inside the client browser DOM to sanitize form inputs before the HTTP request reaches the web server."
+      "They encrypt database tables with AES-256 at rest, while quote stripping works only in PostgreSQL.",
+      "They separate SQL code from data; stripping quotes misses numeric SQLi (id=1 OR 1=1) and breaks O'Brien.",
+      "Quote stripping blocks all SQLi vectors, whereas prepared statements mainly speed up ORDER BY sorts.",
+      "Parameterized queries run inside the browser DOM to sanitize forms before requests hit the server."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 10 Slayt 18 & Open Question 2: Parameterized query komut (SQL şablonu) ile veriyi (değer) veritabanına ayrı iletir; girdi asla komut olarak ayrıştırılmaz. Tırnak silmek sayısal enjeksiyonlarda (WHERE id = 1 OR 1=1) işe yaramaz, encoding ile atlatılır ve O'Brien gibi geçerli girdileri bozar."
@@ -4413,12 +4413,12 @@ const QUESTIONS = [
     "id": 316,
     "chapter": 10,
     "topic": "SQL Injection with AND Password Precedence",
-    "question": "A login endpoint builds: SELECT * FROM users WHERE username = '<input>' AND password = '<pwd>';. Why does typing only ' OR '1'='1 in the username field usually FAIL to log in as admin, and what else does the attacker need?",
+    "question": "In `WHERE username='<in>' AND password='<pwd>'`, why does `' OR '1'='1` alone fail, and what else is needed?",
     "options": [
-      "Relational databases automatically reject login predicates containing tautologies such as the literal digit 1.",
-      "Standard SQL forbids combining OR and AND predicates in one WHERE clause without nested subqueries or UNION.",
-      "AND binds tighter than OR (leaving the password check active); the attacker needs a SQL comment (--) to drop it.",
-      "The attacker must also embed the database host IP address and schema name directly inside the username input."
+      "Relational databases automatically reject login predicates containing tautologies like `1`.",
+      "Standard SQL forbids mixing OR and AND in one WHERE clause without nested subqueries.",
+      "AND binds tighter than OR (password check stays active); a SQL comment (`--`) must drop it.",
+      "The attacker must also embed the database host IP and schema name inside the username field."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 10 Slayt 18 Think & Slayt 26 Juice Shop Lab #2: SQL'de AND önceliği OR'dan yüksektir! ' OR '1'='1 tek başına AND password = 'x' kısmını devre dışı bırakmaz. Saldırganın sorgunun geri kalanını yorum satırı yapıp yok etmek için '--' (ör. admin'-- veya ' OR 1=1--) eklemesi gerekir."
@@ -4427,12 +4427,12 @@ const QUESTIONS = [
     "id": 317,
     "chapter": 10,
     "topic": "IDOR (Broken Access Control) Proper Fix",
-    "question": "An API serves user profiles at GET /api/user/123, and a logged-in user can view another user's profile simply by changing the URL to /api/user/124 (IDOR). Which fix truly eliminates this vulnerability?",
+    "question": "A logged-in user reads another user's profile by changing `GET /api/user/123` to `124` (IDOR). What truly fixes it?",
     "options": [
-      "Replace sequential IDs (123, 124) with Base64-encoded tokens while omitting any server-side ownership check.",
-      "Move the user ID from the URL path into a POST JSON body so ZAP passive scanning stops reporting it.",
-      "Verify server-side that the authenticated user is authorized to access resource 124 before returning it.",
-      "Store the user ID inside a hidden HTML form input so casual browsers cannot alter it in the address bar."
+      "Replace sequential IDs with Base64 tokens while omitting any server-side ownership check.",
+      "Move the user ID from the URL path into a POST JSON body so ZAP passive scan stops alerting.",
+      "Verify server-side that the logged-in user is authorized for resource 124 before returning.",
+      "Store the user ID in a hidden HTML input so casual users cannot edit it in the address bar."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 10 Slayt 17-18: ID'yi gizlemek, body'ye taşımak veya zor tahmin edilir yapmak IDOR'u ÇÖZMEZ (security through obscurity)! Tek gerçek çözüm sunucu tarafında (server-side) oturum açmış kullanıcının o kaynağa erişim yetkisini doğrulamaktır."
@@ -4443,10 +4443,10 @@ const QUESTIONS = [
     "topic": "ZAP Governance & Identity (2026)",
     "question": "Which statement accurately describes ZAP (Zed Attack Proxy) as of 2026?",
     "options": [
-      "Commercial closed-source SAST static analyzer maintained exclusively inside Microsoft Azure DevOps.",
-      "Enterprise SCA package proxy that halts Maven and Gradle builds whenever Log4j is absent from POMs.",
-      "Free Apache 2.0 open-source DAST tool; it left OWASP in Aug 2023 and joined Checkmarx in Sep 2024.",
-      "Open-source Python unit-testing framework created by OWASP to replace pytest in security pipelines."
+      "Commercial closed-source SAST analyzer maintained exclusively inside Microsoft Azure DevOps.",
+      "Enterprise SCA proxy that halts Maven and Gradle builds whenever Log4j is absent from POMs.",
+      "Apache 2.0 open-source DAST tool; left OWASP in Aug 2023 and joined Checkmarx in Sep 2024.",
+      "Open-source Python unit-testing framework built by OWASP to replace pytest in CI pipelines."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 10 Slayt 20: ZAP açık kaynak (Apache 2.0) bir DAST aracıdır. Ağustos 2023'te OWASP'tan ayrıldı; Eylül 2024'ten beri çekirdek ekibi Checkmarx bünyesinde ('ZAP by Checkmarx', sürüm 2.17.0, Java 17+)."
@@ -4455,12 +4455,12 @@ const QUESTIONS = [
     "id": 319,
     "chapter": 10,
     "topic": "Evaluating a Tool After Ownership Change",
-    "question": "An open-source security tool used in your CI pipeline changes its sponsoring organization and branding. What should your engineering team verify before continuing to use it?",
+    "question": "An open-source security tool in your CI changes sponsor and branding. What should your team verify first?",
     "options": [
-      "Ignore the governance change completely provided the container registry URL and Docker tag remain unchanged.",
-      "Remove the scanner immediately without review because sponsor transfers automatically revoke Apache 2.0 rights.",
-      "Verify licence stability, new telemetry/data sharing, active security maintenance, and vendor lock-in risk.",
-      "Replace all automated CI security scans permanently with manual DREAD risk-scoring spreadsheets per release."
+      "Ignore the governance shift completely as long as the Docker registry URL and tag stay intact.",
+      "Remove the scanner immediately because sponsor transfers automatically revoke Apache 2.0 rights.",
+      "Licence stability, new telemetry/data sharing, active security patches, and vendor lock-in.",
+      "Replace all automated CI scans permanently with manual DREAD scoring spreadsheets per release."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 10 Slayt 20 Think: Bir araç sahip değiştirdiğinde lisans (hâlâ Apache 2.0 mı?), gizli telemetri/veri gönderimi, aktif bakım/güvenlik yamaları ve vendor lock-in riski kontrol edilmelidir."
@@ -4469,12 +4469,12 @@ const QUESTIONS = [
     "id": 320,
     "chapter": 10,
     "topic": "ZAP Capabilities & SARIF",
-    "question": "Which combination of capabilities does ZAP provide for testing and CI integration?",
+    "question": "Which set of capabilities does ZAP provide for security testing and CI integration?",
     "options": [
-      "Combinatorial IPOG covering-array generation, Java bytecode mutation scoring, and interactive TLA+ state-trace analysis.",
-      "Zero-downtime database schema migrations, Kubernetes pod orchestration, and automated canary production load balancing.",
-      "Intercepting proxy, traditional/AJAX spiders, passive/active scans, Automation YAML, and HTML/JSON/XML/MD/SARIF reports.",
-      "Formal theorem proving, static abstract interpretation, OS kernel debugging, and automated hardware thermal-stress cycling."
+      "IPOG covering-array generation, Java bytecode mutation scoring, and TLA+ state-trace analysis.",
+      "Zero-downtime schema migrations, Kubernetes pod scheduling, and canary production load balancing.",
+      "Intercepting proxy, traditional/AJAX spiders, passive/active scans, YAML automation, HTML/JSON/SARIF.",
+      "Formal theorem proving, abstract interpretation, OS kernel debugging, and hardware thermal stress."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 10 Slayt 21: ZAP intercepting proxy, Spider + AJAX Spider, Passive/Active scan, Docker/GitHub Actions + Automation Framework YAML ve HTML/JSON/XML/Markdown/SARIF rapor çıktıları sunar."
@@ -4483,12 +4483,12 @@ const QUESTIONS = [
     "id": 321,
     "chapter": 10,
     "topic": "Passive Scan Permission Trap",
-    "question": "A developer says: 'ZAP's passive scanner does not send attack payloads, so I can point ZAP + its spider at our competitor's live website without asking permission.' Why is this dangerously wrong?",
+    "question": "A dev claims ZAP passive scan sends no payloads, so spidering a competitor needs no consent. Why is this wrong?",
     "options": [
-      "Running ZAP in passive mode requires deploying an instrumentation agent directly onto the target's production database.",
-      "ZAP's passive engine supports only unencrypted localhost traffic and aborts with TLS errors on external HTTPS websites.",
-      "ZAP silently escalates into an aggressive active SQL injection scan whenever its spider encounters an HTML login form.",
-      "Spidering still sends traffic and clicks every link (even 'delete' actions), and unauthorized scanning violates law/policy."
+      "Running passive mode requires installing an instrumentation agent directly on the target database.",
+      "ZAP passive mode supports only unencrypted localhost traffic and fails with TLS errors on HTTPS.",
+      "ZAP silently switches into active SQL injection mode whenever its spider sees an HTML login form.",
+      "Spidering still sends traffic and clicks every link (even 'delete'), and unauthorized scanning is illegal."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 10 Slayt 22-23: Kritik nüans! Pasif tarayıcı ekstra saldırı payload'ı yollamaz AMA onu besleyen spider sitedeki her linke (hatta 'delete' linklerine bile!) tıklar. Dolayısıyla pasif tarama bile kesinlikle yazılı izin gerektirir!"
@@ -4497,12 +4497,12 @@ const QUESTIONS = [
     "id": 322,
     "chapter": 10,
     "topic": "Active Scan Coverage Dependency",
-    "question": "Why might ZAP's active scanner miss a critical SQL injection vulnerability on an admin-only endpoint /api/admin/export?",
+    "question": "Why might ZAP's active scanner miss a critical SQLi on an admin-only endpoint `/api/admin/export`?",
     "options": [
-      "Active scanners inspect missing HTTP security headers only and never inject SQL test payloads.",
-      "SQL injection cannot be verified dynamically over HTTP and requires formal TLA+ model checking.",
-      "Active scanners only probe URLs and parameters discovered via spidering or authenticated browsing.",
-      "ZAP's default scan policy automatically excludes any path containing 'admin' to avoid false positives."
+      "Active scanners check missing HTTP security headers only and never inject SQL test payloads.",
+      "SQL injection cannot be tested dynamically over HTTP and requires formal TLA+ model checking.",
+      "Active scanners only probe URLs and parameters found via spidering or authenticated browsing.",
+      "ZAP's default policy excludes any path containing `admin` to prevent false-positive alerts."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 10 Slayt 23: Active scanner yalnızca spider'ın veya senin gezinerek keşfettiği sayfa/parametrelere saldırır; hiç görmediği (ör. oturum açılmadığı için ulaşılamayan) bir endpoint'i asla tarayamaz!"
@@ -4511,12 +4511,12 @@ const QUESTIONS = [
     "id": 323,
     "chapter": 10,
     "topic": "What Automated Scanners Miss",
-    "question": "Why do automated DAST scanners like ZAP rarely discover Broken Access Control (IDOR) or business-logic flaws such as paying for an order with a negative amount?",
+    "question": "Why do DAST scanners like ZAP rarely catch IDOR or business-logic bugs like paying a negative amount?",
     "options": [
-      "IDOR and negative-amount defects occur strictly in static HTML templates without backend API handlers.",
-      "DAST tools are legally prohibited from transmitting negative numeric values inside JSON API bodies.",
-      "ZAP's active engine analyzes only client-side CSS and HTML forms while skipping REST JSON endpoints.",
-      "Scanners match known technical patterns and lack knowledge of domain rules or per-user authorization."
+      "IDOR and negative-amount bugs occur strictly in static HTML templates without backend handlers.",
+      "DAST tools are legally prohibited from sending negative numbers inside JSON API request bodies.",
+      "ZAP's active engine analyzes only client-side CSS and HTML forms while skipping REST JSON APIs.",
+      "Scanners match technical patterns and lack knowledge of domain rules or per-user permissions."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 10 Slayt 23 & Open Question 3: Tarayıcılar sadece bilinen teknik kalıpları (pattern) arar; hangi kullanıcının hangi veriye yetkili olduğunu (IDOR / Elevation of Privilege) veya iş kurallarını (negatif ödeme) bilemez — bunlar insan testçi / threat modeling ister!"
@@ -4525,12 +4525,12 @@ const QUESTIONS = [
     "id": 324,
     "chapter": 10,
     "topic": "Interpreting Zero High-Risk ZAP Alerts",
-    "question": "A ZAP scan of your web app finishes with zero High-Risk alerts. What can you conclude, and what can you NOT conclude?",
+    "question": "A ZAP scan finishes with zero High-Risk alerts. What can and can you NOT conclude?",
     "options": [
-      "The codebase contains zero Medium or Low alerts and has no SQL injection flaws in any authenticated or hidden route.",
-      "The application demonstrably complies with all ten risk categories defined in the OWASP Top 10:2025 security baseline.",
-      "No high-risk matches on reached URLs, NOT full security — unseen paths, IDOR, logic, design, and SCA gaps remain.",
-      "Engineering can safely waive manual penetration testing, code review, and STRIDE threat modeling for this release."
+      "The app has zero Medium/Low alerts and no SQL injection flaws in any authenticated or hidden route.",
+      "The application demonstrably complies with all ten risk categories in the OWASP Top 10:2025 baseline.",
+      "No high-risk hits on reached URLs—NOT full security; unseen paths, IDOR, logic, design, SCA stay.",
+      "Engineering can safely skip manual pentesting, code review, and STRIDE threat modeling this release."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 10 Slayt 28 Open Question 1: Sıfır high-risk alert uygulamanın güvenli olduğu anlamına GELMEZ! Keşfedilmeyen endpoint'ler, IDOR/yetki hataları, iş mantığı açıkları, A06 Insecure Design ve A03 Supply Chain (SCA) tarayıcının kör noktalarıdır."
@@ -4541,10 +4541,10 @@ const QUESTIONS = [
     "topic": "STRIDE Categories Missed by Scanners",
     "question": "Which STRIDE categories does an automated DAST scanner like ZAP most rarely detect?",
     "options": [
-      "Information Disclosure from missing HTTP security headers and deprecated TLS cipher suites.",
-      "Tampering via reflected cross-site scripting (XSS) on unauthenticated public search forms.",
-      "Information Disclosure via basic error-based SQL injection on public query-string fields.",
-      "Repudiation (hidden audit logs) and Elevation of Privilege (unknown role/authorization rules)."
+      "Information Disclosure from missing HTTP security headers and weak TLS cipher suites.",
+      "Tampering via reflected cross-site scripting (XSS) on public unauthenticated forms.",
+      "Information Disclosure via error-based SQL injection on public query-string fields.",
+      "Repudiation (hidden audit logs) and Elevation of Privilege (unknown role/auth rules)."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 10 Slayt 28 Open Question 3: Otomatik DAST tarayıcısı dışarıdan baktığı için içeride audit log tutulup tutulmadığını (Repudiation) ve hangi rolün hangi kaynağa yetkili olduğunu (Elevation of Privilege / IDOR) bilemez."
@@ -4553,12 +4553,12 @@ const QUESTIONS = [
     "id": 326,
     "chapter": 10,
     "topic": "Professional Security Report Contents",
-    "question": "What essential elements turn a raw ZAP finding into an actionable professional security report?",
+    "question": "What essential elements turn a raw ZAP alert into an actionable professional security report?",
     "options": [
-      "Risk-graded executive summary, description/impact, affected URL + payload evidence, fixes, CWE links, and post-fix re-test.",
-      "An unfiltered dump of production server environment variables, raw database credentials, and unredacted customer passwords.",
-      "A single browser homepage screenshot paired with one aggregate DREAD score and no affected endpoint URLs or remediation notes.",
-      "A summary table of total HTTP 200/404/500 response counts omitting vulnerable routes, proof-of-concept payloads, and fixes."
+      "Risk summary, description/impact, affected URL + payload evidence, fixes, CWE links, and re-test.",
+      "An unfiltered dump of production env vars, raw database credentials, and unredacted passwords.",
+      "One homepage screenshot plus a single DREAD score, omitting affected URLs and remediation steps.",
+      "A table of HTTP 200/404/500 counts omitting vulnerable routes, proof-of-concept payloads, and fixes."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 10 Slayt 24 & 27: İyi güvenlik raporu: Risk dağılımlı Executive Summary, Açıklama & Etki, Etkilenen URL & Kanıt (payload), Çözüm Önerisi, CWE referansları — ve düzeltme sonrası mutlaka re-test!"
@@ -4567,10 +4567,10 @@ const QUESTIONS = [
     "id": 327,
     "chapter": 10,
     "topic": "Legal Context - Turkish Penal Code (TCK)",
-    "question": "Under Turkish law cited in Week 10, which articles make unauthorized security testing a crime?",
+    "question": "Under Turkish law cited in Week 10, which articles criminalize unauthorized security testing?",
     "options": [
       "DO-178C (Airborne Software) and DO-333 (Formal Methods Avionics Certification).",
-      "ISO/IEC 25010 (Software Quality Model) and IEC 60050-192 (Dependability).",
+      "ISO/IEC 25010 (Software Quality Model) and IEC 60050-192 (Dependability Terms).",
       "TCK Article 101 (Commercial Contracts) and TCK Article 102 (Tax Compliance).",
       "TCK Article 243 (Unauthorized Access) and TCK Article 244 (System Disruption)."
     ],
@@ -4581,12 +4581,12 @@ const QUESTIONS = [
     "id": 328,
     "chapter": 10,
     "topic": "Scanning a Supplier's Website Ethics",
-    "question": "Your company's manager asks you to run a quick ZAP scan against a third-party supplier's public website 'just to check their security'. What must you obtain BEFORE running any scan?",
+    "question": "Your manager asks for a quick ZAP scan of a supplier's public site. What must you obtain FIRST?",
     "options": [
-      "Only an archived copy of the supplier's public privacy policy and TLS certificate confirming HTTPS encryption.",
-      "No written consent is needed provided you limit ZAP to spidering and passive scanning during normal business hours.",
-      "Written permission from an authorized supplier rep plus defined scope (URLs, scan modes, timing, contacts).",
-      "Verbal approval from your own engineering manager is legally sufficient because the supplier is an active partner."
+      "Only an archived copy of the supplier's privacy policy and TLS certificate showing HTTPS.",
+      "No written consent is needed if you limit ZAP to spidering and passive scan in work hours.",
+      "Written consent from an authorized supplier rep plus scope (URLs, modes, timing, contacts).",
+      "Verbal approval from your own engineering manager is legally sufficient for active partners."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 10 Slayt 25 & Open Question 5: Hedef sistem tedarikçiye aittir — kendi yöneticinin izni yasal olarak YETMEZ! Tedarikçinin yetkili temsilcisinden açık yazılı izin ve kapsam (scope) belgesi olmadan tarama yapmak TCK 243/244 kapsamında suçtur."
@@ -4595,12 +4595,12 @@ const QUESTIONS = [
     "id": 329,
     "chapter": 10,
     "topic": "DOM XSS in Juice Shop Lab",
-    "question": "In the OWASP Juice Shop DOM XSS lab, injecting <script>alert(1)</script> into the search box fails to execute JavaScript. Why, and what kind of payload works instead?",
+    "question": "In Juice Shop DOM XSS, `<script>alert(1)</script>` fails in search. Why, and what payload works?",
     "options": [
-      "HTML5 skips <script> inserted via innerHTML; payloads like <iframe src=\"javascript:alert('xss')\"> or <img onerror=...> run.",
-      "DOM-based XSS in single-page apps triggers only when an attacker sends an HTTP DELETE request carrying an expired JWT token.",
-      "Modern web browsers disable client-side JavaScript execution automatically whenever ZAP is configured as a local HTTP proxy.",
-      "OWASP Juice Shop automatically compiles every frontend search input through parameterized SQL queries before DOM rendering."
+      "HTML5 skips `<script>` via innerHTML; `<iframe src=\"javascript:alert('xss')\">` or `<img onerror=...>` works.",
+      "DOM XSS in SPAs triggers only when an attacker sends HTTP DELETE with an expired JWT token.",
+      "Modern browsers disable JavaScript automatically whenever ZAP runs as a local HTTP proxy.",
+      "Juice Shop compiles every frontend search string through parameterized SQL before DOM rendering."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 10 Slayt 26 Juice Shop Lab #3: HTML5 standardı gereği innerHTML ile DOM'a sonradan gömülen <script> etiketleri çalıştırılmaz; bunun yerine <iframe src=\"javascript:alert('xss')\"> veya <img src=x onerror=...> gibi payload'lar çalışır!"
@@ -4609,12 +4609,12 @@ const QUESTIONS = [
     "id": 330,
     "chapter": 10,
     "topic": "A10:2025 Mishandling of Exceptional Conditions",
-    "question": "Which testing techniques from earlier weeks best target the new OWASP Top 10:2025 category A10: Mishandling of Exceptional Conditions?",
+    "question": "Which earlier-week techniques best target OWASP A10:2025 (Mishandling of Exceptional Conditions)?",
     "options": [
-      "BVA, invalid partitions, error guessing, PBT edge cases, pairwise ~ invalid inputs, and fault injection/chaos.",
-      "Happy-path smoke testing using valid authenticated user profiles and pre-seeded staging database fixtures only.",
-      "Benchmarking mean HTTP response latency under a steady closed-model workload with zero injected network errors.",
-      "Automated UI accessibility checks verifying CSS color contrast ratios across three desktop screen resolutions."
+      "BVA, invalid partitions, error guessing, PBT edges, pairwise ~ invalid inputs, and chaos testing.",
+      "Happy-path smoke testing using valid authenticated users and pre-seeded staging database fixtures only.",
+      "Benchmarking mean HTTP response latency under a steady closed-model workload with zero injected errors.",
+      "Automated UI accessibility checks verifying CSS color contrast across three desktop screen resolutions."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 10 Slayt 28 Open Question 4: A10 istisna/hata durumlarının kötü yönetimini (fail-open, stack trace sızdırma, çökme) kapsar; bunu en iyi BVA, invalid EP, error guessing, PBT edge case'leri, pairwise ~ invalid değerleri ve fault injection/chaos testleri yakalar!"
@@ -4623,12 +4623,12 @@ const QUESTIONS = [
     "id": 331,
     "chapter": 10,
     "topic": "Passive Scan Findings Examples",
-    "question": "Which set of issues is a ZAP Passive Scan well-suited to detect simply by observing normal HTTP traffic?",
+    "question": "Which set of issues can a ZAP Passive Scan detect simply by observing normal HTTP traffic?",
     "options": [
-      "Blind time-based SQL injection hidden inside an unauthenticated or unvisited administrative reporting endpoint.",
-      "A multi-region race condition inside an asynchronous distributed DynamoDB DNS replication protocol implementation.",
-      "Vertical privilege escalation letting a standard customer delete another customer's order via an IDOR endpoint.",
-      "Missing headers (CSP, X-Frame-Options, HSTS), weak cookie flags (HttpOnly/Secure), and secrets in HTML comments."
+      "Blind time-based SQL injection hidden inside an unvisited administrative reporting endpoint.",
+      "A multi-region race condition inside an asynchronous distributed DynamoDB DNS replication flow.",
+      "Vertical privilege escalation letting a customer delete another user's order via an IDOR route.",
+      "Missing headers (CSP, HSTS, X-Frame-Options), weak cookies (HttpOnly/Secure), HTML comments."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 10 Slayt 22: Passive Scan trafiği değiştirmeden dinlediği için eksik güvenlik header'ları, güvensiz cookie bayrakları ve HTML yorumlarındaki hassas bilgiler gibi düşük asılı meyveleri yakalar; SQLi/XSS için Active Scan, IDOR için insan testçi gerekir."
@@ -4637,12 +4637,12 @@ const QUESTIONS = [
     "id": 332,
     "chapter": 10,
     "topic": "OWASP Top 10:2025 Supply Chain Mapping",
-    "question": "Which historical breaches from Part 1 map directly to the new OWASP Top 10:2025 category A03: Software Supply Chain Failures?",
+    "question": "Which Part 1 breaches map directly to OWASP Top 10:2025 A03: Software Supply Chain Failures?",
     "options": [
-      "Netflix DVD database corruption (2008, single-datacenter outage) and MOVEit (2023, own-code SQLi).",
+      "Netflix DVD DB corruption (2008, single-DC outage) and MOVEit (2023, own-code SQL injection).",
       "Ariane 5 Flight 501 (1996, integer overflow) and Intel Pentium FDIV (1994, lookup-table flaw).",
-      "SolarWinds (2020, poisoned build pipeline) and Log4Shell (2021, vulnerable third-party library).",
-      "None of the Part 1 incidents, because A03 covers physical theft of datacenter server hardware only."
+      "SolarWinds (2020, poisoned build pipeline) and Log4Shell (2021, vulnerable library).",
+      "None of the Part 1 incidents, because A03 covers physical theft of datacenter server hardware."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 10 Slayt 16 Think: A03 Software Supply Chain Failures hem build/dağıtım hattı saldırılarını (SolarWinds) hem de 3. parti bağımlılık açıklarını (Log4Shell, Equifax/Struts) doğrudan kapsar."
@@ -4654,9 +4654,9 @@ const QUESTIONS = [
     "question": "How should a test engineering team use the OWASP Top 10:2025 in a real project?",
     "options": [
       "As a direct replacement for unit tests, performance benchmarks, and peer code reviews.",
-      "As an awareness baseline alongside threat modeling, SAST, SCA, DAST, and manual testing.",
+      "As an awareness baseline alongside threat modeling, SAST, SCA, DAST, and manual tests.",
       "Strictly during post-incident breach forensics after customer data has been exfiltrated.",
-      "As a binding legal certification proving zero defects once all ten checklist items are checked."
+      "As a binding legal certification proving zero defects once all ten items are checked off."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 10 Slayt 16 & 27: OWASP Top 10 bir farkındalık dokümanı ve kontrol listesidir; tek başına tam güvenlik planı değildir — threat modeling, SAST, SCA, DAST ve manuel testle birlikte kullanılmalıdır."
@@ -4665,12 +4665,12 @@ const QUESTIONS = [
     "id": 334,
     "chapter": 10,
     "topic": "Group 1-10 Security Testing Practice",
-    "question": "In a Bistro order microservice project, R1 runs a ZAP baseline/passive scan while R2 writes a STRIDE threat model. Why are BOTH activities needed rather than running only ZAP?",
+    "question": "In a Bistro microservice, R1 runs ZAP baseline scan and R2 writes a STRIDE model. Why are BOTH needed?",
     "options": [
-      "Both methods uncover the exact same automated HTTP alerts, so combining them simply provides duplicate evidence for audit reports.",
-      "ZAP validates Python syntax and type annotations statically, whereas STRIDE benchmarks peak HTTP requests per second under load.",
-      "STRIDE eliminates the need for parameterized SQL statements, whereas ZAP verifies Docker image layer caching and build speed.",
-      "ZAP scans live HTTP responses for config/pattern flaws; STRIDE uncovers design/auth risks (IDOR, forged webhooks, missing logs)."
+      "Both tools emit the exact same HTTP alerts, so pairing them only creates duplicate audit documentation.",
+      "ZAP checks Python syntax and types statically, while STRIDE benchmarks peak HTTP throughput under load.",
+      "STRIDE replaces parameterized SQL statements, while ZAP verifies Docker layer caching and build speed.",
+      "ZAP checks live HTTP for config/pattern flaws; STRIDE finds design/auth risks (IDOR, webhooks, logs)."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 10 Slayt 8, 23, 27 & Group 1-10 R1+R2 bağlantısı: ZAP çalışan servisin HTTP yanıtlarında header/config/desen tarar; STRIDE threat model ise tasarım seviyesinde yetki (IDOR), sahte webhook (Spoofing), eksik log (Repudiation) gibi otomatik tarayıcının göremediği riskleri çıkarır."
@@ -4679,12 +4679,12 @@ const QUESTIONS = [
     "id": 335,
     "chapter": 11,
     "topic": "CrowdStrike July 2024 Outage",
-    "question": "What root cause triggered the July 2024 CrowdStrike Falcon outage (~8.5M Windows devices, ~$5.4B Fortune 500 losses), and how would a validation test and a staged rollout each have changed it?",
+    "question": "What caused the July 2024 CrowdStrike outage (~8.5M devices, ~$5.4B), and how would staged rollout help?",
     "options": [
-      "A misconfigured BGP route hijack disrupted Microsoft update servers; validation testing detects routing loops pre-release, while staged rollout isolates DNS caches across enterprise regions.",
-      "A validator missed a 20-vs-21 input mismatch pushed fleet-wide; validation testing blocks the bad file pre-release, while staged rollout caps blast radius to a small canary group.",
-      "Kernel memory exhaustion triggered simultaneous crashes after a Windows patch; validation testing profiles heap leaks, while staged rollout throttles driver startup per core.",
-      "An unpatched SQL injection let attackers alter Channel File 291; validation testing enforces parameterized queries, while staged rollout blocks unsigned payloads at edge."
+      "A BGP route hijack broke Microsoft update servers; canary rollout isolates enterprise DNS caches.",
+      "A validator missed a 20-vs-21 input mismatch pushed fleet-wide; canary rollout caps blast radius.",
+      "Kernel heap exhaustion followed a Windows patch; staged rollout throttles driver startup per CPU core.",
+      "An unpatched SQL injection altered Channel File 291; staged rollout blocks unsigned edge payloads."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 11 Slayt 5-6 Think: Validator beklenen 21 girdi ile gelen 20 girdi arasındaki uyumsuzluğu kaçırdı ve güncelleme tüm makinelere aynı anda basıldı. Validation test dosyayı hiç yayınlatmazdı; staged rollout (canary) ise hatayı ilk küçük grupta yakalayıp blast radius'u sınırlardı!"
@@ -4693,12 +4693,12 @@ const QUESTIONS = [
     "id": 336,
     "chapter": 11,
     "topic": "Distributed Failure of Working Parts",
-    "question": "In a distributed ordering system, every individual service passes all of its unit tests, yet customers still occasionally get charged or served twice. How can working parts fail together?",
+    "question": "Every service passes all unit tests, yet customers still get charged twice. How can working parts fail together?",
     "options": [
-      "Containerized unit tests stub out kernel TCP sockets, so nginx reverse proxies silently duplicate every non-idempotent HTTP POST request whenever two backend replicas share an upstream pool.",
-      "Asynchronous event loops reorder JSON serialization buffers across separate microservices, causing the payment gateway to parse a single client payload as two distinct checkout transactions.",
-      "A delayed reply arrives after the caller's timeout triggers a retry, so both requests succeed and process the order twice even though each service followed its local design.",
-      "Passing local unit tests disables database primary-key enforcement during production builds, allowing concurrent worker threads to commit identical order rows without raising a constraint error."
+      "Unit tests stub TCP sockets, so nginx silently duplicates non-idempotent POST requests across pools.",
+      "Async event loops reorder JSON buffers across services, splitting one payload into two checkouts.",
+      "A delayed reply arrives after timeout triggers a retry, so both requests process the order twice.",
+      "Passing local unit tests disables database primary-key constraints during optimized production builds."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 11 Slayt 7: Dağıtık sistemde gecikmiş bir cevap timeout sonrası retry tetikler; her iki servis de kendi tasarımına göre doğru çalışırken aynı sipariş iki kez işlenir! Çözüm: benzersiz request_id / Idempotency-Key ve her iki tarafta kayıt tutmak."
@@ -4707,12 +4707,12 @@ const QUESTIONS = [
     "id": 337,
     "chapter": 11,
     "topic": "Distinguishing Delayed Response vs Lost Request",
-    "question": "When a client times out waiting for a payment service, what should be recorded across client and server to distinguish a delayed response from a request that never arrived?",
+    "question": "After a client payment timeout, what distinguishes a delayed response from a request that never arrived?",
     "options": [
-      "The client's socket port number and CPU load snapshot at timeout, paired with the server's peak memory metrics so operators can infer whether the packet dropped in transit.",
-      "Only the HTTP status code history from the client browser session and the gateway's aggregate requests-per-second counter during the ten-second window around the timeout.",
-      "A unique correlation/idempotency ID (e.g., Idempotency-Key or request_id) with timestamps on both client and server so retries return the original result without double-charging.",
-      "The Git commit SHA of both deployed container images alongside TLS handshake latencies so load balancers can automatically cancel duplicate transactions before settlement."
+      "Comparing the client's ephemeral socket port and CPU snapshot against server peak memory logs.",
+      "Checking browser HTTP status history alongside the gateway's ten-second requests-per-second count.",
+      "Logging a unique Idempotency-Key/request_id with timestamps on both client and server sides.",
+      "Recording both container Git commit SHAs and TLS handshake times so proxies cancel duplicates."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 11 Slayt 7 Think (& Group 1-10 payment_client.py!): Benzersiz request_id / Idempotency-Key + timestamp iki tarafta kaydedilir; sunucu aynı anahtarla gelen retry'ın daha önce işlendiğini görüp çifte tahsilatı engeller."
@@ -4721,12 +4721,12 @@ const QUESTIONS = [
     "id": 338,
     "chapter": 11,
     "topic": "Chaos Engineering Four Steps",
-    "question": "What are the four scientific steps of a Chaos Engineering experiment according to Principles of Chaos Engineering?",
+    "question": "What is the correct four-step scientific workflow of a Chaos Engineering experiment?",
     "options": [
-      "(1) Silence non-critical paging alerts, (2) terminate a full production region during peak traffic, (3) collect incident tickets from support channels, (4) restart failed instances manually.",
-      "(1) Run a passive ZAP scan on staging, (2) prune invalid tuples from a PICT model, (3) promote the image automatically to production, (4) archive transient timeouts.",
-      "(1) Define measurable user-visible steady state, (2) hypothesize it holds in control and experiment groups, (3) inject realistic faults, (4) compare groups to disprove the hypothesis.",
-      "(1) Specify a TLA+ safety invariant, (2) generate random traces with Hypothesis, (3) shrink counterexamples to minimal steps, (4) rank risks using a DREAD score."
+      "Silence paging alerts, terminate a production region at peak load, log tickets, restart nodes.",
+      "Run a passive ZAP scan on staging, prune PICT tuples, auto-promote builds, archive all timeouts.",
+      "Define user-visible steady state, hypothesize it holds, inject realistic faults, compare groups.",
+      "Write a TLA+ invariant, generate Hypothesis traces, shrink counterexamples, score risks by DREAD."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 11 Slayt 9-10: Chaos Engineering rastgele sunucu kapatmak değildir; bilimsel deneydir: (1) Steady state tanımla (kullanıcının gördüğü metrikler), (2) Hipotez kur, (3) Gerçekçi hata enjekte et, (4) Kontrol ve deney grubunu kıyaslayıp hipotezi çürütmeye çalış."
@@ -4735,12 +4735,12 @@ const QUESTIONS = [
     "id": 339,
     "chapter": 11,
     "topic": "Steady State Metric Trap (Mean vs Tail)",
-    "question": "During a chaos experiment, the team tracks only 'mean checkout time' as its steady-state metric and declares victory when the mean stays flat. What could they be missing?",
+    "question": "A chaos test tracks only 'mean checkout time' and passes because the mean stays flat. What is missed?",
     "options": [
-      "Mean latency drops artificially whenever HTTP 500 errors return immediately, whereas p95 and p99 percentiles always remain unaffected as long as overall request throughput stays constant.",
-      "Mean checkout time systematically inflates tail latency by an order of magnitude during partial outages, causing teams to abort healthy chaos experiments far earlier than necessary.",
-      "Checkout latency is an internal implementation counter rather than a steady-state indicator; experiments should instead monitor server CPU temperature, disk IOPS, and thread pool size.",
-      "A subset of users (e.g., 5% hitting a failed replica or timeout path) may face severe delays while fast calls keep the mean flat — percentiles (p95/p99) and error rate are required."
+      "Fast HTTP 500 errors lower mean latency, while p95/p99 stay flat whenever throughput is constant.",
+      "Mean latency systematically inflates tail delays during partial outages, triggering premature aborts.",
+      "Checkout time is an internal counter; steady state should track CPU heat, disk IOPS, and threads.",
+      "A slice of users may hit severe delays or timeouts while fast calls hide it — p95/p99 and errors are needed."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 11 Slayt 10 Think: Ortalama (mean) kuyruk gecikmelerini ve belirli bir kesimin yaşadığı timeout'ları gizler! Steady state mutlaka p95/p99 ve hata oranı gibi kullanıcı deneyimini yansıtan metriklerle tanımlanmalıdır."
@@ -4749,12 +4749,12 @@ const QUESTIONS = [
     "id": 340,
     "chapter": 11,
     "topic": "Minimizing Blast Radius",
-    "question": "What is the 'blast radius' of a chaos experiment, and what is the correct progression for expanding it?",
+    "question": "What is a chaos experiment's 'blast radius', and in what order should production scope expand?",
     "options": [
-      "The potential impact scope; validate in staging first, then expand in production from smallest informative unit (container -> pod/instance -> service -> AZ -> region) after verifying recovery.",
-      "The network latency radius between mirrored data centers; begin directly at the full Region tier so cross-zone failover bottlenecks surface immediately before testing individual containers.",
-      "The fraction of CI test cases invalidated by a fault injector; widen scope from unit suites to E2E suites only after mutation testing confirms zero surviving mutants in the target service.",
-      "The maximum memory and CPU quota reserved for fault-injection sidecars; scale limits linearly from staging to production only after load tests reach 100% of peak cluster capacity."
+      "Potential impact scope; test in staging first, then grow container -> pod -> service -> AZ -> region.",
+      "Latency gap across data centers; start at the full Region tier first to surface failover limits early.",
+      "Share of CI tests broken by fault injection; expand to E2E only after zero surviving mutation cases.",
+      "CPU and RAM quota reserved for chaos sidecars; scale linearly once load tests hit 100% cluster load."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 11 Slayt 11-12: Blast radius olası etki alanıdır ('bir şey öğretecek kadar büyük, ama daha büyük değil'). Önce staging'de, prod'da ise Container → Instance/Pod → Service → AZ → Region sırasıyla kontrollü büyütülür."
@@ -4763,12 +4763,12 @@ const QUESTIONS = [
     "id": 341,
     "chapter": 11,
     "topic": "Stop Condition vs Circuit Breaker",
-    "question": "An infographic refers to an automated chaos-experiment abort trigger as a 'circuit breaker'. What conceptual distinction does Week 11 make between a stop condition and a circuit breaker?",
+    "question": "In Week 11, what distinguishes a chaos experiment's 'stop condition' from a 'circuit breaker'?",
     "options": [
-      "A stop condition belongs to the chaos experiment (halting fault injection and restoring the replica if limits breach); a circuit breaker is a resilience pattern inside application code.",
-      "A stop condition is a hardware power-supply safeguard in cloud racks, whereas a circuit breaker is a manual runbook checklist verified by on-call engineers before rolling back a release.",
-      "The two terms describe the exact same runtime mechanism; 'stop condition' is simply Netflix's internal naming convention for an HTTP client circuit breaker configured inside Spinnaker.",
-      "A stop condition applies exclusively to bounded TLA+ state-space searches, whereas a circuit breaker is a GitHub Actions workflow trigger that cancels queued deployments after test failures."
+      "A stop condition aborts the chaos experiment on limit breach; a circuit breaker lives in app code.",
+      "A stop condition is a cloud rack power guard; a circuit breaker is a manual on-call rollback sheet.",
+      "They are identical; 'stop condition' is simply Netflix's internal name for a Spinnaker HTTP breaker.",
+      "A stop condition bounds TLA+ state search; a circuit breaker cancels queued GitHub Actions deploys."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 11 Slayt 12'nin kritik düzeltmesi: Stop condition (durdurma koşulu) chaos DENEYİNE aittir (limit aşılırsa deneyi kesip replica'yı geri getirir). Circuit breaker ise UYGULAMANIN KENDİ İÇİNDEKİ bir dayanıklılık tasarım desenidir!"
@@ -4777,12 +4777,12 @@ const QUESTIONS = [
     "id": 342,
     "chapter": 11,
     "topic": "Stopping One Replica at Lunchtime (Peak Load)",
-    "question": "Stopping one of two replicas worked fine at 03:00 AM, yet stopping the exact same replica at lunchtime (peak traffic) causes a full service outage. Why?",
+    "question": "Stopping one of two replicas worked at 03:00 AM, but stopping it at lunchtime causes an outage. Why?",
     "options": [
-      "Reverse proxies enforce stricter health-check intervals during business hours, automatically marking both upstream replicas unhealthy whenever one container shuts down under daytime traffic.",
-      "At peak load, the single remaining replica cannot absorb doubled traffic, causing queue buildup, timeouts, retry storms, and cascading failure across shared dependencies.",
-      "Database connection pools flush cached query plans whenever an application instance restarts at peak concurrency, forcing all remaining requests to serialize behind a full schema lock.",
-      "Docker bridge networks throttle virtual ethernet throughput by half once host CPU exceeds 50%, severing active TCP connections to the surviving replica until peak traffic subsides."
+      "Proxies tighten health-check intervals in daytime, marking both replicas down under normal load.",
+      "At peak load, one replica cannot absorb doubled traffic, triggering queues, timeouts, and retry storms.",
+      "Database pools flush query plans during peak restarts, serializing all traffic behind schema locks.",
+      "Docker bridges halve virtual NIC speed above 50% host CPU, dropping connections to the live node."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 11 Slayt 12 Think & Open Question 1: Sakin saatte tek replica yükü taşır; ama pik saatte (öğle yoğunluğunda) tüm trafiğin tek replica'ya binmesi kapasiteyi aşar, kuyruklar şişer, timeout ve retry storm ile servis tamamen çöker!"
@@ -4791,12 +4791,12 @@ const QUESTIONS = [
     "id": 343,
     "chapter": 11,
     "topic": "Netflix Simian Army & Security Monkey Distinction",
-    "question": "In Netflix's Simian Army family, which tool is actually a security CHECKING tool rather than a failure injector, and what do Chaos Gorilla and Chaos Kong simulate?",
+    "question": "In Netflix's Simian Army, which tool checks rather than injects faults, and what do Gorilla and Kong simulate?",
     "options": [
-      "Latency Monkey is a passive checking tool (not a failure injector); Chaos Gorilla terminates a single Docker container and Chaos Kong terminates one HTTP worker thread.",
-      "Chaos Monkey 2.0 is a compliance checking tool built into Spinnaker; Security Monkey injects malformed SQL payloads while Chaos Gorilla simulates a single EC2 instance reboot.",
-      "Security Monkey is a checking tool (not a failure injector); Chaos Gorilla simulates an Availability Zone loss and Chaos Kong simulates a full AWS Region loss.",
-      "Conformity Monkey injects network partitions across Kubernetes pods; Chaos Gorilla simulates a DNS cache miss and Chaos Kong injects artificial CPU throttling across all nodes."
+      "Latency Monkey passively checks logs; Chaos Gorilla kills one container and Chaos Kong one HTTP thread.",
+      "Chaos Monkey 2.0 checks compliance in Spinnaker; Security Monkey injects SQL and Gorilla reboots EC2.",
+      "Security Monkey checks configs; Chaos Gorilla simulates an AZ loss and Chaos Kong an AWS Region loss.",
+      "Conformity Monkey partitions pods; Chaos Gorilla triggers DNS misses and Chaos Kong throttles host CPU."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 11 Slayt 13-14: Chaos Monkey (instance), Latency Monkey (gecikme), Chaos Gorilla (Availability Zone), Chaos Kong (AWS Region). Security Monkey ise hata enjektörü DEĞİL, güvenlik kontrol aracıdır (checking tool)!"
@@ -4805,12 +4805,12 @@ const QUESTIONS = [
     "id": 344,
     "chapter": 11,
     "topic": "Region-Loss Exercise vs Single-Instance Loss",
-    "question": "What critical weaknesses can a full Region-loss exercise (Chaos Kong) expose that stopping a single server instance will completely miss?",
+    "question": "What weaknesses can a full Region-loss drill (Chaos Kong) expose that stopping one instance misses?",
     "options": [
-      "Python syntax errors in service startup scripts, stale pip dependency caches in GitHub Actions workflows, and missing type annotations inside local container unit test suites.",
-      "Gradual heap memory leaks inside a single JVM container during five-minute load bursts, along with unclosed file descriptors inside a local replica's temporary log directory.",
-      "Whether a local nginx reverse proxy reloads its upstream routing pool cleanly after docker compose stop terminates one web container on a single developer workstation.",
-      "Regional SPOFs (shared DB/DNS/queues), cross-region replication lag, DNS failover delays, insufficient spare capacity in peer regions, and hardcoded regional endpoints."
+      "Python startup syntax errors, stale pip CI caches, and missing type hints in local unit tests.",
+      "Slow JVM heap leaks in 5-minute load bursts and unclosed file descriptors in local log folders.",
+      "Whether local nginx reloads its upstream pool after stopping one container on a dev laptop.",
+      "Regional SPOFs, cross-region replication lag, DNS failover, peer capacity, and hardcoded regions."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 11 Slayt 14 Think: Tek instance kapatmak sadece yerel load balancer failover'ını test eder; Region kaybı ise bölgesel SPOF'ları, cross-region replikasyon/DNS failover gecikmesini, diğer bölgenin kapasitesini ve hardcoded region bağımlılıklarını ortaya çıkarır."
@@ -4819,12 +4819,12 @@ const QUESTIONS = [
     "id": 345,
     "chapter": 11,
     "topic": "GameDays, Google DiRT, and Runbook Placement",
-    "question": "What is a GameDay (Amazon) / DiRT (Google), and what happens if your disaster recovery runbook's only copy is hosted on the very service that just failed?",
+    "question": "What is a GameDay / Google DiRT, and what fails if the only runbook copy lives on the downed service?",
     "options": [
-      "A managed cloud firewall drill testing power redundancy; Google DiRT isolates hardware failover tests from on-call teams so human procedures do not skew MTTR.",
-      "A quarterly tabletop architecture review for onboarding new engineers; disaster recovery runbooks are consulted only during post-incident retrospectives after production traffic returns.",
-      "An automated CI fuzzing benchmark validating container restarts without humans; co-locating the runbook on the target service is preferred for lower recovery latency.",
-      "A planned incident rehearsal testing systems and team response ('Hope is not a strategy'); hosting the only runbook copy on the failed service locks responders out of recovery steps."
+      "A rack power-redundancy drill; Google DiRT excludes on-call staff so humans do not skew MTTR.",
+      "A quarterly onboarding tabletop; disaster runbooks are read only in post-incident retrospectives.",
+      "An automated CI restart benchmark without humans; co-locating the runbook cuts lookup latency.",
+      "A planned drill of systems and team ('Hope is not a strategy'); responders lose recovery access."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 11 Slayt 15 Think: GameDay (Jesse Robbins, Amazon) ve Google DiRT (2006, Kripa Krishnan) insan + süreç + sistemin birlikte provasıdır ('Hope is not a strategy'). Runbook'un tek kopyası çöken servisteyse kesintide ona da erişemezsin — bağımsız/offline kopya şarttır!"
@@ -4833,12 +4833,12 @@ const QUESTIONS = [
     "id": 346,
     "chapter": 11,
     "topic": "Improving Availability via Faster MTTR",
-    "question": "Under steady operating conditions, A = MTTF / (MTTF + MTTR). What happens to availability if failures remain just as frequent (MTTF unchanged) while restoration gets much faster (MTTR shrinks)?",
+    "question": "Given A = MTTF / (MTTF + MTTR), what happens to availability if MTTF stays fixed while MTTR shrinks?",
     "options": [
-      "Availability increases because the denominator (MTTF + MTTR) shrinks while the numerator (MTTF) remains constant.",
-      "Availability decreases slightly because faster automated restarts increase the cumulative failure count over each billing period.",
-      "Availability stays undefined under the formula unless MTTR reaches zero or MTTF grows proportionally with restoration speed.",
-      "Availability remains constant because steady-state uptime depends solely on failure frequency (MTTF), not recovery duration."
+      "Availability rises because the denominator (MTTF + MTTR) shrinks while MTTF stays constant.",
+      "Availability drops slightly because faster automated restarts raise cumulative failure counts.",
+      "Availability stays undefined unless MTTR reaches zero or MTTF grows proportionally with speed.",
+      "Availability stays unchanged because steady-state uptime depends only on failure rate (MTTF)."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 11 Slayt 17 Think: Paydadaki MTTR küçüldükçe MTTF / (MTTF + MTTR) oranı büyür! Bu yüzden modern SRE'de arızayı sıfırlamaya çalışmak yerine MTTR'yi hızlandırmak (monitoring, otomatik rollback, runbook) çok yüksek getiri sağlar."
@@ -4847,12 +4847,12 @@ const QUESTIONS = [
     "id": 347,
     "chapter": 11,
     "topic": "DORA Failed Deployment Recovery Time vs Service MTTR",
-    "question": "An external DNS provider suffers an outage for 45 minutes even though your team made NO software deployment that week. Which metric includes this incident?",
+    "question": "An external DNS outage lasts 45 minutes during a week with NO deployments. Which metric counts it?",
     "options": [
-      "DORA's failed deployment recovery time and deployment rework rate, while service-wide MTTR excludes third-party DNS outages.",
-      "Service-wide time-to-restore (MTTR), NOT DORA's failed deployment recovery time (which tracks only recovery from failed deployments).",
-      "Only DORA's deployment frequency and change lead time metrics, since DNS downtime pauses automated CI/CD release pipelines.",
-      "Neither metric, because standard availability and recovery formulas filter out outages originating in external network vendors."
+      "DORA's failed deployment recovery time and rework rate, while service MTTR ignores DNS.",
+      "Service-wide MTTR (time-to-restore), NOT DORA's failed deployment recovery time.",
+      "Only DORA's deployment frequency and lead time, since DNS downtime pauses CI/CD pipelines.",
+      "Neither metric, because standard availability formulas exclude third-party vendor outages."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 11 Slayt 19 Think: DORA'nın failed deployment recovery time metriği yalnızca hatalı bir deployment sonrası toparlanmayı ölçer! Deployment yapılmadan yaşanan DNS/donanım kesintisi servis geneli MTTR / time-to-restore içine girer, DORA deployment metriğine girmez."
@@ -4861,12 +4861,12 @@ const QUESTIONS = [
     "id": 348,
     "chapter": 11,
     "topic": "Same Availability, Different User Experience",
-    "question": "Two e-commerce services both achieve 99.99% annual availability (~52.6 minutes downtime/year). How could their users still have drastically different experiences?",
+    "question": "Two services both hit 99.99% annual availability (~52.6 min downtime). How can user experience still differ?",
     "options": [
-      "One may suffer a single 52-minute outage during peak Friday checkout while the other has brief 04:00 AM blips — or one stays 'up' (200 OK) yet serves painful tail latency.",
-      "A visible gap occurs only when one operations team computes annual uptime over a 360-day fiscal calendar while the other divides downtime across a 365-day calendar year.",
-      "User experience diverges only if one service compiles on a JVM with garbage-collection pauses while the other runs native C++ binaries with identical uptime totals.",
-      "Identical 99.99% availability guarantees equivalent user impact because SLA error budgets weight every minute of downtime equally regardless of traffic volume or latency."
+      "One may fail 52 minutes during Friday peak vs brief 04:00 AM blips, or return 200 OK with painful tail lag.",
+      "Only when one team computes uptime over a 360-day fiscal year while the other uses a 365-day calendar.",
+      "Only if one service runs on a JVM with GC pauses while the other runs native C++ with identical uptime.",
+      "It cannot differ: 99.99% availability weights every downtime minute equally regardless of traffic load."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 11 Slayt 19 & Open Question 3: Aynı %99.99 bütçesi 1 uzun pik-saat kesintisi veya 52 kısa gece kesintisi olarak harcanabilir; ayrıca ayakta görünüp çok yavaş yanıt veren servisin deneyimi de çok farklıdır."
@@ -4875,12 +4875,12 @@ const QUESTIONS = [
     "id": 349,
     "chapter": 11,
     "topic": "Choosing the Right Chaos Tool",
-    "question": "Which statement accurately reflects the modern chaos engineering toolkit (2025) covered in Week 11?",
+    "question": "Which statement accurately describes the modern chaos engineering tools (2025) from Week 11?",
     "options": [
-      "LitmusChaos is a formal theorem prover from Microsoft Research; Gremlin works exclusively on bare-metal Linux servers, whereas Chaos Monkey 2.0 natively orchestrates Azure and GCP zones.",
-      "AWS FIS is an open-source laptop library replacing Docker Compose for local failover labs; Azure Chaos Studio requires Spinnaker, while Chaos Mesh is a commercial SaaS firewall suite.",
-      "Chaos Monkey 2.0 runs natively on Kubernetes and Windows desktops without Spinnaker; LitmusChaos targets AWS EC2 directly, whereas AWS FIS and Gremlin are CNCF open-source projects.",
-      "Chaos Monkey 2.0 requires Spinnaker (not general AWS); LitmusChaos and Chaos Mesh are CNCF Kubernetes tools; AWS FIS and Azure Chaos Studio target their clouds; Gremlin is commercial SaaS."
+      "LitmusChaos is a Microsoft prover; Gremlin is bare-metal only; Chaos Monkey 2.0 drives Azure zones.",
+      "AWS FIS replaces Docker Compose locally; Azure Chaos Studio needs Spinnaker; Chaos Mesh is a firewall.",
+      "Chaos Monkey 2.0 runs on K8s without Spinnaker; Litmus targets EC2; AWS FIS and Gremlin are CNCF OSS.",
+      "Chaos Monkey 2.0 needs Spinnaker; Litmus/Chaos Mesh are K8s CNCF; AWS FIS/Azure native; Gremlin SaaS."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 11 Slayt 20-21: Chaos Monkey 2.0 sadece Spinnaker ile çalışır! LitmusChaos & Chaos Mesh → CNCF Kubernetes; AWS FIS (2021) → AWS; Azure Chaos Studio → Azure; Gremlin → ticari SaaS. Basit replica testi için lokal docker compose stop bile yeter."
@@ -4889,12 +4889,12 @@ const QUESTIONS = [
     "id": 350,
     "chapter": 11,
     "topic": "Honeycomb 'Destroy on Friday' Case Study Nuance",
-    "question": "In Honeycomb's 2024 AWS FIS production AZ-failure experiment on its Shepherd service, what subtle gap did the experiment uncover, and what advice does Week 11 correct from the summary graphic?",
+    "question": "What subtle gap did Honeycomb's 2024 AWS FIS AZ drill find on Shepherd, and what graphic advice is corrected?",
     "options": [
-      "Shepherd dropped 100% of customer telemetry for fourteen hours after DNS caching stalled; AWS FIS was deprecated for production workloads in favor of manual instance shutdown scripts.",
-      "A PrivateLink customer still hit load-balancer nodes in the failed AZ (impact wasn't strictly zero); start in a quieter window with responders ready instead of peak traffic.",
-      "The drill produced zero findings of any kind across all customer paths, confirming that Friday peak-traffic chaos experiments are inherently safer than off-peak rehearsals with on-call staff.",
-      "All three Availability Zones went offline due to shared routing tables; teams should skip staging validation so real production traffic exposes hidden cross-AZ dependencies immediately."
+      "Shepherd lost telemetry for 14 hours on DNS caching; AWS FIS was replaced by manual shutdown scripts.",
+      "A PrivateLink client still hit failed-AZ LB nodes; start in a quieter window with responders, not peak.",
+      "The drill found zero issues across all paths, proving Friday peak drills beat off-peak on-call tests.",
+      "All three AZs failed via shared route tables; skip staging so production traffic reveals cross-AZ bugs."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 11 Slayt 22-23: Görsel 'zero customer impact' ve 'peak traffic' dese de Slayt 23 düzeltiyor: PrivateLink müşterisi çöken AZ'deki load balancer node'larına hâlâ erişebiliyordu (gerçek zayıflık bulundu!) ve deneylere sakin saatte, müdahale ekibi hazırken başlanmalıdır."
@@ -4903,12 +4903,12 @@ const QUESTIONS = [
     "id": 351,
     "chapter": 11,
     "topic": "Independent Signal When Monitoring Fails",
-    "question": "During a chaos experiment, your own internal monitoring stack fails alongside the service under test. What independent signal tells you whether customers are impacted?",
+    "question": "If internal monitoring fails during a chaos test, what independent signal detects customer impact?",
     "options": [
-      "External synthetic probes running from independent infrastructure/regions, alongside customer support ticket spikes or external payment/status feeds.",
-      "Querying localhost health endpoints inside the degraded container itself so network hops never distort latency readings during the fault.",
-      "Treating the absence of red alerts on internal Grafana dashboards as confirmation that failover succeeded without harming customer sessions.",
-      "Reviewing the next quarterly DORA delivery report to check whether deployment frequency or change lead time dipped during the experiment's scheduled week."
+      "External synthetic probes from independent regions, plus support ticket spikes or external status feeds.",
+      "Polling localhost health endpoints inside the degraded container so network hops never skew latency.",
+      "Treating a lack of red alerts on internal Grafana dashboards as proof that failover protected users.",
+      "Checking next quarter's DORA report to see whether deployment frequency dipped during that test week."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 11 Slayt 23 Think & Open Question 2: İç monitoring körleşirse bağımsız altyapıdan koşan dış sentetik problar (external synthetic monitoring), müşteri destek/ticket sıçraması veya harici durum kontrolleri gerekir — zaten monitoring körleşmesi tek başına deneyi durdurma (stop condition) sebebidir!"
@@ -4917,12 +4917,12 @@ const QUESTIONS = [
     "id": 352,
     "chapter": 11,
     "topic": "When to Stop a Chaos Experiment Even If Requests Succeed",
-    "question": "A chaos experiment is running and the service is still returning HTTP 200 OK to most requests. When should you STILL abort the experiment immediately?",
+    "question": "During a chaos test, most requests still return HTTP 200 OK. When must you STILL abort immediately?",
     "options": [
-      "Whenever a stop condition breaches — p95 latency or error rate crosses limits, queues/CPU/memory climb dangerously, data inconsistency appears, or monitoring goes blind.",
-      "Only when 100% of incoming requests return HTTP 500 errors for five consecutive minutes, since partial HTTP 200 responses prove graceful degradation is holding.",
-      "Only after the full 24-hour soak window completes, because aborting early invalidates control-vs-experiment statistical comparisons in the steady-state report.",
-      "Only if a developer manually spots a failing linter check or compiler warning in GitHub Actions while the fault-injection job is still running on staging nodes."
+      "When stop conditions breach: p95/error limits, climbing queues/RAM, data inconsistency, or blind monitoring.",
+      "Only when 100% of requests return HTTP 500 for five minutes, since partial 200s prove graceful fallback.",
+      "Only after the 24-hour soak finishes, because early aborts invalidate control-vs-experiment statistics.",
+      "Only if a developer spots a failing linter or compiler warning in GitHub Actions while faults are active."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 11 Slayt 36 Open Question 2: Servis hâlâ 200 OK dönüyor olsa bile p95 sınırı aşılırsa, kuyruk/bellek tehlikeli şişerse, veri tutarsızlığı çıkarsa veya izleme (monitoring) körleşirse stop condition gereği deney derhal durdurulur!"
@@ -4931,12 +4931,12 @@ const QUESTIONS = [
     "id": 353,
     "chapter": 11,
     "topic": "Dijkstra's Quote & Limits of Formal Proofs",
-    "question": "Dijkstra (1970) wrote that testing shows the presence of bugs, never their absence. What crucial limitation still applies to a formal mathematical proof?",
+    "question": "Dijkstra (1970) noted testing only shows bug presence. What key limit still applies to a formal proof?",
     "options": [
-      "Formal mathematical proofs can exhaustively verify at most 1,000 randomized input states before solver timeouts force the tool to fall back on manual inspection.",
-      "Formal proofs verify only syntactic type compliance at compile time and cannot detect logical flaws even when those flaws are faithfully represented inside the specification.",
-      "A proof holds only under its model/specification assumptions — if refunds are omitted from the model or production code diverges from it, bugs can still occur.",
-      "A completed formal proof guarantees physical server power and network hardware reliability, but cannot express concurrency safety rules such as charging an order at most once."
+      "Formal proofs check at most 1,000 randomized states before solver timeouts fall back to manual review.",
+      "Formal proofs check only compile-time syntax types and miss logical flaws even inside the specification.",
+      "It holds only under model assumptions — missing features (e.g., refunds) or code drift still allow bugs.",
+      "Formal proofs guarantee physical power and NIC hardware, but cannot express at-most-once billing rules."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 11 Slayt 26 Think: Kanıt yalnızca modelin/şartnamenin varsayımları altında geçerlidir! Modelde iade (refund) yoksa kanıt iade hakkında bir şey söylemez; gerçek kod modelle uyuşmuyorsa veya ağ varsayımı prod'da bozuluyorsa kod hâlâ hatalı olabilir."
@@ -4945,12 +4945,12 @@ const QUESTIONS = [
     "id": 354,
     "chapter": 11,
     "topic": "State Space Explosion Calculation",
-    "question": "A single 64-bit input has 2^64 (~1.8 × 10^19) possible values. At 1 billion tests per second, roughly how long would exhaustive testing take, and why do distributed designs suffer even worse state-space explosion?",
+    "question": "Testing all 2^64 inputs at 10^9 tests/sec takes how long, and why do distributed designs explode worse?",
     "options": [
-      "About 1 year; state-space explosion occurs exclusively in floating-point arithmetic and vanishes once IDs are bounded.",
-      "About 585 years; in distributed designs, every extra machine or in-flight message multiplies the combined number of global states.",
-      "About 585 seconds; distributed designs shrink the reachable state space because nodes execute transitions in parallel.",
-      "About 585 hours; adding concurrent nodes and in-flight network messages increases total global states only linearly with system size."
+      "~1 year; state-space explosion affects only floating-point math and vanishes with bounded IDs.",
+      "~585 years; every extra node or in-flight message multiplies the combined global state space.",
+      "~585 seconds; distributed systems shrink reachable states because nodes execute in parallel.",
+      "~585 hours; adding concurrent nodes and in-flight messages grows global states only linearly."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 11 Slayt 27: 2^64 / 10^9 ≈ 1.84 × 10^10 sn ≈ 585 yıl! Dağıtık sistemde bir global state her makinenin yerel durumu + yoldaki mesajların birleşimidir; her yeni makine/mesaj durum sayısını çarpanla patlatır (state-space explosion)."
@@ -4959,12 +4959,12 @@ const QUESTIONS = [
     "id": 355,
     "chapter": 11,
     "topic": "Formal Methods Spectrum",
-    "question": "Moving from 'Fully Automated & Scalable' toward 'Highest Guarantee & Expressiveness', what is the order of the three main formal methods on the spectrum (and what is the enabling technology)?",
+    "question": "From 'Automated & Scalable' to 'Highest Guarantee', what is the formal methods spectrum (and enabler)?",
     "options": [
-      "Chaos Engineering -> Pairwise Testing -> Unit Testing (with Containerization as an enabling technology).",
-      "Theorem Proving -> Model Checking -> Static Analysis (with Passive Scanning as an enabling technology).",
-      "Static Analysis -> Model Checking -> Theorem Proving (with SMT Solving as an enabling technology).",
-      "Model Checking -> Static Analysis -> Theorem Proving (with Load Generation as an enabling technology)."
+      "Chaos Engineering -> Pairwise Testing -> Unit Testing (enabled by Containerization).",
+      "Theorem Proving -> Model Checking -> Static Analysis (enabled by Passive Scanning).",
+      "Static Analysis -> Model Checking -> Theorem Proving (enabled by SMT Solving).",
+      "Model Checking -> Static Analysis -> Theorem Proving (enabled by Load Generation)."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 11 Slayt 28: Soldan sağa: Static Analysis (otomatik/ölçeklenir, false positive olabilir) → Model Checking (otomatik ama state-space ile sınırlı) → Theorem Proving (sınırsız güç, derin insan uzmanlığı ister). Destekleyici teknoloji: SMT Solving."
@@ -4973,12 +4973,12 @@ const QUESTIONS = [
     "id": 356,
     "chapter": 11,
     "topic": "How an Explicit-State Model Checker (TLC) Works",
-    "question": "What three inputs do you provide to an explicit-state model checker like TLC, and what happens if the model omits out-of-order message delivery?",
+    "question": "What three inputs does TLC take, and what happens if the model omits out-of-order message delivery?",
     "options": [
-      "Compiled source code, a Dockerfile, and a Locust script; TLC automatically injects out-of-order TCP packets into the Linux kernel even when the model omits reordering.",
-      "A DREAD risk table, a PICT parameter model, and a ZAP report; TLC ignores message ordering constraints by design because it checks only static syntax trees.",
-      "A single happy-path trace, a memory limit, and a unit suite; if out-of-order delivery is missing, TLC infers the missing transitions and patches the Java code directly.",
-      "Initial states (Init), permitted transitions (Next), and a property/invariant; omitting out-of-order delivery limits TLC to ordered runs and misses reordering bugs."
+      "Source code, a Dockerfile, and Locust; TLC injects out-of-order kernel TCP packets even if omitted.",
+      "A DREAD table, a PICT model, and a ZAP report; TLC ignores message order by checking syntax trees.",
+      "One happy-path trace, a RAM cap, and unit tests; TLC infers missing transitions and patches Java code.",
+      "Init, Next, and a property/invariant; omitting reordering restricts TLC to ordered runs and hides those bugs."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 11 Slayt 29 Think: TLC'ye Init, Next ve Property/Invariant verirsin; sonlu modelin izin verdiği tüm interleaving'leri eksiksiz tarar. Ama modelin sırasız mesaj gelişine hiç izin vermiyorsa, o bug modelin dışında kaldığı için TLC yeşil geçer ve sahte güven verir!"
@@ -4987,12 +4987,12 @@ const QUESTIONS = [
     "id": 357,
     "chapter": 11,
     "topic": "Safety ('Always') vs Liveness ('Eventually')",
-    "question": "In a restaurant kitchen model, compare: (P1) 'At every reachable point, at most one cook holds an order ticket' and (P2) 'Every accepted order eventually leaves the kitchen.' Which type of property is each, and what form does a counterexample take?",
+    "question": "P1: 'at most one cook holds a ticket'; P2: 'every order eventually leaves.' Classify each and its counterexample.",
     "options": [
-      "Both P1 and P2 are safety invariants that cannot be checked symbolically and must instead be verified by sustained throughput load testing in staging.",
-      "P1 is a liveness property (refuted by an infinite loop); P2 is a safety property (refuted by a single finite trace where an order finishes out of sequence).",
-      "Both P1 and P2 are liveness properties whose counterexamples are always finite traces and never require fairness assumptions during TLC exploration.",
-      "P1 is a safety property ('always', refuted by a finite trace); P2 is a liveness property ('eventually', refuted by an infinite loop where an order waits forever)."
+      "Both P1 and P2 are safety invariants that cannot be model-checked and require staging load tests instead.",
+      "P1 is liveness (infinite loop); P2 is safety (finite trace where an order finishes out of sequence).",
+      "Both P1 and P2 are liveness properties refuted only by finite traces without fairness assumptions.",
+      "P1 is safety ('always', finite trace); P2 is liveness ('eventually', infinite loop where orders wait)."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 11 Slayt 30: Safety ('Always' — kötü şey asla olmaz) sonlu bir izle (finite trace) çürütülür. Liveness ('Eventually' — iyi şey eninde sonunda olur) ise sonsuz bir döngüyle (infinite loop) çürütülür ve genelde fairness (adalet) varsayımı gerektirir!"
@@ -5001,12 +5001,12 @@ const QUESTIONS = [
     "id": 358,
     "chapter": 11,
     "topic": "Satisfying Safety While Starving Customers (Deadlock)",
-    "question": "Can an ordering system satisfy ALL of its safety rules (e.g., never double-charging, at most one cook per ticket) and still leave customers waiting forever?",
+    "question": "Can an ordering system satisfy ALL safety rules (no double-charge, <=1 cook/ticket) yet starve customers forever?",
     "options": [
-      "No — safety properties inherently include hard response-time bounds requiring every order to complete within 300 ms.",
-      "Yes — a system that does nothing (deadlocks) trivially satisfies safety rules while violating liveness.",
-      "No — proving every safety invariant mathematically entails liveness and guarantees eventual order completion.",
-      "Yes, but only when strong fairness constraints are enabled in TLC to prevent cooks from processing queued tickets."
+      "No — safety properties inherently enforce hard latency bounds completing orders under 300 ms.",
+      "Yes — a deadlocked system doing nothing trivially satisfies safety while violating liveness.",
+      "No — proving every safety invariant mathematically guarantees liveness and order completion.",
+      "Yes, but only when strong fairness is enabled in TLC to stop cooks from claiming queued tickets."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 11 Slayt 30 Think & Open Question 4: EVET! Hiçbir iş yapmayan / deadlock'a giren bir sistem 'çifte ücret yok', 'en fazla 1 aşçı fiş tutar (0 ≤ 1)' gibi tüm safety kurallarını %100 sağlar ama müşterileri sonsuza dek bekletir (liveness ihlali)!"
@@ -5015,12 +5015,12 @@ const QUESTIONS = [
     "id": 359,
     "chapter": 11,
     "topic": "Role of Fairness in Liveness",
-    "question": "Why does verifying a liveness property ('every accepted order is eventually cooked') often require a fairness assumption in TLA+?",
+    "question": "Why does checking liveness ('every accepted order is eventually cooked') often need fairness in TLA+?",
     "options": [
-      "Fairness compresses the reachable state graph from exponential size to O(1) constant time by pruning all interleavings between concurrent cooks.",
-      "Without fairness, an enabled cook action can be postponed forever, yielding a trivial counterexample where the cook simply never takes the ticket.",
-      "Fairness is required primarily to verify safety invariants such as 'big # 4' whenever two transitions modify different global state variables.",
-      "Fairness enforces equal billing and round-robin scheduling across customer sessions so every order finishes with identical latency in the model."
+      "Fairness shrinks exponential state graphs to O(1) by pruning interleavings between cooks.",
+      "Without fairness, an enabled cook action can stall forever, giving a trivial counterexample.",
+      "Fairness is needed primarily for safety invariants like 'big # 4' across disjoint variables.",
+      "Fairness enforces round-robin billing so every customer order finishes with identical latency."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 11 Slayt 30: Fairness (adalet) olmadan, model bir aksiyonu (ör. aşçının fişi almasını) sonsuza dek erteleyebilir; böylece sistemde gerçek bir deadlock olmasa bile liveness bozulur."
@@ -5029,12 +5029,12 @@ const QUESTIONS = [
     "id": 360,
     "chapter": 11,
     "topic": "TLA+ at AWS (DynamoDB Replication)",
-    "question": "What did Newcombe et al. (CACM, 2015) report about AWS using TLA+ and TLC on DynamoDB replication?",
+    "question": "What did Newcombe et al. (2015) report about AWS applying TLA+ and TLC to DynamoDB replication?",
     "options": [
-      "939 lines of TLA+ found three design bugs (one needing a 35-step shortest trace rare in tests/chaos), and engineers from entry level to principal got useful results in 2-3 weeks.",
-      "Modeling DynamoDB required millions of lines of formal notation and five years of dedicated PhD researcher effort before TLC surfaced its first reproducible replication fault.",
-      "AWS retired all integration tests and chaos drills after adopting TLA+, because TLC validates physical network cables, kernel TCP timers, and disk firmware alongside protocol logic.",
-      "TLC could not analyze DynamoDB's asynchronous replication protocol at all, because explicit-state model checkers only support single-threaded sequential programs without concurrency."
+      "939 lines found 3 design bugs (one needing a 35-step trace); engineers got results in 2-3 weeks.",
+      "It took millions of lines and 5 years of PhD research before TLC found its first replication bug.",
+      "AWS retired integration tests and chaos drills since TLC checks cables, TCP timers, and firmware.",
+      "TLC could not model DynamoDB because explicit-state checkers only handle single-threaded programs."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 11 Slayt 31: Leslie Lamport (TLA+, 2013 Turing Ödülü) & Yuan Yu (TLC). AWS'de sadece 939 satır TLA+ DynamoDB replikasyonunda 3 kritik bug buldu; birinin en kısa izi 35 adımdı! Mühendisler 2–3 haftada verimli sonuç aldı."
@@ -5043,12 +5043,12 @@ const QUESTIONS = [
     "id": 361,
     "chapter": 11,
     "topic": "Model Checking vs Chaos Engineering Roles",
-    "question": "When investigating a distributed outage, which aspects should you study with a TLA+ model and which should you reproduce with chaos experiments on a running service?",
+    "question": "When studying a distributed outage, what belongs in a TLA+ model vs a chaos test on a running service?",
     "options": [
-      "TLA+ to benchmark p95/p99 checkout latencies in milliseconds under production load; chaos experiments to mathematically prove liveness over every infinite message-ordering trace.",
-      "TLA+ for protocol logic, concurrency interleavings, message reordering/duplication, and deadlocks; chaos for OS/network timeouts, health checks, resource limits, configs, and MTTR.",
-      "Both techniques target the exact same infrastructure layer and uncover identical failure modes, so engineering teams should adopt only one practice and drop the other to save effort.",
-      "TLA+ exclusively for frontend CSS layout regressions and browser rendering glitches; chaos experiments exclusively for automated SQL injection scanning and credential fuzzing."
+      "TLA+: millisecond p95/p99 load latency; chaos: proving liveness across every infinite message trace.",
+      "TLA+: protocol logic, interleavings, reordering, deadlocks; chaos: timeouts, health checks, limits, MTTR.",
+      "Both cover identical infrastructure layers and faults, so teams should adopt one and drop the other.",
+      "TLA+: frontend CSS layout regressions; chaos: automated SQL injection scanning and credential fuzzing."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 11 Slayt 31 & Open Question 5: TLA+ tasarım/protokol seviyesinde nadir 35 adımlık interleaving, race condition ve deadlock'ları eksiksiz tarar; chaos ise çalışan sistemdeki gerçek altyapı, timeout, health check, donanım darboğazı ve ekip müdahalesini test eder!"
@@ -5057,12 +5057,12 @@ const QUESTIONS = [
     "id": 362,
     "chapter": 11,
     "topic": "Local Proxy Chaos Lab Rationale",
-    "question": "In the Week 11 local chaos lab (web1 + web2 behind an nginx proxy), why do you send curl requests through the proxy rather than directly to web1, and what does a brief spike or error right after docker compose stop web1 tell you?",
+    "question": "In the Week 11 nginx+web1+web2 lab, why curl the proxy instead of web1, and what shows when web1 stops?",
     "options": [
-      "Sending via proxy bypasses the Docker bridge network for sub-microsecond curl timing; an initial latency spike indicates that docker compose stop also paused the nginx process.",
-      "Sending via proxy captures real client failover experience; an initial spike or error shows how long and by what mechanism nginx detects the dead replica and routes to web2.",
-      "Direct requests to web1 are blocked by Alpine firewalls by default; even one delayed response proves nginx cannot load-balance traffic between two containers.",
-      "Proxying ensures both replicas share one container PID namespace; stopping web1 automatically halts web2 because both services inherit the same immutable nginx:alpine base image."
+      "Proxying bypasses Docker bridge networking; an initial spike means docker stop also paused nginx.",
+      "It captures real failover; a brief spike/error reveals how fast nginx detects web1 down and shifts to web2.",
+      "Alpine firewalls block direct calls to web1; any delayed reply proves nginx cannot load-balance.",
+      "Both replicas share one PID namespace; stopping web1 automatically halts web2 on the same base image."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 11 Slayt 32-33 Think: Gerçek istemci proxy'ye vurur; web1 durdurulduğu anda ilk 1-2 istekte gecikme veya hata görülmesi proxy'nin arızayı (timeout / pasif health check ile) nasıl ve ne kadar sürede fark edip web2'ye döndüğünü gösterir."
@@ -5071,12 +5071,12 @@ const QUESTIONS = [
     "id": 363,
     "chapter": 11,
     "topic": "DieHard TLC Puzzle Trick",
-    "question": "In the TLA+ DieHard water-jug lab, you configure INVARIANT NotSolved (where NotSolved == big # 4). Why is a VIOLATED invariant the desired solution to the puzzle here, when in a real system it would be a bug?",
+    "question": "In TLA+ DieHard, we check INVARIANT NotSolved (big # 4). Why is a VIOLATED invariant the goal here?",
     "options": [
-      "In real distributed systems, invariant violations are also treated as successful reachability proofs showing that every specified protocol state can eventually be reached.",
-      "TLC reports every valid invariant as violated by historical convention, so engineers invert exit codes in the .cfg file whenever verifying puzzles or distributed protocols.",
-      "DieHard.tla intentionally triggers a bounded integer-overflow exception in TLC's Java runtime, dumping the internal breadth-first search queue as a readable sequence of pours.",
-      "We assert the negation ('4 gallons is never reached') so TLC's shortest counterexample trace violating it automatically gives the step-by-step solution to measure 4 gallons."
+      "Real distributed systems also treat invariant violations as reachability proofs for protocol states.",
+      "TLC marks all valid invariants violated by convention, so .cfg files always invert exit status codes.",
+      "DieHard.tla triggers a Java integer overflow in TLC that dumps its BFS queue as a sequence of pours.",
+      "Negating the goal makes TLC's shortest counterexample trace give the exact steps to reach 4 gallons."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 11 Slayt 34 Think: Tersinden soruyoruz! 'Büyük sürahi asla 4 galon olmaz (big # 4)' invariant'ını verdiğimizde, TLC bunu bozan en kısa counterexample izini bulur — bu iz doğrudan 4 galona ulaşmanın en kısa adımlar dizisidir!"
@@ -5085,12 +5085,12 @@ const QUESTIONS = [
     "id": 364,
     "chapter": 11,
     "topic": "Reading a Counterexample Trace Critically",
-    "question": "TLC produces a 20-step counterexample trace breaking your invariant. What must you verify BEFORE spending two weeks rewriting the production system?",
+    "question": "TLC returns a 20-step counterexample breaking your invariant. What must you verify BEFORE rewriting production?",
     "options": [
-      "Remove the failing invariant from the .cfg file and re-run TLC with liveness disabled to confirm whether the deadlock detector still passes.",
-      "Increase the replica count in the .cfg file from 2 to 20 so TLC's state-space pruning skips deep 20-step interleavings during verification.",
-      "Check each step and assumption against production to confirm the trace is genuinely possible rather than an artifact of an under-constrained model.",
-      "Compile and deploy the TLA+ specification directly into Kubernetes as an admission controller so invalid interleavings are blocked at runtime."
+      "Delete the failing invariant from .cfg and disable liveness to verify the deadlock check still passes.",
+      "Raise replicas from 2 to 20 in .cfg so TLC state-space pruning skips deep 20-step interleavings.",
+      "Verify each step against production to ensure it is truly possible, not an under-constrained model bug.",
+      "Deploy the TLA+ spec into Kubernetes as an admission controller to block invalid runtime interleavings."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 11 Slayt 31 Think & Slayt 35: Counterexample izini adım adım okuyup 'her adım gerçekten bizim inşa ettiğimiz sistemde yaşanabilir mi, yoksa modelde gerçek bir kısıtı unuttuk mu?' diye kontrol etmek şarttır."
@@ -5099,12 +5099,12 @@ const QUESTIONS = [
     "id": 365,
     "chapter": 11,
     "topic": "Abstraction in TLA+ Modeling",
-    "question": "You want to write a small TLA+ model to check for duplicate restaurant orders caused by timeouts and retries. Which details should you KEEP in the model, and which should you OMIT to avoid state-space explosion?",
+    "question": "In a small TLA+ model checking duplicate orders from retries, what should you KEEP vs OMIT?",
     "options": [
-      "Keep every customer's full name, delivery address, and payment card metadata; omit timeout transitions and message retry buffers to bound states.",
-      "Keep order status, request/idempotency IDs, pending/retried messages, and retry counts; omit dish names, addresses, UI colors, and menu prices.",
-      "Omit all in-flight network messages and idempotency keys from the specification, keeping only each server's wall-clock timestamp in nanoseconds.",
-      "Keep the complete frontend HTML/CSS templates and JSON serialization routines; omit the order state machine since TLC infers state transitions."
+      "Keep customer names, delivery addresses, and card metadata; omit timeouts and retries to bound states.",
+      "Keep order status, idempotency IDs, in-flight/retried messages, retry counts; omit dishes and UI.",
+      "Omit all in-flight network messages and idempotency keys, keeping only server nanosecond clocks.",
+      "Keep HTML/CSS templates and JSON serializers; omit the state machine since TLC infers transitions."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 11 Slayt 27 Think: State-space explosion'dan kaçınmak için yalnızca incelenen hatayı (çifte sipariş) etkileyen durum ve geçişleri (durum, idempotency key, bekleyen/tekrarlanan mesajlar) tutup ilgisiz detayları (yemek adı, adres, renk) soyutlarız!"
@@ -5113,12 +5113,12 @@ const QUESTIONS = [
     "id": 366,
     "chapter": 11,
     "topic": "Netflix Cloud Migration Catalyst",
-    "question": "What specific 2008 incident originally motivated Netflix to migrate away from its own data centers to the cloud and later pioneer Chaos Engineering?",
+    "question": "What 2008 incident drove Netflix from its own data centers to the cloud and later Chaos Engineering?",
     "options": [
-      "Missing lookup-table entries inside an Intel floating-point division hardware unit.",
-      "A database corruption in August 2008 that halted DVD shipping for three days.",
+      "Missing SRT lookup-table entries inside an Intel floating-point division unit.",
+      "An August 2008 database corruption that halted DVD shipping for three days.",
       "An unprotected 64-bit-to-16-bit integer overflow during an Ariane rocket launch.",
-      "A faulty Windows kernel sensor update that crashed fleets in July 2024."
+      "A faulty Windows kernel sensor update that crashed fleets globally in July 2024."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 11 Slayt 7: Netflix'in Ağustos 2008'de kendi veri merkezinde yaşadığı ve DVD gönderimini 3 gün durduran database corruption olayı bulut göçünü ve ardından Chaos Monkey (2010) kültürünü tetikledi."
@@ -5127,12 +5127,12 @@ const QUESTIONS = [
     "id": 367,
     "chapter": 11,
     "topic": "DORA 2025 Evolution",
-    "question": "What two notable changes did DORA's 2025 'State of AI-assisted Software Development' report introduce compared to earlier DORA reports?",
+    "question": "What two notable changes did DORA's 2025 'State of AI-assisted Software Development' report introduce?",
     "options": [
-      "It replaced Elite/High/Medium/Low performance tiers with team archetypes and added 'deployment rework rate'.",
-      "It mandated automated Continuous Deployment across all teams and banned manual production release gates.",
-      "It removed deployment frequency altogether and replaced all delivery indicators with DREAD threat scores.",
-      "It replaced failed deployment recovery time with static branch-coverage percentages measured inside CI."
+      "Replaced Elite/High/Medium/Low tiers with team archetypes and added 'deployment rework rate'.",
+      "Mandated automated Continuous Deployment for all teams and banned manual production release gates.",
+      "Removed deployment frequency completely and replaced delivery indicators with DREAD threat scores.",
+      "Replaced failed deployment recovery time with static branch-coverage percentages measured in CI."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 11 Slayt 19 & Week 12 Slayt 10: DORA 2025 raporu eski performans katmanları (tiers) yerine team archetypes kullanıyor ve prod olaylarından kaynaklanan plansız düzeltmeleri ölçen deployment rework rate metriğini ekliyor."
@@ -5143,10 +5143,10 @@ const QUESTIONS = [
     "topic": "CI vs Continuous Delivery vs Continuous Deployment",
     "question": "What is the exact difference between Continuous Delivery and Continuous Deployment?",
     "options": [
-      "Continuous Delivery pushes every green commit to production automatically without review; Continuous Deployment batches verified builds into a single quarterly maintenance release.",
-      "Continuous Delivery executes unit tests only on developer workstations via pre-commit hooks; Continuous Deployment executes the same test suite remotely on GitHub Actions.",
-      "Continuous Delivery keeps every passing change releasable behind a human/manual gate; Continuous Deployment releases every passing change to production automatically.",
-      "Continuous Delivery packages applications strictly inside Docker containers; Continuous Deployment forbids containerization and deploys compiled artifacts directly onto bare metal."
+      "Delivery pushes every green commit automatically; Deployment batches verified builds quarterly.",
+      "Delivery runs tests only via local pre-commit hooks; Deployment runs the same suite remotely on GitHub.",
+      "Delivery keeps changes releasable behind a manual gate; Deployment ships passing builds automatically.",
+      "Delivery packages apps only in Docker containers; Deployment deploys directly onto bare metal."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 12 Slayt 5-6: CI küçük değişiklikleri sık sık ortak branch'e entegre edip otomatik build+test eder. Continuous Delivery her an canlıya çıkmaya hazır tutar ama son onay insandadır; Continuous Deployment testlerden geçen her değişikliği otomatik prod'a basar."
@@ -5155,12 +5155,12 @@ const QUESTIONS = [
     "id": 369,
     "chapter": 12,
     "topic": "Weekly Releases & Continuous Delivery",
-    "question": "Can a team that deploys to production only once a week still genuinely practice Continuous Delivery, and what evidence would confirm it?",
+    "question": "Can a team deploying weekly still practice Continuous Delivery, and what evidence confirms it?",
     "options": [
-      "No, because any cadence slower than daily deployments is classified strictly as a Waterfall lifecycle with zero continuous integration automation.",
-      "Yes, if every commit is automatically built, tested, packaged, and kept deployable at any time via a repeatable one-click release without manual hotfix patches.",
-      "No, because Continuous Delivery strictly requires at least fifty automated production deployments per day and disqualifies any team using weekly release windows.",
-      "Yes, even when main-branch builds stay broken all week and engineers manually resolve merge conflicts and patch production servers every Friday night."
+      "No, because any cadence slower than daily deploys is strictly Waterfall with zero CI automation.",
+      "Yes, if every commit is auto-built, tested, packaged, and releasable anytime via one-click deploy.",
+      "No, because Continuous Delivery requires at least fifty automated production deployments every day.",
+      "Yes, even if main stays broken all week and engineers manually patch servers every Friday night."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 12 Slayt 6 Think: Continuous Delivery 'her saat prod'a basmak' değil, 'kodun her an güvenle prod'a basılabilir durumda olması' demektir. İş kararıyla haftada 1 basılsa bile her commit otomatik test edilip paketleniyor ve tek tuşla çıkabiliyorsa bu Continuous Delivery'dir."
@@ -5169,12 +5169,12 @@ const QUESTIONS = [
     "id": 370,
     "chapter": 12,
     "topic": "Pipeline Test Ordering & Build Once Promote",
-    "question": "Why should a CI/CD pipeline run lint and unit tests before integration/E2E tests, and why should it 'build the release artefact once and promote it through the stages'?",
+    "question": "Why run lint/unit tests before E2E, and why 'build the artefact once and promote through stages'?",
     "options": [
-      "Unit tests cannot compile while integration suites are active; rebuilding from source in every environment shrinks final Docker image layer sizes.",
-      "Running unit tests first caches E2E browser sessions automatically; building once prevents engineers from opening parallel feature branches in Git.",
-      "Fast checks fail bad commits in seconds before slow stages run; building once guarantees the exact package tested in staging is deployed to production.",
-      "Static linters require live production dependencies before executing; promoting a single artifact removes the need to verify staging smoke tests."
+      "Unit tests cannot run with integration tests; rebuilding per stage shrinks Docker layer size.",
+      "Unit tests cache E2E browser sessions; building once blocks parallel Git feature branches.",
+      "Fast checks fail bad commits fast; building once ensures staging and prod run the exact package.",
+      "Linters need live prod services first; promoting one artefact eliminates staging smoke tests."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 12 Slayt 8-9: Ucuz/hızlı kontroller (lint, static analysis, unit) en başta koşar ki hatalar saniyeler içinde görülsün. Paketi 1 kez derleyip staging→prod taşımak ('build once, promote'), test ettiğin paket ile canlıya çıkan paketin birebir aynı kalmasını sağlar!"
@@ -5183,12 +5183,12 @@ const QUESTIONS = [
     "id": 371,
     "chapter": 12,
     "topic": "Test Pyramid Proportions & E2E Diagnosis",
-    "question": "Mike Cohn (2009) introduced the test pyramid and the Google Testing Blog (2015) suggested 70% unit / 20% integration / 10% E2E as a starting point. Why can adding too many E2E tests make failures HARDER to diagnose?",
+    "question": "Google's test pyramid suggests 70% unit / 20% integration / 10% E2E. Why do too many E2E tests hurt diagnosis?",
     "options": [
-      "Each E2E test spans every layer (UI, network, API, DB, external services) at once, so failures are slow, flaky, and do not pinpoint which component broke.",
-      "E2E suites validate only static HTML syntax and CSS layout rules without exercising backend business logic, leaving functional regressions hidden until release.",
-      "Browser-driven E2E runners suppress HTTP error status codes and automatically strip backend exception stack traces from CI job logs to protect sensitive tokens.",
-      "Increasing the E2E ratio throttles pytest's in-memory execution loop, preventing unit tests from running in parallel and obscuring line-coverage metrics in CI."
+      "E2E spans UI, network, API, and DB at once, so failures are slow, flaky, and hide root cause.",
+      "E2E suites check only static HTML/CSS layout without running backend logic, hiding code bugs.",
+      "Browser E2E runners hide HTTP error codes and strip backend stack traces from CI job logs.",
+      "Too many E2E tests throttle pytest's loop, blocking parallel unit runs and coverage stats."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 12 Slayt 8-9 & Open Question 2: E2E testleri tüm katmanlara aynı anda dokunur; fail verdiğinde kök nedenin UI mı, API mı, DB mi yoksa geçici bir ağ flakiness'i mi olduğu belli olmaz — teşhis (diagnosis) çok zorlaşır."
@@ -5197,12 +5197,12 @@ const QUESTIONS = [
     "id": 372,
     "chapter": 12,
     "topic": "DORA Delivery Metrics Trap",
-    "question": "A team's Deployment Frequency doubles this quarter, but its Deployment Rework Rate also rises sharply. What should you inspect before concluding delivery improved?",
+    "question": "Deployment Frequency doubles this quarter, but Deployment Rework Rate spikes. What should you check first?",
     "options": [
-      "Conclude delivery improved immediately, because higher deployment frequency independently proves engineering throughput and software reliability are rising together.",
-      "Disregard rework rate during quarterly reviews, because DORA's 2025 framework retired stability indicators in favor of pure commit-velocity benchmarks.",
-      "Check Change Fail Rate, customer-facing incident count/severity, and recovery time — extra deploys may just be unplanned firefighting fixes for broken releases.",
-      "Remove slow unit and integration suites from the pull-request pipeline so change lead time drops further and deployment frequency can double once again."
+      "Conclude delivery improved, since higher deployment frequency alone proves both speed and reliability.",
+      "Ignore rework rate, because DORA's 2025 framework retired stability metrics for pure commit velocity.",
+      "Check Change Fail Rate, incident severity, and recovery time — extra deploys may just be firefighting.",
+      "Drop slow unit and integration suites from PR pipelines so lead time shrinks and frequency doubles again."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 12 Slayt 10 Think: Sadece deploy sayısı arttı diye teslimat iyileşmez — rework rate de artıyorsa kendi çıkardığın bozuk sürümleri yamamak için ekstra deploy atıyorsun demektir! Change Fail Rate, incident'lar ve net değer üreten deploy'lara bakılmalıdır."
@@ -5211,12 +5211,12 @@ const QUESTIONS = [
     "id": 373,
     "chapter": 12,
     "topic": "Docker Container vs Virtual Machine",
-    "question": "What is the key architectural difference between a Linux Docker container and a traditional Virtual Machine (VM)?",
+    "question": "What is the key architectural difference between a Linux Docker container and a Virtual Machine (VM)?",
     "options": [
-      "Linux containers share the host Linux kernel (lightweight isolation), whereas VMs run a full guest OS kernel; Docker Desktop uses a Linux VM (e.g., WSL 2) on Windows/macOS.",
-      "Docker Engine is closed-source commercial virtualization software requiring enterprise seats, whereas Docker Desktop is public-domain firmware integrated into every Linux kernel.",
-      "Docker containers bundle a dedicated Type-1 hypervisor and independent guest kernel inside every running process, whereas VMs share one host kernel across isolated cgroups.",
-      "Virtual machines share the host kernel directly for lower boot overhead, whereas Linux Docker containers require dual-booting separate disk partitions for each microservice."
+      "Linux containers share the host kernel; VMs run a full guest OS kernel (Docker Desktop uses a VM/WSL 2).",
+      "Docker Engine is closed-source commercial virtualization; Docker Desktop is public-domain Linux firmware.",
+      "Docker containers embed a dedicated Type-1 hypervisor and guest kernel; VMs share one host kernel.",
+      "VMs share the host kernel directly for fast boot; Linux containers dual-boot separate disk partitions."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 12 Slayt 12: Linux container'lar ana makinenin Linux kernel'ını paylaşır; VM kendi misafir kernel'ını çalıştırır. (Windows/macOS'ta Docker Desktop arka planda bir Linux VM / WSL 2 kullanır. Ayrıca Docker Engine açık kaynaktır, Docker Desktop büyük kurumlar için ücretli lisans şartlarına sahiptir.)"
@@ -5225,12 +5225,12 @@ const QUESTIONS = [
     "id": 374,
     "chapter": 12,
     "topic": "Docker Vocabulary & Analogies",
-    "question": "Which mapping correctly aligns Docker concepts with their roles?",
+    "question": "Which mapping correctly matches core Docker terms (Dockerfile, Image, Container, Registry, Compose)?",
     "options": [
-      "Dockerfile = recipe; Image = read-only template/dish; Container = running isolated instance; Registry = image store; Docker Compose = multi-container orchestrator.",
-      "Registry = host Linux kernel; Container = read-only build blueprint; Image = live TCP socket; Dockerfile = binary artifact cache; Compose = single-container shell.",
-      "Dockerfile = running daemon process; Image = YAML CI workflow; Container = remote package store; Registry = Linux kernel namespace; Compose = static code linter tool.",
-      "Image = mutable database volume; Container = immutable Git branch; Dockerfile = pytest assertion; Registry = local bind mount; Compose = automated security scanner."
+      "Dockerfile=recipe; Image=template; Container=running instance; Registry=store; Compose=multi-app.",
+      "Registry=host kernel; Container=blueprint; Image=TCP socket; Dockerfile=cache; Compose=local shell.",
+      "Dockerfile=daemon; Image=CI YAML; Container=remote store; Registry=namespace; Compose=code linter.",
+      "Image=mutable volume; Container=Git branch; Dockerfile=pytest check; Registry=mount; Compose=scanner."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 12 Slayt 13-14: Dockerfile = tarif, Image = salt okunur şablon/hazır tabak (class), Container = çalışan izole örnek (object), Registry/Docker Hub = depo, Docker Compose = çoklu servis orkestratörü."
@@ -5239,12 +5239,12 @@ const QUESTIONS = [
     "id": 375,
     "chapter": 12,
     "topic": "Same Docker Image Passing Locally but Failing in CI",
-    "question": "A test runs inside the exact same Docker image on your laptop and on a CI runner, yet passes locally and fails in CI. What can STILL differ between the two runs?",
+    "question": "A test uses the exact same Docker image locally and in CI, yet fails only in CI. What can STILL differ?",
     "options": [
-      "Nothing can differ across hosts — packaging tests inside an immutable Docker image mathematically guarantees identical pass/fail outcomes in every runtime environment.",
-      "Docker Engine automatically relaxes pytest assertion failures and swaps default database isolation levels whenever it detects execution inside a GitHub Actions runner.",
-      "Environment variables (.env vs CI secrets), mounted files/data, external services/network, CPU architecture (ARM vs x86_64), resource limits, or timing flakiness.",
-      "The pinned Python interpreter version baked inside the image layer mutates dynamically between local Docker Desktop and GitHub-hosted Ubuntu runners at container startup."
+      "Nothing can differ — an immutable Docker image guarantees identical results in every runner.",
+      "Docker Engine relaxes pytest assertions and swaps DB isolation levels on GitHub runners.",
+      "Env vars/secrets, mounted files, external services, CPU arch (ARM/x86_64), limits, or timing.",
+      "The pinned Python binary inside the image mutates between Docker Desktop and Ubuntu CI hosts."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 12 Slayt 12 Think & Open Question 3: Docker image dışındaki şeyleri paketlemez! Env değişkenleri, mount edilen dosyalar/veriler, dış servisler, CPU mimarisi ve zamanlama (flaky race condition) yine fark yaratabilir. Ayırt etmek için aynı image digest + aynı veri + aynı env ile lokalde sabit deney yaparsın."
@@ -5253,12 +5253,12 @@ const QUESTIONS = [
     "id": 376,
     "chapter": 12,
     "topic": "Persisting Database Data Beyond Container Removal",
-    "question": "If a PostgreSQL database runs in Docker and its data must survive after the container is stopped and removed (docker compose down / docker rm), where must the data be stored?",
+    "question": "For a Dockerized PostgreSQL DB to keep data after docker compose down / docker rm, where must it live?",
     "options": [
-      "Inside the container's local /tmp directory while starting the database with the --rm flag.",
-      "Inside the Git repository's .github/workflows YAML pipeline file as base64-encoded secrets.",
+      "Inside the container's local /tmp directory while launching the database with the --rm flag.",
+      "Inside the repository's .github/workflows YAML file stored as base64-encoded CI secrets.",
       "In a Docker Volume (or host bind mount) external to the container's ephemeral filesystem.",
-      "Inside the Dockerfile's cached RUN instruction layer baked during the initial docker build."
+      "Inside the Dockerfile's cached RUN layer baked during the initial docker build command."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 12 Slayt 14 Think: Container'ın kendi dosya sistemi geçicidir (silinince gider). Verinin kalıcı olması için Docker Volume veya host bind mount kullanılır."
@@ -5267,12 +5267,12 @@ const QUESTIONS = [
     "id": 377,
     "chapter": 12,
     "topic": "Dockerfile Layer Caching Order",
-    "question": "In a Python test Dockerfile, why is 'COPY requirements.txt .' followed by 'RUN pip install -r requirements.txt' placed BEFORE 'COPY . .'?",
+    "question": "In a Python Dockerfile, why place 'COPY requirements.txt .' and 'RUN pip install' BEFORE 'COPY . .'?",
     "options": [
-      "Because CMD [\"python\", \"-m\", \"pytest\"] cannot resolve installed test plugins on PATH if application files were copied into the image prior to pip install.",
-      "Because installing requirements.txt before copying source code triggers automated vulnerability scanning that strips known CVEs from transitive wheel packages.",
-      "Because Docker's build daemon rejects copying Python source files until pip has initialized a virtual environment inside the working directory.",
-      "For Docker layer caching: when app code changes but requirements.txt does not, Docker reuses the cached pip layer instead of re-downloading packages every build."
+      "CMD [\"python\", \"-m\", \"pytest\"] cannot find installed plugins if app files are copied before pip.",
+      "Installing requirements first runs CVE vulnerability scanning that strips bad transitive wheels.",
+      "Docker rejects copying Python source files until pip initializes a virtual environment in WORKDIR.",
+      "For layer caching: code edits reuse the cached pip layer unless requirements.txt actually changes."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 12 Slayt 16 Think: Docker katman önbelleği (Layer Caching)! Kodda 1 satır değiştiğinde requirements.txt değişmediği sürece Docker ağır pip install katmanını cache'ten alır ve build saniyeler sürer. En başta COPY . . yapsaydın her kod değişikliğinde tüm paketler baştan kurulurdu."
@@ -5281,12 +5281,12 @@ const QUESTIONS = [
     "id": 378,
     "chapter": 12,
     "topic": "Container Exit Code in CI",
-    "question": "When you execute docker run --rm cen315-tests whose CMD is [\"python\", \"-m\", \"pytest\", \"-q\"] inside a GitHub Actions job, how does the CI runner know whether the tests passed or failed?",
+    "question": "When CI runs docker run --rm cen315-tests (CMD: pytest -q), how does it know whether tests passed?",
     "options": [
-      "GitHub Actions scans stdout logs with a built-in regular expression for green or red ANSI terminal escape codes.",
-      "The workflow stays pending until an engineer uploads a JUnit HTML summary report artifact to mark the check green.",
-      "pytest's exit code becomes the container's exit code; a non-zero exit code automatically fails the CI step.",
-      "Docker always exits with status 0 on container shutdown unless the caller explicitly passes a --fail-on-error flag."
+      "GitHub Actions scans stdout with a regex for green or red ANSI terminal color escape codes.",
+      "The job stays pending until an engineer uploads a JUnit HTML summary artifact to mark it green.",
+      "pytest's exit code becomes the container's exit code; a non-zero code fails the CI step.",
+      "Docker always returns exit code 0 on shutdown unless the caller adds a --fail-on-error flag."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 12 Slayt 16: Ana süreç olan pytest'in çıkış kodu (0 = pass, non-zero = fail) doğrudan container'ın çıkış kodu olur ve CI adımı buna göre yeşil/kırmızı yanar."
@@ -5295,12 +5295,12 @@ const QUESTIONS = [
     "id": 379,
     "chapter": 12,
     "topic": "CI Tools & Self-Hosted Runners for Lab Hardware",
-    "question": "Your embedded/robotics test suite must flash and test firmware on a physical microcontroller board wired in your university lab. Which CI runner setup is required?",
+    "question": "Your test suite must flash firmware onto a physical microcontroller in a university lab. Which CI runner fits?",
     "options": [
-      "GitHub Pages static hosting combined with a scheduled browser workflow that streams USB flashing commands over HTTPS.",
-      "A self-hosted runner (e.g., self-hosted GitHub Actions runner or local Jenkins agent) physically wired to the lab hardware.",
-      "A passive OWASP ZAP proxy container pulled from Docker Hub and bridged to the repository via a read-only GitHub token.",
-      "A standard GitHub-hosted ubuntu-latest cloud runner configured with pip dependency caching and privileged Docker mode."
+      "GitHub Pages static hosting paired with a scheduled browser job streaming USB commands over HTTPS.",
+      "A self-hosted runner (GitHub Actions self-hosted or local Jenkins agent) wired to the lab board.",
+      "A passive OWASP ZAP container pulled from Docker Hub and linked via a read-only GitHub token.",
+      "A standard GitHub-hosted ubuntu-latest cloud runner with pip caching and privileged Docker mode."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 12 Slayt 18 Think: Buluttaki GitHub-hosted runner (ubuntu-latest) laboratuvardaki fiziksel donanıma (STM32/sensör) bağlı değildir; donanım erişimi gerektiren testlerde self-hosted runner (veya yerel Jenkins agent) gerekir!"
@@ -5309,12 +5309,12 @@ const QUESTIONS = [
     "id": 380,
     "chapter": 12,
     "topic": "CI Configuration Filenames",
-    "question": "Which pairing correctly matches Jenkins, GitLab CI/CD, and GitHub Actions with their standard pipeline configuration files?",
+    "question": "Which pairing matches Jenkins, GitLab CI/CD, and GitHub Actions with their pipeline config files?",
     "options": [
-      "Jenkins: .jenkins.yaml; GitLab CI/CD: GitLabfile; GitHub Actions: .github/actions.json (or actions.toml).",
-      "All three platforms require a single root configuration file named pipeline.ini inside the .ci directory.",
-      "Jenkins: Dockerfile; GitLab CI/CD: compose.yaml; GitHub Actions: requirements.txt (or pyproject.toml).",
-      "Jenkins: Jenkinsfile; GitLab CI/CD: .gitlab-ci.yml; GitHub Actions: .github/workflows/*.yml (or .yaml)."
+      "Jenkins: .jenkins.yaml; GitLab CI/CD: GitLabfile; GitHub Actions: .github/actions.json.",
+      "All three CI platforms require one root file named pipeline.ini inside the .ci directory.",
+      "Jenkins: Dockerfile; GitLab CI/CD: compose.yaml; GitHub Actions: requirements.txt.",
+      "Jenkins: Jenkinsfile; GitLab: .gitlab-ci.yml; GitHub Actions: .github/workflows/*.yml."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 12 Slayt 18: Jenkins → Jenkinsfile (pipeline { agent ... stages { ... } }), GitLab CI/CD → .gitlab-ci.yml, GitHub Actions → .github/workflows/*.yml veya .yaml."
@@ -5323,12 +5323,12 @@ const QUESTIONS = [
     "id": 381,
     "chapter": 12,
     "topic": "GitHub Actions Least Privilege & Order",
-    "question": "In a GitHub Actions workflow, what is the security purpose of 'permissions: contents: read', and why is 'ruff check .' run before 'pytest'?",
+    "question": "In GitHub Actions, why set 'permissions: contents: read' and run 'ruff check .' before 'pytest'?",
     "options": [
-      "Least privilege: the job can only read the repo (cannot push/edit code or tags); ruff runs first so cheap lint/syntax checks fail fast before heavier tests.",
-      "permissions: contents: read elevates the token to repository admin write access; ruff runs first because pytest cannot discover test modules until files are formatted.",
-      "permissions: contents: read restricts workflows from firing on external pull requests; ruff runs first because static linting replaces unit testing for syntax paths.",
-      "permissions: contents: read activates cross-run pip wheel caching on ubuntu-latest; ruff runs first to compile Python source modules into native bytecode binaries."
+      "Least privilege (read-only repo access); ruff fails fast on cheap lint/syntax errors before pytest.",
+      "It grants repo admin write access; ruff runs first because pytest cannot discover unformatted files.",
+      "It blocks workflows on external PRs; ruff replaces unit testing for all syntax and logic paths.",
+      "It enables cross-run pip wheel caching; ruff compiles Python source modules into native bytecode."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 12 Slayt 19-20: permissions: contents: read en az yetki (least privilege) prensibidir — job repoyu sadece okur. ruff (lint) ucuz ve saniyelik olduğu için pytest'ten önce koşar, basit hataları anında yakalar."
@@ -5337,12 +5337,12 @@ const QUESTIONS = [
     "id": 382,
     "chapter": 12,
     "topic": "Action Tag (@v6) vs Full Commit SHA Pinning",
-    "question": "Why is pinning a third-party GitHub Action to a full commit SHA (uses: actions/checkout@<40-char-sha>) safer against supply-chain attacks than using a major tag like @v6?",
+    "question": "Why is pinning a GitHub Action to a full commit SHA (uses: actions/checkout@<sha>) safer than @v6?",
     "options": [
-      "Major version tags like @v6 are deprecated on GitHub-hosted ubuntu-latest runners and fall back to unsigned nightly branches unless overridden by a commit hash.",
-      "Referencing a commit SHA bypasses GitHub's action registry network lookup, speeding up pip package installation by an order of magnitude without configuring caching.",
-      "A tag like @v6 is mutable and can be retargeted to malicious code by an attacker or owner, whereas a full commit SHA is immutable and runs the exact audited revision.",
-      "Pinning to a full commit SHA triggers GitHub's built-in SAST and SCA scanners to formally verify every transitive dependency inside the action before execution."
+      "Major tags like @v6 are deprecated on ubuntu-latest and fall back to unsigned nightly branches.",
+      "Using a commit SHA skips action registry lookups, making pip installation ten times faster.",
+      "Tags like @v6 are mutable and can be retargeted to malicious code; a commit SHA is immutable.",
+      "Pinning a commit SHA triggers GitHub's SAST/SCA scanners to formally verify transitive packages."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 12 Slayt 20 Think (& Week 10 A03 Supply Chain!): @v6 hareketli (mutable) bir etikettir; hesap ele geçirilirse zararlı koda yönlendirilebilir. Tam commit SHA'ya sabitlemek değiştirilemez (immutable) olduğu için supply-chain riskini keser!"
@@ -5351,12 +5351,12 @@ const QUESTIONS = [
     "id": 383,
     "chapter": 12,
     "topic": "Netflix Spinnaker/Kayenta & Etsy Deployinator",
-    "question": "What does Netflix's Kayenta automate, and which metric could make a canary release look healthy while customers on slow mobile networks are actually suffering?",
+    "question": "What does Netflix's Kayenta automate, and which metric hides slow mobile-network pain in a canary?",
     "options": [
-      "Kayenta enforces fifty unmonitored production deploys per day modeled on Etsy Deployinator; tracking synthetic backend throughput guarantees slow mobile users see no perceived slowdown.",
-      "Kayenta automates canary analysis (comparing a small new-release traffic slice to baseline); tracking only server average latency or HTTP 200 rate hides slow-network client p95/p99 pain.",
-      "Kayenta migrates Docker workloads onto bare-metal virtual machines during rollouts; server-side HTTP 5xx error rates reliably expose slow cellular handshakes even when pages load slowly.",
-      "Kayenta automates authenticated SQL injection scanning across Spinnaker pipelines; monitoring p99 client load latency masks slow mobile connections by smoothing out transient packet loss."
+      "Fifty unmonitored daily deploys like Deployinator; backend throughput proves mobile speed holds.",
+      "Automated canary analysis vs baseline; tracking only server mean latency or HTTP 200 hides client p95/p99.",
+      "Migrating Docker workloads to bare-metal VMs; server HTTP 5xx rates catch slow cellular handshakes.",
+      "Authenticated SQL injection scans in Spinnaker; client p99 latency hides slow mobile packet loss."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 12 Slayt 21 Think: Netflix Spinnaker + Kayenta (otomatik canary analizi — küçük trafik dilimini baseline ile kıyaslar); Etsy Deployinator (günde ~50 küçük deploy → hızlı geri bildirim). Sadece sunucu ortalaması veya HTTP 200 oranı yavaş bağlantılı müşterilerin p95/p99 sorununu gizler!"
@@ -5365,12 +5365,12 @@ const QUESTIONS = [
     "id": 384,
     "chapter": 12,
     "topic": "Static Analysis & Abstract Interpretation",
-    "question": "How does Abstract Interpretation detect potential integer overflows without executing the program on concrete inputs, and what is its classic trade-off?",
+    "question": "How does Abstract Interpretation find integer overflows without running inputs, and what is its trade-off?",
     "options": [
-      "It injects randomized HTTP payloads against running microservices until an arithmetic exception triggers an HTTP 500 response, missing silent wrap-around bugs in compiled binary loops.",
-      "It enumerates every concrete 64-bit integer sequentially inside a sandboxed interpreter, achieving zero false positives at the cost of requiring live staging databases during analysis.",
-      "It inspects source-code indentation and naming conventions via lightweight regex rules, catching style drift immediately while ignoring runtime arithmetic bounds and pointer ranges.",
-      "It approximates value sets with summaries like intervals and checks if they can exceed type bounds; as a sound over-approximation, it can report false positives on unreachable paths."
+      "It sends random HTTP payloads until HTTP 500 appears, missing silent wrap-around bugs in compiled loops.",
+      "It tests every 64-bit integer in a sandbox, avoiding false positives but needing live staging databases.",
+      "It scans indentation and naming with regex rules, catching style drift while ignoring arithmetic bounds.",
+      "It approximates value sets (intervals) vs type bounds; sound over-approximation yields false positives."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 12 Slayt 23-24: Abstract interpretation olası değer kümelerini aralık (interval) gibi özetlerle temsil eder; aralık tip sınırını aşıyorsa taşma uyarısı verir. Sound over-approximation yaptığı için gerçek hatayı kaçırmamak uğruna imkânsız yollarda da false positive üretebilir."
@@ -5379,12 +5379,12 @@ const QUESTIONS = [
     "id": 385,
     "chapter": 12,
     "topic": "Symbolic Execution Limitation",
-    "question": "What major scalability limitation does Symbolic Execution encounter as conditional branches accumulate in a large program?",
+    "question": "What major scalability limitation does Symbolic Execution hit as conditional branches accumulate?",
     "options": [
-      "Path explosion — the number of symbolic execution paths grows exponentially with conditional branches.",
-      "Layer cache invalidation — frequent source edits force Docker to rebuild and re-download every pip dependency.",
-      "Input masking — two invalid parameter values cancel each other out before reaching the tested code branch.",
-      "Coordinated omission — virtual load generators slow their request rate whenever target server latency spikes."
+      "Path explosion — symbolic execution paths grow exponentially with conditional branches.",
+      "Layer cache invalidation — frequent source edits force Docker to re-download every pip package.",
+      "Input masking — two invalid parameter values cancel each other out before reaching a branch.",
+      "Coordinated omission — virtual load generators slow request rates when server latency spikes."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 12 Slayt 23-24: Symbolic execution somut değerler yerine sembolik değişkenlerle yolları yürür ama dallar (branches) biriktikçe path explosion (yol patlaması) yaşar."
@@ -5393,12 +5393,12 @@ const QUESTIONS = [
     "id": 386,
     "chapter": 12,
     "topic": "Ariane 5 Flight 501 Case Study",
-    "question": "What software engineering mistake caused Ariane 5 Flight 501 to break up ~37 seconds after lift-off (June 1996, ~$370M loss), and what technique flagged it post-accident?",
+    "question": "What caused Ariane 5 Flight 501 to break up at ~37s (1996, ~$370M), and what flagged it afterward?",
     "options": [
-      "An unvalidated SQL injection in the ground-station telemetry portal corrupted launch trajectory parameters just before ignition; automated passive ZAP scanning identified the flaw post-accident.",
-      "An unfreed heap buffer inside the booster telemetry logger exhausted 64 GB of onboard RAM during the 37-second ascent phase; Locust soak testing reproduced the memory leak post-accident.",
-      "Two redundant inertial guidance computers ran mismatched Ada firmware versions whose telemetry diverged during ascent; pairwise combinatorial PICT testing exposed the conflict post-accident.",
-      "Reused Ariane 4 alignment code cast a 64-bit float horizontal bias to signed 16-bit int without overflow protection (unneeded post-liftoff); abstract interpretation (Polyspace) flagged it."
+      "An SQL injection in ground telemetry altered launch trajectory; passive OWASP ZAP scanning caught it.",
+      "An unfreed heap buffer exhausted 64 GB of onboard RAM in 37 seconds; Locust soak testing caught it.",
+      "Two guidance computers ran mismatched Ada versions during ascent; pairwise PICT testing caught it.",
+      "Reused Ariane 4 code cast 64-bit float to signed 16-bit int unguarded; Polyspace (abstract interp.) caught it."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 12 Slayt 25 & Open Question 5: Ariane 4'ten yeniden kullanılan (ve kalkış sonrası gereksiz olan!) hizalama kodu 64-bit float'ı korumasız biçimde 16-bit signed int'e çevirip Ariane 5'in daha hızlı yörüngesinde overflow oldu! Kaza sonrası Polyspace (abstract interpretation) taşmayı otomatik yakaladı."
@@ -5407,12 +5407,12 @@ const QUESTIONS = [
     "id": 387,
     "chapter": 12,
     "topic": "Hypothesis Counter Property Trap",
-    "question": "In Week 12's test_orders.py, you write: assert Counter(sort_orders(orders)) == Counter(orders). Which bug does this catch, and which bug does it MISS?",
+    "question": "In test_orders.py, assert Counter(sort_orders(orders)) == Counter(orders) catches which bug and MISSES which?",
     "options": [
-      "It catches neither bug because Python's Counter class compares only distinct set membership and ignores how many times each element appears.",
-      "It catches dropped duplicates (e.g., sorted(set(orders)) failing on [0, 0]), but MISSES a broken sorter returning orders unchanged without sorting.",
-      "It catches unsorted output on inputs like [2, 1], but misses implementations that silently drop duplicate entries on inputs like [1, 1].",
-      "It catches both unsorted ordering and dropped duplicates simultaneously because Counter preserves strict ascending key order during comparison."
+      "Catches neither bug because Python's Counter checks only distinct set membership, ignoring counts.",
+      "Catches dropped duplicates (sorted(set(orders)) on [0, 0]), but MISSES returning orders unsorted.",
+      "Catches unsorted output on [2, 1], but misses implementations that silently drop duplicates on [1, 1].",
+      "Catches both unsorted output and dropped duplicates because Counter enforces ascending key order."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 12 Slayt 27 Think, Slayt 33 Lab & Open Question 4: Counter eşitliği eleman/kopya kaybını (ör. sorted(set(orders)) hatasını [0, 0] ile) yakalar, AMA sıralılığı kontrol etmediği için girdiyi değiştirmeden döndüren bozuk kodu ([2, 1]) KAÇIRIR! Yanına all(out[i] <= out[i+1] ...) sıralılık property'si eklenmelidir."
@@ -5421,12 +5421,12 @@ const QUESTIONS = [
     "id": 388,
     "chapter": 12,
     "topic": "SMT Solvers vs Interactive Theorem Provers",
-    "question": "Which pairing accurately distinguishes SMT solvers, automated program verifiers, and interactive proof assistants mentioned in Week 12?",
+    "question": "Which pairing accurately classifies Z3, Dafny, Rocq (formerly Coq), and Lean from Week 12?",
     "options": [
-      "Dafny and Z3 analyze only frontend HTML/CSS schemas; Coq was renamed to Jenkins in 2025 to unify interactive theorem proving with declarative CI stages.",
-      "Rocq and Lean are fully automatic style linters requiring zero human proof guidance; Z3 is a manual audit checklist; Dafny is a CI workflow runner.",
-      "Z3 is a Python HTTP load generator; Dafny is an active DAST security proxy; Rocq and Lean are open-source container registries maintained by the CNCF.",
-      "Z3 (Microsoft Research) is an SMT solver; Dafny uses Z3 for automated verification; Rocq (renamed from Coq in 2025) and Lean are interactive theorem provers."
+      "Dafny and Z3 check HTML/CSS schemas; Coq was renamed to Jenkins in 2025 to unify proofs with CI stages.",
+      "Rocq and Lean are zero-guidance linters; Z3 is a manual audit checklist; Dafny is a CI workflow runner.",
+      "Z3 is a Python load generator; Dafny is an active DAST proxy; Rocq and Lean are CNCF container registries.",
+      "Z3 is an SMT solver; Dafny verifies code via Z3; Rocq (renamed from Coq in 2025) and Lean are proof assistants."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 12 Slayt 28-29: Z3 (Microsoft Research) bir SMT solver'dır (bit-vektör vb. kısıt çözücü). Dafny arka planda Z3 kullanarak otomatik kod doğrulaması yapar. Rocq (2025'te Coq'tan yeniden adlandırıldı) ve Lean ise insan rehberliğinde makine onaylı kanıtlar (theorem proving — sonsuz durum uzayı, en güçlü güvence!) sunar."
@@ -5435,12 +5435,12 @@ const QUESTIONS = [
     "id": 389,
     "chapter": 12,
     "topic": "Pentium FDIV Bug (1994)",
-    "question": "Why did traditional random simulation miss the 1994 Intel Pentium FDIV bug ($475M charge), and how did hardware companies respond afterward?",
+    "question": "Why did random simulation miss the 1994 Pentium FDIV bug ($475M), and how did chipmakers respond?",
     "options": [
-      "Random testing failed because divisions were skipped during burn-in; afterward Intel, AMD, and NVIDIA abandoned simulation entirely in favor of passive ZAP and static linters.",
-      "The defect corrupted every floating-point division by 2, yet Intel shipped without running pre-silicon simulation; chipmakers responded by mandating manual RTL reviews only.",
-      "A Windows 95 kernel memory leak overwrote CPU microcode caches during spreadsheet runs; hardware vendors responded by shifting floating-point arithmetic into OS software drivers.",
-      "Missing SRT table entries (5 of 16 missing gave wrong quotients) hit ~1 in 9 billion random divisions; Intel, AMD, and NVIDIA adopted formal verification alongside simulation."
+      "Burn-in skipped divisions; Intel, AMD, and NVIDIA dropped simulation for passive ZAP and static linters.",
+      "It broke every division by 2 without pre-silicon simulation; chipmakers mandated manual RTL reviews.",
+      "A Windows 95 leak overwrote CPU microcode; vendors moved floating-point math into OS kernel drivers.",
+      "Missing SRT table entries (5 of 16 bad) hit ~1 in 9B divisions; Intel, AMD, NVIDIA adopted formal verification."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 12 Slayt 29-30: Pentium FDIV'de SRT bölme tablosunda eksik girdiler vardı (Ken Shirriff 2024: 16 eksik, 5'i yanlış bölüm üretiyor), rastgele 9 milyarda 1 bölmede çıkıyordu → $475M zarar! Sonrasında Intel (Pentium 4 FPU'dan itibaren), AMD ve NVIDIA formal verification'ı standart yaptı."
@@ -5449,12 +5449,12 @@ const QUESTIONS = [
     "id": 390,
     "chapter": 12,
     "topic": "DO-178C / DO-333 Avionics Standard Nuance",
-    "question": "What does the avionics standard DO-178C (2011) together with its DO-333 supplement allow regarding formal methods, and what STILL remains mandatory?",
+    "question": "What does DO-178C + DO-333 allow for formal methods in avionics, and what STILL remains mandatory?",
     "options": [
-      "DO-333 lets formal methods satisfy certain verification objectives instead of some tests, but requirements-based testing on target hardware STILL remains required.",
-      "DO-333 governs automotive braking controllers at ASIL A and requires formal proofs only when software runs inside containerized Linux virtual machines on aircraft.",
-      "DO-333 permits eliminating 100% of target-hardware and requirements-based integration testing once a formal TLA+ or PVS model compiles with zero invariant violations.",
-      "DO-178C prohibits formal verification and theorem provers such as NASA's PVS in flight-critical avionics, requiring all certification evidence from manual flight trials."
+      "Formal methods satisfy some objectives instead of tests, yet target-hardware requirements tests remain.",
+      "DO-333 covers ASIL A car brakes and requires formal proofs only when flight code runs inside Linux VMs.",
+      "DO-333 removes 100% of target-hardware and integration tests once a TLA+ or PVS model has zero errors.",
+      "DO-178C bans formal verification and NASA's PVS in avionics, requiring evidence only from flight trials."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 12 Slayt 30-31: Kritik nüans! DO-178C + DO-333 eki formal yöntemlerin BAZI testlerin yerine belirli doğrulama hedeflerini karşılamasına izin verir; AMA hedef donanım üzerindeki gereksinim bazlı testler (requirements-based testing on target hardware) hâlâ zorunludur! (NASA, SRI International'ın PVS theorem prover'ını kullanır.)"
@@ -5463,12 +5463,12 @@ const QUESTIONS = [
     "id": 391,
     "chapter": 12,
     "topic": "ISO 26262 vs ISO 21448 (Automotive)",
-    "question": "In automotive safety engineering, what does ISO 26262 address, at which ASIL levels does it mainly recommend semi-formal/formal methods, and which separate standard covers intended-functionality hazards (SOTIF)?",
+    "question": "What does ISO 26262 cover (with formal methods at which ASILs), and what does ISO 21448 cover?",
     "options": [
-      "ISO 26262 forbids formal methods at ASIL D due to state-space limits, mandating manual exploratory driving tests; SOTIF hazards are also bundled inside ISO 26262.",
-      "ISO 26262 covers connected-car web security headers mainly at ASIL A and B; Docker licensing and over-the-air deployment hazards fall under ISO 21448.",
-      "ISO 26262 and DO-178C are interchangeable aviation certification standards with no road-vehicle scope, while ISO 21448 specifies hardware-level CPU microcode testing.",
-      "ISO 26262 covers malfunctioning E/E systems, recommending semi-formal/formal methods mainly at ASIL C and D; intended-functionality hazards fall under ISO 21448."
+      "ISO 26262 bans formal methods at ASIL D for state limits; SOTIF hazards live in ISO 26262.",
+      "ISO 26262 covers car web headers mainly at ASIL A/B; ISO 21448 covers Docker and OTA hazards.",
+      "ISO 26262 and DO-178C are identical aviation standards; ISO 21448 covers CPU microcode tests.",
+      "ISO 26262 covers E/E faults (formal methods at ASIL C/D); ISO 21448 covers SOTIF hazards."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 12 Slayt 31: ISO 26262 karayolu araçlarındaki elektrik/elektronik sistem arızalarını ele alır ve yarı-formal/formal yöntemleri özellikle yüksek güvenlik seviyelerinde (ASIL C ve D) önerir. Arıza olmadan tasarım/algılama kaynaklı tehlikeler (intended-functionality / SOTIF) ise ayrı standart olan ISO 21448'dedir."
@@ -5477,12 +5477,12 @@ const QUESTIONS = [
     "id": 392,
     "chapter": 12,
     "topic": "Model Verification vs Target Hardware in a Brake Controller",
-    "question": "For an automotive brake controller, which aspects can be verified on a formal model and which STILL require measurement on real target hardware?",
+    "question": "For an automotive brake controller, what is verified on a formal model vs measured on target hardware?",
     "options": [
-      "Both discrete control logic and physical thermal/voltage limits can be exhaustively proven inside a Python Hypothesis property suite without testing real ECUs or actuators.",
-      "Model: state-machine logic, deadlock freedom, and emergency-brake priority; target hardware: sensor noise, actuator response time, thermal/voltage behavior, and hard real-time latency.",
-      "Model: brake-pad thermal friction, hydraulic wear, and voltage sag under wet road conditions; target hardware: boolean state transitions and emergency-brake priority rules.",
-      "Neither formal modeling nor hardware bench testing is necessary for braking controllers once ruff static linting and containerized unit tests achieve 100% branch coverage."
+      "Both discrete control logic and physical thermal/voltage limits are proven in Python Hypothesis suites.",
+      "Model: state logic, deadlock freedom, brake priority; hardware: sensor noise, actuator/thermal/voltage timing.",
+      "Model: brake-pad friction, hydraulic wear, wet voltage sag; hardware: boolean transitions and priority.",
+      "Neither modeling nor bench testing is needed once ruff linting and unit tests hit 100% branch coverage."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 12 Slayt 31 Think: Modelde durum makinesi mantığı, deadlock olmaması ve güvenlik önceliği doğrulanır; gerçek donanımda ise sensör gürültüsü, aktüatör gecikmesi, sıcaklık/voltaj dalgalanması ve gerçek zamanlı tepki süreleri ölçülür!"
@@ -5491,12 +5491,12 @@ const QUESTIONS = [
     "id": 393,
     "chapter": 12,
     "topic": "Where to Start with Verification & Pipeline Placement",
-    "question": "When adopting formal/verification tools (static checks, Hypothesis, Alloy, TLA+, SPIN, Dafny/Rocq/Lean), how should they be scheduled in CI/CD?",
+    "question": "How should verification tools (lint, Hypothesis, Alloy, TLA+, SPIN, Dafny/Lean) be scheduled in CI/CD?",
     "options": [
-      "Gate every pull-request commit on a six-hour interactive theorem-prover build so teams batch merges into one monthly verification cycle with zero unproved diffs.",
-      "Run fast, small checks (lint, static checks, small property tests) on pull requests; schedule expensive model checking or heavy proofs separately (e.g., nightly).",
-      "Defer lightweight static analysis and Hypothesis property tests to annual pre-audit sprints while running exhaustive TLA+ checks synchronously on every push.",
-      "Retire fast unit and integration test suites as soon as Alloy or SPIN is configured, because formal models already cover runtime environment and configuration bugs."
+      "Gate every PR on a six-hour interactive proof build so teams merge monthly with zero unproved diffs.",
+      "Run fast checks (lint, static, small property tests) on PRs; schedule heavy model checks/proofs nightly.",
+      "Defer linters and Hypothesis to annual audits while running exhaustive TLA+ checks on every push.",
+      "Drop unit and integration suites once Alloy or SPIN runs, since models cover runtime config bugs."
     ],
     "answer": 1,
     "explanation": "Doğru Cevap: B. Week 12 Slayt 32: Hızlı ve küçük kontroller (ruff, hızlı static check, küçük property test) her PR'da koşar; pahalı model checking (TLA+, Alloy, SPIN) veya ağır solver/kanıt işleri PR'ı tıkamamak için ayrı zamanlanmış (nightly) pipeline'lara konur."
@@ -5505,12 +5505,12 @@ const QUESTIONS = [
     "id": 394,
     "chapter": 12,
     "topic": "When Manual Release Approval Is Useful",
-    "question": "Even when an automated CI/CD pipeline is completely green, for which kind of change is a manual release approval gate (Continuous Delivery rather than Continuous Deployment) most valuable?",
+    "question": "Even with a green CI/CD pipeline, which change most justifies a manual release gate (Continuous Delivery)?",
     "options": [
-      "Reformatting Python import order and trailing whitespace with ruff check --fix when static diffs confirm zero alteration to runtime execution.",
-      "Adding a local IDE folder pattern to .gitignore so untracked temporary editor files are excluded from Git status and never enter the Docker build.",
-      "Correcting a single spelling typo inside a private developer comment within a unit test module that never ships in the production container.",
-      "Irreversible DB schema/data migrations, payment/security-critical changes, regulated/compliance releases, or coordinated customer-facing launches."
+      "Reformatting Python imports with ruff check --fix when static diffs confirm zero behavior change.",
+      "Adding an IDE folder pattern to .gitignore so temporary editor files stay out of Git and Docker builds.",
+      "Fixing a spelling typo inside a private developer comment in a unit test that never ships to prod.",
+      "Irreversible DB migrations, payment/security changes, regulated releases, or coordinated launches."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 12 Slayt 35 Open Question 1: Geri dönüşü zor DB migration'ları, ödeme/güvenlik kritik değişiklikler, regülasyon/yasal onay gerektiren sürümler ve koordineli büyük lansmanlarda manuel onay kapısı (Continuous Delivery) çok değerlidir."
@@ -5519,12 +5519,12 @@ const QUESTIONS = [
     "id": 395,
     "chapter": 12,
     "topic": "Blocking Merge on Warnings vs Reviewer Inspection",
-    "question": "A colleague proposes making EVERY static-analysis warning block Pull Request merges immediately. What engineering risk does this create, and what evidence should you gather before choosing blocking checks?",
+    "question": "What risk arises if EVERY static-analysis warning blocks PR merges, and what evidence should guide gating?",
     "options": [
-      "Noisy high-false-positive rules trigger alert fatigue and cause bypasses; measure each rule's false-positive rate, real bug catch rate, and speed before blocking merges.",
-      "All CI checks — including syntax errors, failing unit tests, and critical vulnerability alerts — should remain non-blocking advisory comments left strictly to reviewers.",
-      "Static analyzers based on abstract interpretation never emit false positives, so blocking merges on every warning automatically raises delivery speed and developer morale.",
-      "Enforcing merge-blocking warnings slows build throughput only because Docker must recompile base layers, yet it shrinks final production image sizes without any trade-offs."
+      "Noisy rules cause alert fatigue and bypasses; measure false positives, real catch rate, and speed.",
+      "Every CI check — even syntax errors, failing unit tests, and critical CVEs — should stay advisory.",
+      "Abstract interpretation never gives false positives, so blocking every warning boosts speed and morale.",
+      "Merge-blocking warnings only slow Docker base-layer rebuilds while shrinking images with no downside."
     ],
     "answer": 0,
     "explanation": "Doğru Cevap: A. Week 12 Slayt 24 Think & Slayt 37 Think: Yüksek false-positive üreten gürültülü kurallarla merge'ü bloklamak ekibi bezdirir (alert fatigue) ve kuralları bypass etmeye iter! Önce kuralın false-positive oranı, gerçek bug yakalama başarısı ve hızı ölçülüp yüksek güvenilirlikli olanlar merge-blocking yapılmalı, belirsiz olanlar reviewer incelemesine bırakılmalıdır."
@@ -5533,12 +5533,12 @@ const QUESTIONS = [
     "id": 396,
     "chapter": 12,
     "topic": "Explicit Input Assumptions (Ariane 5 Lesson)",
-    "question": "When reusing a software component from an existing product in a new system (like Ariane 4 -> Ariane 5), what does the Ariane 5 incident teach you to do?",
+    "question": "When reusing a component in a new product (like Ariane 4 -> 5), what engineering habit does Ariane 5 teach?",
     "options": [
-      "Forbid reusing any existing library, alignment routine, or utility module across engineering projects, requiring teams to rewrite every subsystem from scratch for each new product.",
-      "Suppress hardware and language overflow exceptions globally so arithmetic conversions wrap around silently rather than shutting down active inertial guidance computers mid-flight.",
-      "Turn implicit assumptions about input ranges, type-conversion bounds, active lifecycle phases, and safe failure modes into explicit runtime checks, static bounds checks, and tests.",
-      "Skip redundant validation on reused components because years of incident-free production operation in the prior product already prove mathematical safety under any new mission profile."
+      "Ban reusing any library or alignment routine across projects and rewrite everything from scratch.",
+      "Disable overflow exceptions globally so arithmetic casts wrap silently instead of halting CPUs.",
+      "Make implicit input ranges, cast bounds, active phases, and failure modes explicit in tests.",
+      "Skip re-validating reused code because incident-free history in the old product proves safety."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 12 Slayt 25 Think & Open Question 5: 'Eski sistemde zaten sığıyordu' şeklindeki örtük (implicit) varsayımlar felaket doğurur! Yeni sisteme taşırken fiziksel girdi sınırları, taşma koruması, fonksiyonun hangi fazda çalışabileceği ve güvenli hata tepkisi açık kontrole ve teste çevrilmelidir."
@@ -5547,12 +5547,12 @@ const QUESTIONS = [
     "id": 397,
     "chapter": 12,
     "topic": "Additional Formal Modeling Tools (Alloy & SPIN)",
-    "question": "Besides TLA+/TLC, which two modeling/checking tools does Week 12 highlight for checking designs with shared state or concurrency?",
+    "question": "Besides TLA+/TLC, which two modeling tools does Week 12 highlight for shared state and concurrency?",
     "options": [
-      "Spinnaker (Netflix) for multi-cloud delivery pipelines, and Deployinator (Etsy) for automated one-click canary rollouts.",
-      "PICT (Microsoft) for pairwise parameter combinations, and ACTS (NIST) for higher-strength covering-array test matrices.",
-      "JMeter (Apache) for high-concurrency HTTP stress profiles, and Locust (Python) for scripted virtual-user load generation.",
-      "Alloy (Daniel Jackson, MIT) for shared-state/relational designs, and SPIN (Gerard Holzmann, Bell Labs) for concurrent models."
+      "Spinnaker (Netflix) for multi-cloud pipelines, and Deployinator (Etsy) for one-click canary deploys.",
+      "PICT (Microsoft) for pairwise combinations, and ACTS (NIST) for higher-strength covering arrays.",
+      "JMeter (Apache) for HTTP stress profiles, and Locust (Python) for scripted virtual-user load tests.",
+      "Alloy (Daniel Jackson, MIT) for shared-state designs, and SPIN (Gerard Holzmann) for concurrency."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 12 Slayt 32: Paylaşımlı state/tasarım için MIT'den Daniel Jackson'ın Alloy aracı; eşzamanlı (concurrent) modeller için Bell Labs'ten Gerard Holzmann'ın SPIN model checker'ı (TLA+/TLC'nin yanında) öne çıkarılır."
@@ -5561,12 +5561,12 @@ const QUESTIONS = [
     "id": 398,
     "chapter": 12,
     "topic": "Testing Slow Payment Provider in Pipeline",
-    "question": "A checkout bug appears ONLY when the external payment provider responds slowly (e.g., 3 seconds). Which pipeline stage should catch this, and what must you control in the test?",
+    "question": "A checkout bug appears ONLY when the external payment API takes 3s. Which stage and setup catches it?",
     "options": [
-      "The post-deploy production smoke stage by asking real customers to submit live card payments whenever the partner bank experiences an unplanned network congestion incident.",
-      "The fast pull-request lint stage by running ruff check . with strict async-timeout rules so slow third-party HTTP calls are caught purely from static Python syntax inspection.",
-      "Isolated pure unit tests with zero test doubles and zero simulated latency, asserting that arithmetic total calculations finish locally within one millisecond on the CI runner.",
-      "Integration/staging using a fault-injecting stub/mock payment service (controlling delay, timeout, and retry deterministically) instead of waiting for the live provider to lag."
+      "Post-deploy production smoke checks asking real customers to pay whenever the partner bank lags.",
+      "The fast PR lint stage using ruff check . with async-timeout rules to spot slow APIs via syntax.",
+      "Pure isolated unit tests with zero doubles or simulated delay, asserting math runs under 1 ms.",
+      "Integration/staging with a fault-injecting stub controlling delay, timeout, and retry deterministically."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 12 Slayt 9 Think (& Group 1-10 payments slow mode!): Gerçek ödeme sağlayıcının şans eseri yavaşlamasını bekleyemezsin; integration/staging aşamasında kontrollü bir stub/fault-injection servisi (ör. payments slow modu) ile gecikme, timeout ve retry davranışını deterministik test edersin."
@@ -5575,12 +5575,12 @@ const QUESTIONS = [
     "id": 399,
     "chapter": 12,
     "topic": "Running Tests Inside the Built Docker Image in CI",
-    "question": "In the Week 12 Lab (Slide 33), GitHub Actions runs: docker build -t cen315-tests ., then docker run --rm cen315-tests python -m ruff check ., then docker run --rm cen315-tests. What is the main advantage of running ruff and pytest inside that Docker image?",
+    "question": "In the Week 12 Lab, why run both ruff and pytest inside the built cen315-tests Docker image in CI?",
     "options": [
-      "It removes any need to track requirements.txt, pyproject.toml, or test_orders.py in Git because Docker Hub automatically archives every source file inside public layers.",
-      "Executing tests inside a read-only container image prevents the GitHub Actions workflow from failing when sort_orders silently drops duplicate elements from input lists.",
-      "Both developers locally and the CI runner execute ruff and pytest inside the exact same pinned Python/dependency environment, eliminating 'works on my machine' drift.",
-      "Containerizing pytest enables Hypothesis to exhaustively evaluate all 2^64 integer list permutations in parallel across host CPU cores without hitting CI job timeouts."
+      "It removes any need to commit requirements.txt or test_orders.py since Docker Hub stores source.",
+      "Running inside a read-only image stops CI from failing when sort_orders drops duplicate entries.",
+      "Local devs and CI run ruff and pytest in the exact same pinned environment, ending host drift.",
+      "Containerizing pytest lets Hypothesis test all 2^64 list permutations across cores without timeout."
     ],
     "answer": 2,
     "explanation": "Doğru Cevap: C. Week 12 Slayt 33-34: Aynı Docker image'ını hem lokalde hem CI'da koşmak, Python/ruff/pytest/hypothesis sürümlerini sabitleyip 'benim bilgisayarımda çalışıyordu' farkını ortadan kaldırır."
@@ -5589,12 +5589,12 @@ const QUESTIONS = [
     "id": 400,
     "chapter": 12,
     "topic": "Group 1-10 CI Scope Design",
-    "question": "In a microservice repo (like Group 1-10's Bistro project), why does the fast PR GitHub Actions workflow (.github/workflows/ci.yml) run only tests/unit with branch coverage, while Locust load tests and ZAP scans run separately?",
+    "question": "In a microservice repo (Group 1-10 Bistro), why run only tests/unit in PR CI while Locust/ZAP run separately?",
     "options": [
-      "Locust and OWASP ZAP are interactive static IDE linters designed to run exclusively inside local VS Code terminals and cannot be launched headlessly from command-line automation workflows.",
-      "Python branch-coverage instrumentation fails whenever a repository also defines a docker-compose.yml stack, forcing teams to isolate container configs into a separate Git repository.",
-      "GitHub Actions restricts Python test runners to executing files strictly inside a folder named tests/unit, preventing workflows from invoking external scripts under load or security subdirectories.",
-      "Unit tests need no Docker/external services, run deterministically in seconds on shared runners for fast PR feedback; load tests need non-shared hardware and ZAP/black-box need the live stack."
+      "Locust and OWASP ZAP are interactive VS Code linters that cannot launch from CLI workflows.",
+      "Python branch coverage crashes whenever docker-compose.yml exists, forcing separate repos.",
+      "GitHub Actions restricts pytest strictly to tests/unit, blocking load or security scripts.",
+      "Unit tests run fast without Docker; Locust needs non-shared HW and ZAP needs the live stack."
     ],
     "answer": 3,
     "explanation": "Doğru Cevap: D. Week 12 Slayt 9, Week 8 Slayt 12 & Group 1-10 R3/R5 ci.yml: Hızlı PR CI sadece servise bağımlı olmayan deterministik unit testleri koşar; Locust paylaşımlı CI donanımında güvenilmez/flaky olur, ZAP ve black-box ise çalışan Docker servis yığınına ihtiyaç duyar."

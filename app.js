@@ -39,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const shuffleBtn = document.getElementById('shuffleBtn');
   const shuffleText = document.getElementById('shuffleText');
   const resetShuffleBtn = document.getElementById('resetShuffleBtn');
+  const resetProgressBtn = document.getElementById('resetProgressBtn');
   const jumpDropdownBtn = document.getElementById('jumpDropdownBtn');
   const jumpBtnLabel = document.getElementById('jumpBtnLabel');
   const jumpMenuTitle = document.getElementById('jumpMenuTitle');
@@ -163,6 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
     jumpControlWrap.style.display = isQuiz ? 'flex' : 'none';
     shuffleBtn.style.display = isQuiz ? 'inline-flex' : 'none';
     resetShuffleBtn.style.display = (isQuiz && isShuffle) ? 'inline-flex' : 'none';
+    if (resetProgressBtn) resetProgressBtn.style.display = isQuiz ? 'inline-flex' : 'none';
     scenariosView.style.display = isQuiz ? 'none' : 'flex';
 
     if (!isQuiz) {
@@ -330,6 +332,20 @@ document.addEventListener('DOMContentLoaded', () => {
       renderQuestion();
     }
   });
+
+  if (resetProgressBtn) {
+    resetProgressBtn.addEventListener('click', () => {
+      if (!confirm('Soru bankasındaki tüm işaretlenmiş cevapları sıfırlamak istiyor musun?')) return;
+      userAnswers = {};
+      currentIndex = 0;
+      try {
+        localStorage.removeItem(LS.answers);
+        localStorage.removeItem('test_eng_user_answers');
+      } catch (e) {}
+      saveState();
+      renderQuestion();
+    });
+  }
 
   // Güvenli Geçiş
   let isTransitioning = false;
