@@ -1,20 +1,23 @@
 /* ========================================================
-   GÖZ YORMAYAN MİNUMALİST STİL DOSYASI
-   Kullanıcı isteğine uygun: Şekilsiz, düz, net ve sade
+   CEN315 Test Engineering — Vize + Final Soru Bankası & Senaryolar
+   Göz Yormayan Minimalist Stil (Açık & Koyu Tema)
    ======================================================== */
 
 :root {
-  /* Göz yormayan yumuşak sıcak kağıt tonu (Açık mod) */
   --bg-color: #f3f1eb;
   --text-color: #212529;
+  --muted-text: #5c6066;
   --card-bg: #e7e5df;
+  --surface-bg: #ebe9e2;
+  --code-bg: #dfddd6;
   --border-color: #d1cfc9;
   --hover-bg: #dcdad3;
   --btn-bg: #e4e2dc;
   --btn-border: #c8c6bf;
   --btn-hover: #d7d5ce;
-  
-  /* Doğru / Yanlış Renkleri */
+  --accent-bg: #2b7a78;
+  --accent-border: #205c5a;
+
   --correct-bg: #d4edda;
   --correct-border: #28a745;
   --correct-text: #155724;
@@ -23,22 +26,25 @@
   --wrong-border: #dc3545;
   --wrong-text: #721c24;
 
-  /* Bilgi / Açıklama Kutusu Renkleri */
   --info-bg: #eaf1fb;
   --info-border: #b9d3f8;
   --info-text: #1a56ad;
 }
 
 [data-theme="dark"] {
-  /* Göz yormayan koyu mod */
   --bg-color: #1a1b1d;
   --text-color: #e4e5e7;
+  --muted-text: #9da2ab;
   --card-bg: #26272b;
+  --surface-bg: #212226;
+  --code-bg: #151618;
   --border-color: #3b3c41;
   --hover-bg: #303136;
   --btn-bg: #2d2e33;
   --btn-border: #44454b;
   --btn-hover: #38393f;
+  --accent-bg: #2b7a78;
+  --accent-border: #3a9c99;
 
   --correct-bg: #1c3b24;
   --correct-border: #2ea043;
@@ -73,30 +79,58 @@ body {
 /* Üst Kontrol Çubuğu */
 .top-bar {
   width: 100%;
-  max-width: 900px;
+  max-width: 920px;
   margin: 0 auto;
-  padding: 16px 20px 8px;
+  padding: 14px 20px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  position: relative;
-}
-
-.top-left {
-  display: flex;
-  align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
-.top-center {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
+.top-left,
 .top-right {
   display: flex;
   align-items: center;
+  gap: 8px;
+}
+
+.top-center {
+  display: flex;
+  align-items: center;
+}
+
+/* Ana Sekmeler (Soru Bankası / Senaryolar) */
+.view-tabs {
+  display: inline-flex;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.tab-btn {
+  background: transparent;
+  color: var(--text-color);
+  border: none;
+  border-radius: 5px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.tab-btn:hover:not(.active) {
+  background-color: var(--hover-bg);
+}
+
+.tab-btn.active {
+  background-color: var(--accent-bg);
+  color: #ffffff;
 }
 
 /* Buton Stilleri */
@@ -105,12 +139,13 @@ body {
   color: var(--text-color);
   border: 1px solid var(--btn-border);
   border-radius: 6px;
-  padding: 6px 12px;
+  padding: 6px 11px;
   font-size: 13px;
+  font-family: inherit;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   transition: background-color 0.15s;
 }
 
@@ -119,26 +154,29 @@ body {
 }
 
 .tool-btn.active {
-  background-color: #2b7a78;
+  background-color: var(--accent-bg);
   color: #ffffff;
-  border-color: #205c5a;
+  border-color: var(--accent-border);
 }
 
 .chevron-btn {
-  background: none;
-  border: none;
+  background-color: var(--btn-bg);
+  border: 1px solid var(--btn-border);
   color: var(--text-color);
   cursor: pointer;
-  padding: 6px 12px;
-  border-radius: 4px;
-  display: flex;
+  padding: 5px 12px;
+  border-radius: 6px;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
   transition: background-color 0.15s;
 }
 
 .chevron-btn:hover {
-  background-color: var(--btn-bg);
+  background-color: var(--btn-hover);
 }
 
 .theme-btn {
@@ -146,7 +184,7 @@ body {
   border: none;
   color: var(--text-color);
   cursor: pointer;
-  padding: 8px;
+  padding: 7px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -158,6 +196,82 @@ body {
   background-color: var(--btn-bg);
 }
 
+/* Filtre Çubuğu */
+.filter-bar {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto 6px;
+  padding: 6px 20px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.filter-pill:hover {
+  background-color: var(--hover-bg);
+}
+
+.filter-pill.active {
+  background-color: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.pill-count {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.week-select {
+  background-color: var(--btn-bg);
+  color: var(--text-color);
+  border: 1px solid var(--btn-border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-family: inherit;
+  cursor: pointer;
+  max-width: 240px;
+}
+
+.week-select.active {
+  border-color: var(--accent-bg);
+  font-weight: 600;
+}
+
+.progress-stats {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted-text);
+}
+
 /* Soruya Atlama Açılır Menüsü */
 .dropdown-wrapper {
   position: relative;
@@ -166,15 +280,15 @@ body {
 .jump-menu {
   display: none;
   position: absolute;
-  top: 100%;
+  top: calc(100% + 6px);
   left: 50%;
   transform: translateX(-50%);
   background-color: var(--bg-color);
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-  width: 320px;
-  max-height: 400px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  width: 340px;
+  max-height: 420px;
   z-index: 100;
   padding: 12px;
   flex-direction: column;
@@ -188,7 +302,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   margin-bottom: 10px;
   padding-bottom: 6px;
@@ -206,10 +320,10 @@ body {
 
 .jump-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
   overflow-y: auto;
-  max-height: 320px;
+  max-height: 340px;
   padding-right: 4px;
 }
 
@@ -217,8 +331,8 @@ body {
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
   color: var(--text-color);
-  font-size: 12px;
-  padding: 6px 0;
+  font-size: 11.5px;
+  padding: 5px 0;
   border-radius: 4px;
   cursor: pointer;
   text-align: center;
@@ -243,46 +357,60 @@ body {
 }
 
 .jump-item.current {
-  outline: 2px solid #0056b3;
+  outline: 2px solid var(--info-text);
 }
 
 /* Ana Soru Konteyneri */
 .quiz-container {
   width: 100%;
-  max-width: 820px;
-  margin: 20px auto 40px;
+  max-width: 840px;
+  margin: 18px auto 40px;
   padding: 0 20px;
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
-/* Soru Sayacı (Resimdeki: Soru: 253 / 501) */
+.question-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
 .question-counter {
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
-  margin-bottom: 24px;
   color: var(--text-color);
 }
 
-/* Soru Metni */
+.topic-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--info-text);
+  background-color: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
 .question-text {
   font-size: 17px;
   font-weight: 700;
   line-height: 1.55;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
   color: var(--text-color);
 }
 
-/* Seçenekler Listesi */
 .options-container {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
 }
 
-/* Tek Bir Seçenek Butonu (Resimdeki gibi düz ve köşeleri hafif yuvarlak) */
 .option-btn {
   width: 100%;
   background-color: var(--card-bg);
@@ -292,7 +420,7 @@ body {
   padding: 14px 18px;
   font-size: 15px;
   font-family: inherit;
-  line-height: 1.45;
+  line-height: 1.48;
   text-align: left;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -305,7 +433,6 @@ body {
   background-color: var(--hover-bg);
 }
 
-/* Doğru Seçenek (Yeşil) - İkinci tıklamada sonraki soruya geçmesi için tıklanabilir kalır */
 .option-btn.correct {
   background-color: var(--correct-bg) !important;
   border-color: var(--correct-border) !important;
@@ -315,11 +442,9 @@ body {
 }
 
 .option-btn.correct:hover {
-  background-color: var(--correct-bg) !important;
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
-/* Yanlış Seçenek (Kırmızı) */
 .option-btn.wrong {
   background-color: var(--wrong-bg) !important;
   border-color: var(--wrong-border) !important;
@@ -335,7 +460,7 @@ body {
 
 /* Açıklama Alanı */
 .explanation-section {
-  margin-top: 18px;
+  margin-top: 8px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -370,10 +495,6 @@ body {
   font-weight: 600;
 }
 
-.explain-icon {
-  font-size: 15px;
-}
-
 .explanation-box {
   background-color: var(--info-bg);
   border: 1px solid var(--info-border);
@@ -392,9 +513,6 @@ body {
 
 .explanation-header {
   margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .explanation-badge {
@@ -413,18 +531,14 @@ body {
   white-space: pre-line;
 }
 
-.explanation-content strong {
-  color: var(--info-text);
-}
-
-/* Alt Navigasyon Çubuğu (Resimdeki: Önceki ve Sonraki Butonları) */
+/* Alt Navigasyon */
 .navigation-bar {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 16px;
   margin-top: auto;
-  padding: 20px 0;
+  padding: 24px 0 12px;
 }
 
 .nav-btn {
@@ -437,8 +551,8 @@ body {
   font-family: inherit;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s;
-  min-width: 90px;
+  transition: background-color 0.15s;
+  min-width: 100px;
 }
 
 .nav-btn:hover:not(:disabled) {
@@ -450,30 +564,215 @@ body {
   cursor: not-allowed;
 }
 
+/* ========================================================
+   SENARYOLAR SEKME STİLLERİ
+   ======================================================== */
+.scenarios-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 12px auto 48px;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.scenario-selector {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.scenario-pill {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.scenario-pill:hover {
+  background-color: var(--hover-bg);
+}
+
+.scenario-pill.active {
+  background-color: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: #ffffff;
+}
+
+.scenario-header-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.scenario-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.scenario-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.scenario-summary {
+  font-size: 14px;
+  color: var(--muted-text);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.scenario-context {
+  background-color: var(--code-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 14px 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.scenario-score-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--info-text);
+}
+
+.scenario-part-card {
+  background-color: var(--surface-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.part-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.part-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.part-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted-text);
+  font-weight: 600;
+}
+
+.part-prompt {
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.scratchpad {
+  width: 100%;
+  min-height: 82px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.5;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+
+.part-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.self-grade-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted-text);
+  font-weight: 600;
+}
+
+.self-grade-input {
+  width: 56px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 4px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.rubric-box {
+  margin-top: 12px;
+  background-color: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  font-size: 13.8px;
+  line-height: 1.62;
+  white-space: pre-line;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
 /* Mobil Uyumluluk */
-@media (max-width: 600px) {
-  .quiz-container {
-    padding: 0 16px;
-    margin-top: 10px;
+@media (max-width: 640px) {
+  .top-bar {
+    padding: 10px 14px 6px;
   }
-
-  .question-counter {
-    margin-bottom: 16px;
-    font-size: 15px;
+  .filter-bar {
+    padding: 6px 14px 10px;
   }
-
+  .quiz-container,
+  .scenarios-container {
+    padding: 0 14px;
+  }
   .question-text {
     font-size: 16px;
-    margin-bottom: 20px;
   }
-
   .option-btn {
     padding: 12px 14px;
     font-size: 14.5px;
   }
-
-  .top-bar {
-    padding: 12px 16px 6px;
+  .jump-menu {
+    width: 300px;
   }
 }
-

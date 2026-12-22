@@ -3,32 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CEN315 Test Engineering - Vize Soru Bankası</title>
+  <title>CEN315 Test Engineering — Vize + Final Soru Bankası &amp; Senaryolar</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <!-- Üst Menü / Kontrol Çubuğu -->
   <header class="top-bar">
     <div class="top-left">
-      <button id="shuffleBtn" class="tool-btn" title="Soruları rastgele sıraya sok (Tekrar etmez)">
-        <span class="icon">🔀</span> <span id="shuffleText">Karışık Sıra: Kapalı</span>
-      </button>
-      <button id="resetShuffleBtn" class="tool-btn" style="display:none;" title="Soruları yeniden karıştır">
-        🔄 Yeniden Karıştır
-      </button>
+      <div class="view-tabs" role="tablist">
+        <button id="tabQuizBtn" class="tab-btn active" role="tab" aria-selected="true">📚 Soru Bankası</button>
+        <button id="tabScenariosBtn" class="tab-btn" role="tab" aria-selected="false">📝 Senaryolar (5)</button>
+      </div>
     </div>
 
-    <!-- Soru Atlama Menüsü (Resimdeki aşağı ok) -->
-    <div class="top-center">
+    <!-- Soru Atlama Menüsü (Sadece Soru Bankası görünümünde) -->
+    <div class="top-center" id="jumpControlWrap">
       <div class="dropdown-wrapper">
         <button id="jumpDropdownBtn" class="chevron-btn" title="Soruya Git" aria-label="Soruya Git">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <span id="jumpBtnLabel" class="jump-btn-label">1 / 400</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
         </button>
         <div id="jumpMenu" class="jump-menu">
           <div class="jump-menu-header">
-            <span>Soru Seç (Toplam 200)</span>
+            <span id="jumpMenuTitle">Soru Seç (Toplam 400)</span>
             <button id="closeJumpMenu" class="close-btn">&times;</button>
           </div>
           <div id="jumpGrid" class="jump-grid"></div>
@@ -37,50 +36,86 @@
     </div>
 
     <div class="top-right">
+      <button id="shuffleBtn" class="tool-btn" title="Soruları rastgele sıraya sok (Tekrar etmez)">
+        <span class="icon">🔀</span> <span id="shuffleText">Karışık: Kapalı</span>
+      </button>
+      <button id="resetShuffleBtn" class="tool-btn" style="display:none;" title="Soruları yeniden karıştır">
+        🔄
+      </button>
       <button id="themeToggleBtn" class="theme-btn" title="Koyu / Açık Tema" aria-label="Temayı Değiştir">
-        <svg class="moon-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <svg class="moon-icon" width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
     </div>
   </header>
 
-  <!-- Ana Soru Alanı -->
-  <main class="quiz-container">
-    <!-- Soru Sayacı: Örn: Soru: 1 / 200 -->
-    <div class="question-counter" id="questionCounter">Soru: 1 / 200</div>
+  <!-- Kapsam / Hafta Filtre Çubuğu (Soru Bankası görünümünde) -->
+  <section id="filterBar" class="filter-bar">
+    <div class="filter-group">
+      <button class="filter-pill active" data-scope="all">Tümü <span class="pill-count" id="countAll">400</span></button>
+      <button class="filter-pill" data-scope="midterm">Vize (W1–6) <span class="pill-count" id="countMidterm">200</span></button>
+      <button class="filter-pill" data-scope="final">Final (W7–12) <span class="pill-count" id="countFinal">200</span></button>
+      <select id="weekSelect" class="week-select" aria-label="Haftaya göre filtrele">
+        <option value="none">Hafta Seç...</option>
+        <option value="1">Week 1 — Kalite, QA/QC, ISO 25010</option>
+        <option value="2">Week 2 — Unit Test, Piramit, AAA</option>
+        <option value="3">Week 3 — TDD, Test Doubles, Smells</option>
+        <option value="4">Week 4 — Coverage, RIPR, Mutation</option>
+        <option value="5">Week 5 — Integration, REST, Postman</option>
+        <option value="6">Week 6 — CFG, Data Flow, Decision/State</option>
+        <option value="7">Week 7 — Property &amp; Model-Based (QuickCheck/jqwik)</option>
+        <option value="8">Week 8 — Performance &amp; Reliability</option>
+        <option value="9">Week 9 — Pairwise / Combinatorial (ACTS/PICT)</option>
+        <option value="10">Week 10 — Security, STRIDE, OWASP, ZAP</option>
+        <option value="11">Week 11 — Chaos, Resilience &amp; TLA+</option>
+        <option value="12">Week 12 — CI/CD, Docker &amp; Formal Verification</option>
+      </select>
+    </div>
+    <div class="progress-stats" id="progressStats">Çözülen: 0 / 400</div>
+  </section>
 
-    <!-- Soru Metni: Örn: 1. Modern Test Mühendisliği... -->
-    <div class="question-text" id="questionText">Soru yükleniyor...</div>
-
-    <!-- Seçenekler A, B, C, D -->
-    <div class="options-container" id="optionsContainer">
-      <!-- JavaScript ile yüklenecektir -->
+  <!-- ================================================== -->
+  <!-- GÖRÜNÜM 1: SORU BANKASI                             -->
+  <!-- ================================================== -->
+  <main id="quizView" class="quiz-container">
+    <div class="question-meta-row">
+      <div class="question-counter" id="questionCounter">Soru: 1 / 400</div>
+      <div class="topic-badge" id="topicBadge">Week 1 • Vize</div>
     </div>
 
-    <!-- Açıklama Bölümü (İpucu & Çözüm) -->
+    <div class="question-text" id="questionText">Sorular yükleniyor...</div>
+
+    <div class="options-container" id="optionsContainer"></div>
+
     <div class="explanation-section">
-      <button id="explainBtn" class="explain-btn" type="button" title="Sorunun çözümünü ve şıkların açıklamasını göster">
+      <button id="explainBtn" class="explain-btn" type="button" title="Sorunun çözümünü ve açıklamasını göster (Kısayol: E)">
         <span class="explain-icon">💡</span> <span id="explainBtnText">Açıklamayı Göster</span>
       </button>
       <div id="explanationBox" class="explanation-box" style="display: none;">
         <div class="explanation-header">
-          <span class="explanation-badge">Çözüm & Açıklama</span>
+          <span class="explanation-badge">Çözüm &amp; Açıklama</span>
         </div>
         <div id="explanationContent" class="explanation-content"></div>
       </div>
     </div>
 
-    <!-- Alt Navigasyon Butonları: Önceki / Sonraki -->
     <div class="navigation-bar">
       <button id="prevBtn" class="nav-btn">Önceki</button>
       <button id="nextBtn" class="nav-btn">Sonraki</button>
     </div>
   </main>
 
-  <!-- Sorular Verisi ve Uygulama Mantığı -->
+  <!-- ================================================== -->
+  <!-- GÖRÜNÜM 2: SINAV SENARYOLARI (5 × 50 PUAN)          -->
+  <!-- ================================================== -->
+  <main id="scenariosView" class="scenarios-container" style="display: none;">
+    <div class="scenario-selector" id="scenarioSelector"></div>
+    <div id="scenarioStage"></div>
+  </main>
+
   <script src="questions.js"></script>
+  <script src="scenarios.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
-
